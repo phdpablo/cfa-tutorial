@@ -1,9 +1,9 @@
 quarto-required: "=1.9.37"
-lang: pt-BR
+lang: en
 
 language:
-  crossref-ch-prefix: "Seção"
-  crossref-sec-prefix: "Seção"
+  crossref-ch-prefix: "Section"
+  crossref-sec-prefix: "Section"
 
 project: # https://quarto.org/docs/projects/quarto-projects.html
   type: book # Specifies this project is a book format.
@@ -29,8 +29,8 @@ execute: # https://quarto.org/docs/computations/execution-options.html
 book: # https://quarto.org/docs/books/index.html
   #google-analytics: "G-2MWSHLX73Q" # replace with your Google Analytics tracking ID or remove this line
   favicon: cover.jpg # edit or exclude this image/line
-  title: "Planejamento e avaliação de modelos de análise fatorial confirmatória" # edit your title
-  subtitle: "Um tutorial reprodutível com R e Quarto" # edit your subtitle
+  title: "Planning and evaluation of confirmatory factor analysis models" # edit your title
+  subtitle: "A reproducible tutorial with R and Quarto" # edit your subtitle
   output-file: "cfa-tutorial"
   author: "Pablo Rogers and Sérgio Murilo Georgeto" # edit your name
   date: today # https://quarto.org/docs/reference/dates.html
@@ -45,8 +45,8 @@ book: # https://quarto.org/docs/books/index.html
     collapse-level: 1 # Level of headings to initially collapse in the sidebar.
   page-footer: # https://quarto.org/docs/reference/formats/html.html#appearance
   # edit or exclude this footer
-    left: <a href="https://www.phdpablo.com">por Pablo Rogers</a> # Content for the left side of the footer.
-    right: Este artigo foi desenvolvido com <a href="https://quarto.org/">Quarto</a> # Content for the right side of the footer.
+    left: <a href="https://www.phdpablo.com">by Pablo Rogers</a> # Content for the left side of the footer.
+    right: This article was developed with <a href="https://quarto.org/">Quarto</a> # Content for the right side of the footer.
   site-url: "https://phdpablo.github.io/cfa-tutorial/" # edit your site URL
   # The base URL where the website will be published.
   repo-url: "https://github.com/phdpablo/cfa-tutorial" # edit your repo URL
