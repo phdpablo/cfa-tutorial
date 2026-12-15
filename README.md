@@ -6,7 +6,7 @@
 
 Pablo Rogers and Sérgio Murilo Georgeto
 
-**Português** · [Repositório](https://github.com/phdpablo/cfa-tutorial/tree/pt_version) · [Artigo no SciELO Preprints](https://doi.org/10.1590/SciELOPreprints.18867)
+**Português** · [Repositório](https://github.com/phdpablo/cfa-tutorial/tree/pt_version) · [Artigo em HTML](https://phdpablo.github.io/cfa-tutorial/pt/index.html) · [Artigo no SciELO Preprints](https://doi.org/10.1590/SciELOPreprints.18867)
 
 This repository contains an article tutorial, data, and computational procedures for applying confirmatory factor analysis (CFA) to the WHOQOL-Bref. The workflow covers model selection, power analysis, response screening, MLR/FIML estimation, global and local fit, theory-informed model modifications, and measurement invariance across calibration and validation subsamples.
 
@@ -35,14 +35,14 @@ The HTML includes expandable explanations and code. The PDF presents the article
 
 | Resource | Description | Access |
 | --- | --- | --- |
-| English preprint | Publication pending | |
-| Project website | Currently deployed article build | [HTML](https://phdpablo.github.io/cfa-tutorial/) and [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) |
+| English preprint (SciELO Preprints) | Pending | |
+| Project website | English edition | [HTML](https://phdpablo.github.io/cfa-tutorial/) and [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) |
 | Docker | Published HTML/PDF audit image | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) and [instructions](docker/README.md) |
 | Article sources | Abstract, sections, references, and citation style | [Article/](Article/README.md) |
 | Data and results | Inputs, derived data, simulations, and exports | [Data/](Data/README.md) and [Output/](Output/README.md) |
 | Shared code | Models, helpers, and cached results | [Scripts/](Scripts/README.md) |
 
-The website serves the deployed build. Render this checkout to read the English article in its current state.
+The website hosts the English edition at its root and the Portuguese edition under /pt/.
 
 ## Repository structure
 
