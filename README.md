@@ -227,6 +227,17 @@ O repositório deve estar no GitHub, com autenticação e permissão de envio co
 
 O comando renderiza e envia o conteúdo publicado ao branch `gh-pages`. A publicação é uma ação explícita, separada do commit dos arquivos-fonte. Consulte as [instruções do Quarto para GitHub Pages](https://quarto.org/docs/publishing/github-pages.html).
 
+## Declaração de uso de inteligência artificial
+
+Os autores declaram o uso de ferramentas de inteligência artificial generativa no desenvolvimento do repositório do tutorial de análise fatorial confirmatória e do manuscrito associado. O uso dessas ferramentas se restringiu às seguintes finalidades.
+
+- **Documentação do repositório.** Apoio à elaboração, à organização e à revisão dos arquivos `README.md` e das instruções para executar e reproduzir as análises.
+- **Programação e análise computacional.** Apoio à escrita, à refatoração e à depuração de scripts e funções em R, incluindo os blocos de código executáveis nos documentos Quarto (`.qmd`).
+- **Engenharia de software e publicação.** Apoio à configuração e ao diagnóstico do ambiente computacional, incluindo o gerenciamento de dependências com `renv` e a conteinerização com Docker, bem como à configuração da renderização em Quarto e a ajustes de HTML e CSS na versão web do tutorial.
+- **Revisão textual e tradução.** Apoio à revisão linguística e estilística do manuscrito em português e à tradução acadêmica para o inglês.
+
+O trabalho assistido por IA ocorreu sob supervisão dos autores, que revisaram os textos, os códigos e as configurações produzidos com esse apoio e verificaram os resultados das análises. A concepção do tutorial, as decisões metodológicas, a interpretação dos resultados e a responsabilidade pela integridade e pelo conteúdo final do repositório e do manuscrito cabem aos autores.
+
 ## Citação
 
 Para citar o artigo depositado no SciELO Preprints:
