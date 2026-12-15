@@ -6,6 +6,8 @@
 
 Pablo Rogers and Sérgio Murilo Georgeto
 
+**Português** · [Repositório](https://github.com/phdpablo/cfa-tutorial/tree/pt_version) · [Artigo em HTML](https://phdpablo.github.io/cfa-tutorial/pt/index.html) · [Artigo no SciELO Preprints](https://doi.org/10.1590/SciELOPreprints.18867)
+
 This repository contains an article tutorial, data, and computational procedures for applying confirmatory factor analysis (CFA) to the WHOQOL-Bref. The workflow covers model selection, power analysis, response screening, MLR/FIML estimation, global and local fit, theory-informed model modifications, and measurement invariance across calibration and validation subsamples.
 
 The HTML includes expandable explanations and code. The PDF presents the article as a continuous narrative. The materials use [ARTE 2.0](https://github.com/phdpablo/arte) (Article Reproducibility Template & Environment) and follow the TIER Protocol's separation of sources, data, scripts, and outputs.
@@ -33,14 +35,14 @@ The HTML includes expandable explanations and code. The PDF presents the article
 
 | Resource | Description | Access |
 | --- | --- | --- |
-| English preprint | Publication pending | |
-| Project website | Currently deployed article build | [HTML](https://phdpablo.github.io/cfa-tutorial/) and [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) |
+| English preprint (SciELO Preprints) | Pending | |
+| Project website | English edition | [HTML](https://phdpablo.github.io/cfa-tutorial/) and [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) |
 | Docker | Published HTML/PDF audit image | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) and [instructions](docker/README.md) |
 | Article sources | Abstract, sections, references, and citation style | [Article/](Article/README.md) |
 | Data and results | Inputs, derived data, simulations, and exports | [Data/](Data/README.md) and [Output/](Output/README.md) |
 | Shared code | Models, helpers, and cached results | [Scripts/](Scripts/README.md) |
 
-The website serves the deployed build. Render this checkout to read the English article in its current state.
+The website hosts the English edition at its root and the Portuguese edition under /pt/.
 
 ## Repository structure
 
@@ -65,10 +67,13 @@ cfa-tutorial/
 ├── .Rprofile                 # Activates renv when R starts at the project root
 ├── cfa-tutorial.Rproj        # RStudio/Positron project
 ├── docker/                   # Dockerfile, Compose, and audit launchers
+├── pt/                       # Rendered Portuguese edition for GitHub Pages
 └── cover.png                 # Cover and favicon
 ```
 
 The root `index.qmd` is the landing page. The remaining article sources are in `Article/`, with processing and analysis code in the QMD files.
+
+The `pt/` directory contains the rendered Portuguese article and its supporting files. Quarto copies it into the site as a static resource. To render only the English edition in a local copy, remove or comment out the `- pt/` entry under `resources:` in `_quarto.yml`. You can also delete the `pt/` directory from that copy.
 
 ## Quick start
 
@@ -219,6 +224,17 @@ quarto publish gh-pages
 The repository must be hosted on GitHub, with authentication and push access configured. In **Settings → Pages**, select **Deploy from a branch**, the **gh-pages** branch, and **/ (root)**. The first Quarto publication can create the branch if necessary. Confirm the settings on GitHub afterward. Run publication from the branch containing the source files.
 
 The command renders and pushes the published output to `gh-pages`. Publishing is separate from committing the source files. [Quarto instructions for GitHub Pages](https://quarto.org/docs/publishing/github-pages.html)
+
+## Declaration of generative AI use
+
+The authors used generative artificial intelligence tools to develop the repository for the confirmatory factor analysis tutorial and its accompanying manuscript. They used these tools for the following purposes.
+
+- **Repository documentation.** Drafting, organizing, and reviewing `README.md` files and instructions for running and reproducing the analyses.
+- **Programming and computational analysis.** Writing, refactoring, and debugging R scripts and functions, including executable code chunks in Quarto documents (`.qmd`).
+- **Software engineering and publishing.** Setting up and troubleshooting the computational environment, including managing dependencies with `renv` and configuring Docker containers. The tools also assisted with configuring Quarto rendering and adjusting the HTML and CSS of the online tutorial.
+- **Editing and translation.** Reviewing the language and style of the Portuguese manuscript and translating it into academic English.
+
+The authors supervised the AI-assisted work, reviewed the resulting text, code, and configuration files, and verified the analysis results. The authors designed the tutorial, made the methodological decisions, interpreted the results, and take responsibility for the integrity and final content of the repository and manuscript.
 
 ## Citation
 
