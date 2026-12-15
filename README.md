@@ -6,6 +6,8 @@
 
 Pablo Rogers and Sérgio Murilo Georgeto
 
+**Português** · [Repositório](https://github.com/phdpablo/cfa-tutorial/tree/pt_version) · [Artigo no SciELO Preprints](https://doi.org/10.1590/SciELOPreprints.18867)
+
 This repository contains an article tutorial, data, and computational procedures for applying confirmatory factor analysis (CFA) to the WHOQOL-Bref. The workflow covers model selection, power analysis, response screening, MLR/FIML estimation, global and local fit, theory-informed model modifications, and measurement invariance across calibration and validation subsamples.
 
 The HTML includes expandable explanations and code. The PDF presents the article as a continuous narrative. The materials use [ARTE 2.0](https://github.com/phdpablo/arte) (Article Reproducibility Template & Environment) and follow the TIER Protocol's separation of sources, data, scripts, and outputs.
