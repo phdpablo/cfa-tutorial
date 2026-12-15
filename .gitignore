@@ -30,3 +30,8 @@ adm/
 
 # Local Docker user settings
 /docker/cache/
+
+# Local Springer submission PDF
+/_quarto-springer.yml
+/.springer/
+/_springer/
