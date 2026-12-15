@@ -1,4 +1,4 @@
-# Pré-processamento {#sec-preprocessing}
+# Preprocessing {#sec-preprocessing}
 
 ```{r}
 #| label: setup-preprocessing
@@ -8,31 +8,31 @@
 source(here::here("Scripts", "DataAppendixScripts", "helpers.R"))
 ```
 
-O pré-processamento em questionários de autorrelato tem como finalidade proteger as análises subsequentes contra vieses decorrentes de C/IER, registros incompletos ou respostas inconsistentes, além de inspecionar preliminarmente as variáveis para a detecção precoce de anomalias. Diferentemente das seções anteriores, em que os dados empíricos não foram demandados, as etapas subsequentes operam diretamente sobre dados brutos, adotando-se a mesma base empregada por @rogers2024c e @rogers2022.
+Preprocessing self-report questionnaire data helps protect subsequent analyses against bias from C/IER, incomplete records, and inconsistent responses. Preliminary inspection of the variables also helps detect anomalies early. The preceding sections did not require empirical data. The remaining steps use raw records from the same dataset as @rogers2024c and @rogers2022.
 
-No presente tutorial, no entanto, o processamento parte dos 1.546 registros brutos e explicita tanto os critérios procedurais (*ex-ante*) quanto os indicadores estatísticos (*ex-post*) de triagem C/IER. Como os trabalhos anteriores [@rogers2024c; @rogers2022] partiram de uma base pré-processada de 1.047 participantes, eventuais diferenças entre seus resultados e os do presente tutorial não devem ser atribuídas exclusivamente ao tratamento ordinal ou contínuo dos itens. Após a verificação da integridade do banco e a remoção de registros sem identificação ou com mais de cinco respostas ausentes na WHOQOL-Bref, a amostra elegível foi submetida a um protocolo sequencial de triagem C/IER. As respostas ausentes nos registros retidos foram preservadas para tratamento via FIML na etapa de estimação.
+This tutorial starts with 1,546 raw records and specifies both the *ex ante* procedural criteria and the *ex post* statistical indicators for C/IER screening. The earlier studies [@rogers2024c; @rogers2022] started with a preprocessed dataset of 1,047 participants, so differences between their results and those of this tutorial may also reflect differences in preprocessing, in addition to whether the items were treated as ordinal or continuous. After checking data integrity, we removed records without an identifier or with more than five missing WHOQOL-Bref responses and applied a sequential C/IER screening protocol to the eligible sample. We retained missing responses in the remaining records for treatment by full-information maximum likelihood (FIML) at estimation.
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Como a amostra elegível foi obtida" collapse="true"}
+::: {.callout-note title="How the eligible sample was obtained" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Preparar os registros brutos e obter a amostra elegível para a triagem de respostas.
+Prepare the raw records and identify the sample eligible for response screening.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se `Data/InputData/data.csv` e a preparação geral da @sec-model-selection. O arquivo deve conter identificação, timestamps, três itens de atenção e os 26 itens da WHOQOL-Bref.
+Use the general preparation in @sec-model-selection and the file `Data/InputData/data.csv`. The file must contain identifiers, timestamps, three attention-check items, and the 26 WHOQOL-Bref items.
 
-**Procedimento**
+**Procedure**
 
-O chunk `data-preparation` importa o arquivo e define os vetores `scale_items` e `attention_items`. A verificação das colunas obrigatórias interrompe a execução se faltar algum campo. O processamento transforma os timestamps em datas, calcula a duração em segundos e converte as respostas em valores numéricos.
+The `data-preparation` chunk imports the file and defines the `scale_items` and `attention_items` vectors. Execution stops if any required column is missing. The chunk parses the timestamps, calculates completion time in seconds, and converts responses to numeric values.
 
-A flag `dropout` identifica registros sem identificação ou com mais de cinco respostas ausentes nos 26 itens. O objeto `eligible_data` retém os demais registros. O diretório intermediário é preparado antes da gravação. Ao adaptar o processamento, recomenda-se conferir os nomes das colunas e o formato dos timestamps; os critérios de elegibilidade devem corresponder ao protocolo da nova pesquisa.
+The `dropout` flag identifies records without an identifier or with more than five missing responses across the 26 items. The `eligible_data` object retains the other records. The chunk prepares the intermediate-data directory before writing the file. When adapting this procedure, check the column names and timestamp format and set the eligibility criteria to match the new study protocol.
 
-**Execução e resultado**
+**Execution and output**
 
-O bloco abaixo executa a preparação e salva `whoqol_eligible.csv` em `Data/IntermediateData`. Os objetos criados alimentam os critérios de triagem seguintes.
+The chunk below prepares the data and saves `whoqol_eligible.csv` in `Data/IntermediateData`. The subsequent screening steps use the objects created here.
 
 ```{r}
 #| label: data-preparation
@@ -55,7 +55,7 @@ required_columns <- c(
 missing_columns <- setdiff(required_columns, names(raw_data))
 if (length(missing_columns) > 0) {
   cli::cli_abort(
-    "As colunas obrigatórias ausentes são: {paste(missing_columns, collapse = ', ')}"
+    "The missing required columns are: {paste(missing_columns, collapse = ', ')}"
   )
 }
 
@@ -93,31 +93,31 @@ write_csv2(
 
 ::::
 
-Para o tratamento dos indivíduos com C/IER adotou-se a abordagem de múltiplos obstáculos (*multiple-hurdle approach*) recomendada por @curran2016 e @desimone2015. Como os índices de desatenção mensuram manifestações comportamentais distintas (a exemplo de respostas aleatórias, padrões invariantes e preenchimento excessivamente rápido) e podem apresentar correlações baixas ou nulas entre si [@meade2012; @goldammer2020; @biemann2025], a literatura preconiza a aplicação combinada de múltiplos critérios de triagem [@curran2016; @arthur2021; @ulitzsch2022]. No presente tutorial, cada critério foi tratado como uma barreira obrigatória, de modo que a falha em qualquer obstáculo determinou a exclusão do participante da amostra final [@curran2016; @goldammer2020].
+We screened for C/IER using the multiple-hurdle approach recommended by @curran2016 and @desimone2015. Inattention indices measure different behaviors, such as random responding, invariant response patterns, and excessively fast completion, and may have weak or zero correlations with one another [@meade2012; @goldammer2020; @biemann2025]. The literature therefore recommends combining multiple screening criteria [@curran2016; @arthur2021; @ulitzsch2022]. We treated each criterion as a mandatory hurdle. Participants who failed any hurdle were excluded from the final sample [@curran2016; @goldammer2020].
 
-## Exclusões procedurais {#sec-cier-exante}
+## Procedural exclusions {#sec-cier-exante}
 
-No âmbito dos controles *ex-ante*, adotaram-se itens de atenção inseridos no questionário e a duração total de preenchimento da pesquisa [@curran2016; @ward2023]. A falha em pelo menos dois dos três itens de atenção incluídos foi interpretada como evidência de C/IER [@desimone2015; @chauliac2023]. Adicionalmente, foram excluídos os questionários de respondentes com velocidade inferior a quatro segundos por item, limiar adotado para sinalizar preenchimentos excessivamente rápidos nessa aplicação, situando-se dentro do intervalo de referência de dois a quatro segundos por item discutido na @sec-theory-preprocessing [@curran2016; @jones2023].
+The *ex ante* controls used attention checks embedded in the questionnaire and total survey completion time [@curran2016; @ward2023]. We treated failure on at least two of the three attention checks as evidence of C/IER [@desimone2015; @chauliac2023]. We also excluded respondents who took less than four seconds per item on average. This threshold flagged excessively fast completion in this application and falls within the reference range of two to four seconds per item discussed in @sec-theory-preprocessing [@curran2016; @jones2023].
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Operacionalização dos itens de atenção e tempo" collapse="true"}
+::: {.callout-note title="How the attention and completion-time checks work" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Identificar falhas nos controles de atenção e no tempo de preenchimento.
+Identify failures on the attention checks and the completion-time criterion.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `eligible_data`, `attention_items` e `scale_items`, criados no bloco de obtenção da amostra elegível.
+Use `eligible_data`, `attention_items`, and `scale_items`, created when preparing the eligible sample.
 
-**Procedimento**
+**Procedure**
 
-O processamento seleciona identificação, controles, duração e itens. Conta as respostas diferentes de 1 nos controles e cria `fail_attention` quando há pelo menos duas falhas. A flag `fail_time` identifica `TIME < 416`, correspondente ao critério de quatro segundos por item para o questionário completo de 104 itens. Esses critérios pertencem ao protocolo dessa aplicação e devem ser revistos em eventuais adaptações da rotina.
+The chunk selects identifiers, attention checks, completion time, and scale items. It counts attention-check responses other than 1 and sets `fail_attention` when at least two checks fail. The `fail_time` flag identifies `TIME < 416`, which corresponds to four seconds per item for the full 104-item questionnaire. These criteria are specific to this study protocol. Reassess them when adapting the procedure.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para criar `procedural_data` e salvar `whoqol_procedural.csv` em `Data/IntermediateData`.
+Run the chunk to create `procedural_data` and save `whoqol_procedural.csv` in `Data/IntermediateData`.
 
 ```{r}
 #| label: hurdle-procedural
@@ -144,31 +144,31 @@ write_csv2(
 
 ::::
 
-## Critérios estatísticos {#sec-cier-expost}
+## Statistical criteria {#sec-cier-expost}
 
-Como critérios *ex-post*, empregaram-se a medida de *longstring*, o IRV e a distância de Mahalanobis [@dunn2018a; @biemann2025]. O primeiro indicador permite identificar padrões mecânicos de marcação uniforme, o segundo detecta tanto variabilidade anormalmente baixa quanto dispersão atipicamente elevada, e o terceiro aponta padrões multivariados distantes do comportamento normativo da amostra, condizentes com aleatoriedade excessiva [@curran2016; @hong2020; @meade2012; @desimone2015]. Considerou-se problemática uma sequência contínua (*longstring*) superior a 13 respostas consecutivas, o que corresponde à metade dos 26 itens da WHOQOL-Bref avaliados na triagem. Para o IRV, adotaram-se os percentis 1% e 99%, enquanto para a distância de Mahalanobis estabeleceu-se o percentil 99%. As regras de triagem foram delimitadas com base na extensão da escala e nas caudas das distribuições empíricas. Os pontos de corte foram calculados diretamente sobre a amostra submetida aos critérios estatísticos, buscando equilibrar a sensibilidade à desatenção e a preservação de respondentes sinceros [@goldammer2020; @steedle2018; @arthur2021].
+The *ex post* criteria used longstring, intraindividual response variability (IRV), and Mahalanobis distance [@dunn2018a; @biemann2025]. Longstring detects mechanical selection of the same response category, IRV detects both unusually low and unusually high variability, and Mahalanobis distance identifies response patterns that depart from typical multivariate patterns in the sample and are consistent with excessive randomness [@curran2016; @hong2020; @meade2012; @desimone2015]. We flagged runs of more than 13 identical consecutive responses. Thirteen is half of the 26 WHOQOL-Bref items screened. The IRV cutoffs were the 1st and 99th percentiles, and the Mahalanobis distance cutoff was the 99th percentile. The screening rules reflect the length of the scale and the tails of the empirical distributions. We calculated the cutoffs directly from the sample that underwent statistical screening to balance sensitivity to inattention with retention of attentive respondents [@goldammer2020; @steedle2018; @arthur2021].
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Cálculo dos índices estatísticos" collapse="true"}
+::: {.callout-note title="Calculation of the statistical indicators" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Calcular os indicadores estatísticos de triagem e sinalizar os registros que atingem os critérios de exclusão.
+Calculate the statistical screening indicators and flag records that meet the exclusion criteria.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `procedural_data` e `scale_items`. Os indicadores são calculados antes da recodificação dos itens invertidos.
+Use `procedural_data` and `scale_items`. Calculate the indicators before reverse-scoring the negatively worded items.
 
-**Procedimento**
+**Procedure**
 
-O bloco acrescenta Longstring, IRV e distância de Mahalanobis. Para a distância, calcula médias por item e covariâncias baseadas nos pares observados. Em seguida, extrai os percentis amostrais e cria três flags: Longstring maior que 13, IRV nas caudas de 1% ou 99% e distância de Mahalanobis a partir do percentil 99.
+The chunk adds longstring, IRV, and Mahalanobis distance. For Mahalanobis distance, it calculates item means and covariances from observed pairs. It then extracts the sample percentiles and flags longstring values above 13, IRV values at or beyond the 1st or 99th percentile, and Mahalanobis distances at or above the 99th percentile.
 
-O objeto `screened_data` reúne os indicadores e as flags procedurais e estatísticas. A exportação preserva esses indicadores para auditoria; a tabela seguinte resume os limites utilizados.
+The `screened_data` object contains the indicators and the procedural and statistical flags. The export retains the indicators for audit, and the next table reports the cutoffs.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para criar `indicator_data`, os limites amostrais e `screened_data`, e salvar `whoqol_indicators.csv` em `Data/IntermediateData`.
+Run the chunk to create `indicator_data`, the sample cutoffs, and `screened_data`, and to save `whoqol_indicators.csv` in `Data/IntermediateData`.
 
 ```{r}
 #| label: indicator-calculation
@@ -221,29 +221,29 @@ write_csv2(
 
 ```{r}
 #| label: tbl-indicator-cutoffs
-#| tbl-cap: "Pontos de corte dos indicadores estatísticos."
+#| tbl-cap: "Cutoffs for the statistical indicators."
 #| echo: false
 
 # Summarize the statistical screening cutoffs.
 indicator_cutoffs <- tibble(
-  Indicador = c("Longstring", "IRV", "Distância de Mahalanobis"),
-  Média = c(mean(indicator_data$longstring, na.rm = TRUE),
+  Indicator = c("Longstring", "IRV", "Mahalanobis distance"),
+  Mean = c(mean(indicator_data$longstring, na.rm = TRUE),
             mean(indicator_data$irv, na.rm = TRUE),
             mean(indicator_data$mahalanobis, na.rm = TRUE)),
-  `Desvio-padrão` = c(sd(indicator_data$longstring, na.rm = TRUE),
+  `Standard deviation` = c(sd(indicator_data$longstring, na.rm = TRUE),
                       sd(indicator_data$irv, na.rm = TRUE),
                       sd(indicator_data$mahalanobis, na.rm = TRUE)),
-  Mediana = c(median(indicator_data$longstring, na.rm = TRUE),
+  Median = c(median(indicator_data$longstring, na.rm = TRUE),
                median(indicator_data$irv, na.rm = TRUE),
                median(indicator_data$mahalanobis, na.rm = TRUE)),
-  `1º percentil` = c(quantile(indicator_data$longstring, .01, na.rm = TRUE),
+  `1st percentile` = c(quantile(indicator_data$longstring, .01, na.rm = TRUE),
                      irv_cutoffs[[1]],
                      quantile(indicator_data$mahalanobis, .01, na.rm = TRUE)),
-  `99º percentil` = c(quantile(indicator_data$longstring, .99, na.rm = TRUE),
+  `99th percentile` = c(quantile(indicator_data$longstring, .99, na.rm = TRUE),
                       irv_cutoffs[[2]], mahalanobis_cutoff),
-  `Regra de exclusão` = c(
+  `Exclusion rule` = c(
     "longstring > 13",
-    "IRV ≤ p1 ou IRV ≥ p99",
+    "IRV ≤ p1 or IRV ≥ p99",
     "Mahalanobis ≥ p99"
   )
 )
@@ -265,23 +265,23 @@ indicator_cutoffs |> mutate(across(where(is.numeric), ~ round(.x, 3))) |>
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-indicator-cutoffs" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-indicator-cutoffs" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Sintetizar as distribuições dos três indicadores estatísticos e registrar as regras de exclusão utilizadas na triagem.
+Summarize the distributions of the three statistical indicators and record the exclusion rules used in screening.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se os indicadores de `indicator_data` e os limites `irv_cutoffs` e `mahalanobis_cutoff`, calculados no bloco anterior.
+Use the indicators from `indicator_data` and the `irv_cutoffs` and `mahalanobis_cutoff` values calculated in the previous chunk.
 
-**Procedimento**
+**Procedure**
 
-O bloco organiza tendência central, dispersão e percentis em `indicator_cutoffs`, ao lado da regra de exclusão de cada indicador. A tabela documenta os critérios já definidos. Os valores completos são salvos antes do arredondamento da cópia de apresentação para três casas decimais.
+The chunk puts measures of central tendency, dispersion, and percentiles in `indicator_cutoffs` alongside each indicator's exclusion rule. The table documents the criteria already defined. The export retains full precision, and the displayed table rounds values to three decimal places.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar a síntese e salvar `tbl-indicator-cutoffs.csv` em `Output/Results/Tables`.
+Run the chunk to display the summary and save `tbl-indicator-cutoffs.csv` in `Output/Results/Tables`.
 
 ```{r}
 #| eval: false
@@ -289,28 +289,27 @@ Execute o bloco para apresentar a síntese e salvar `tbl-indicator-cutoffs.csv` 
 
 # Summarize the statistical screening cutoffs.
 indicator_cutoffs <- tibble(
-  Indicador = c("Longstring", "IRV", "Distância de Mahalanobis"),
-  Média = c(mean(indicator_data$longstring, na.rm = TRUE),
+  Indicator = c("Longstring", "IRV", "Mahalanobis distance"),
+  Mean = c(mean(indicator_data$longstring, na.rm = TRUE),
             mean(indicator_data$irv, na.rm = TRUE),
             mean(indicator_data$mahalanobis, na.rm = TRUE)),
-  `Desvio-padrão` = c(sd(indicator_data$longstring, na.rm = TRUE),
+  `Standard deviation` = c(sd(indicator_data$longstring, na.rm = TRUE),
                       sd(indicator_data$irv, na.rm = TRUE),
                       sd(indicator_data$mahalanobis, na.rm = TRUE)),
-  Mediana = c(median(indicator_data$longstring, na.rm = TRUE),
+  Median = c(median(indicator_data$longstring, na.rm = TRUE),
                median(indicator_data$irv, na.rm = TRUE),
                median(indicator_data$mahalanobis, na.rm = TRUE)),
-  `1º percentil` = c(quantile(indicator_data$longstring, .01, na.rm = TRUE),
+  `1st percentile` = c(quantile(indicator_data$longstring, .01, na.rm = TRUE),
                      irv_cutoffs[[1]],
                      quantile(indicator_data$mahalanobis, .01, na.rm = TRUE)),
-  `99º percentil` = c(quantile(indicator_data$longstring, .99, na.rm = TRUE),
+  `99th percentile` = c(quantile(indicator_data$longstring, .99, na.rm = TRUE),
                       irv_cutoffs[[2]], mahalanobis_cutoff),
-  `Regra de exclusão` = c(
+  `Exclusion rule` = c(
     "longstring > 13",
-    "IRV ≤ p1 ou IRV ≥ p99",
+    "IRV ≤ p1 or IRV ≥ p99",
     "Mahalanobis ≥ p99"
   )
 )
-
 
 # Create the results directory if it is missing.
 dir.create(here::here("Output", "Results", "Tables"),
@@ -331,13 +330,13 @@ indicator_cutoffs |> mutate(across(where(is.numeric), ~ round(.x, 3))) |>
 
 ::::
 
-### Decisão final e amostra de análise {#sec-cier-decision}
+### Final decision and analysis sample {#sec-cier-decision}
 
-Após o cálculo dos indicadores de atenção, velocidade, invariância e discrepância multivariada, cada participante foi avaliado simultaneamente nos cinco obstáculos definidos no protocolo. A decisão de exclusão foi aplicada de forma estrita: a falha em qualquer barreira determinou a exclusão do respondente da amostra de análise. A @tbl-hurdle-summary resume a frequência de sinalização em cada critério e permite avaliar quais manifestações de resposta descuidada foram mais frequentes na amostra elegível. As sinalizações associadas aos itens de atenção e ao IRV foram as mais recorrentes, ao passo que o tempo de resposta apresentou menor incidência. Essa distribuição reforça a utilidade da estratégia de múltiplos obstáculos, pois os critérios não identificam exatamente os mesmos participantes nem representam uma única modalidade de resposta inadequada.
+After calculating the indicators for inattention, response speed, invariant responding, and multivariate discrepancy, we evaluated each participant against all five hurdles in the protocol. Failure on any hurdle led to exclusion from the analysis sample. The @tbl-hurdle-summary reports how often each criterion flagged respondents and shows which signs of careless responding were most common in the eligible sample. The attention checks and IRV flagged the most respondents, and the completion-time criterion flagged the fewest. These frequencies support the use of multiple hurdles because the criteria identify partially different sets of respondents and capture different forms of inadequate responding.
 
 ```{r}
 #| label: tbl-hurdle-summary
-#| tbl-cap: "Frequência de falhas em cada obstáculo de limpeza."
+#| tbl-cap: "Number and percentage of respondents flagged by each screening criterion."
 #| echo: false
 
 # Apply the response-screening rules.
@@ -349,7 +348,7 @@ screened_data <- screened_data |>
       pick(fail_attention, fail_time, fail_longstring,
            fail_irv, fail_mahalanobis),
       \(...) {
-        labels <- c("atenção", "tempo", "longstring", "IRV", "Mahalanobis")
+        labels <- c("attention", "time", "longstring", "IRV", "Mahalanobis")
         str_c(labels[c(...)], collapse = " + ") |> na_if("")
       }
     )
@@ -358,15 +357,15 @@ screened_data <- screened_data |>
 # Preserve the screening data and summarize failures by criterion.
 intermediate_data <- screened_data
 criterion_summary <- tibble(
-  Critério = c("Itens de atenção", "Tempo de resposta", "Longstring", "IRV",
-               "Distância de Mahalanobis"),
-  `N sinalizado` = c(
+  Criterion = c("Attention checks", "Completion time", "Longstring", "IRV",
+               "Mahalanobis distance"),
+  `N flagged` = c(
     sum(screened_data$fail_attention), sum(screened_data$fail_time),
     sum(screened_data$fail_longstring), sum(screened_data$fail_irv),
     sum(screened_data$fail_mahalanobis)
   )
 ) |>
-  mutate(`Percentual (%)` = `N sinalizado` / nrow(screened_data) * 100)
+  mutate(`Percentage (%)` = `N flagged` / nrow(screened_data) * 100)
 
 # Create the intermediate-data directory if it is missing.
 dir.create(here::here("Data", "IntermediateData"), showWarnings = FALSE)
@@ -386,7 +385,7 @@ write_csv2(intermediate_data |> filter(exclude), here::here(
 ))
 
 # Present the frequency of screening failures.
-criterion_summary |> mutate(`Percentual (%)` = round(`Percentual (%)`, 1)) |>
+criterion_summary |> mutate(`Percentage (%)` = round(`Percentage (%)`, 1)) |>
   knitr::kable()
 
 # Save the screening failure summary.
@@ -398,25 +397,25 @@ write_csv2(
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-hurdle-summary" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-hurdle-summary" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Aplicar a decisão conjunta de triagem e resumir as falhas em cada um dos cinco critérios.
+Apply the combined screening decision and summarize failures on each of the five criteria.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se `screened_data`, que reúne os indicadores e as flags dos controles procedurais e estatísticos.
+Use `screened_data`, which contains the indicators and flags from the procedural and statistical checks.
 
-**Procedimento**
+**Procedure**
 
-O bloco conta as flags de falha por participante e define `exclude = hurdles_failed > 0`: qualquer obstáculo falhado determina a exclusão. A operação por linha com `pmap_chr()` reúne os critérios sinalizados em `evidence`, preservando a justificativa individual.
+The chunk counts the failed hurdles for each participant and sets `exclude = hurdles_failed > 0`. Failure on any hurdle triggers exclusion. The rowwise operation with `pmap_chr()` lists the flagged criteria in `evidence` and records the reasons for each decision.
 
-O objeto `intermediate_data` guarda os registros com indicadores e decisões, enquanto `criterion_summary` resume as frequências e os percentuais sobre a amostra elegível. Como um participante pode falhar em múltiplos critérios simultaneamente, essas frequências não constituem grupos mutuamente exclusivos. O arredondamento afeta unicamente a exibição da tabela.
+The `intermediate_data` object retains the records, indicators, and decisions. The `criterion_summary` object reports counts and percentages for the eligible sample. A participant can fail several criteria, so these counts can overlap. Rounding applies only to the displayed table.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar o resumo e salvar `whoqol_preprocessed.csv` em `Data/IntermediateData`, `exclusion_log.csv` em `Output/DataAppendixOutput/Tables` e `tbl-hurdle-summary.csv` em `Output/Results/Tables`.
+Run the chunk to display the summary and save `whoqol_preprocessed.csv` in `Data/IntermediateData`, `exclusion_log.csv` in `Output/DataAppendixOutput/Tables`, and `tbl-hurdle-summary.csv` in `Output/Results/Tables`.
 
 ```{r}
 #| eval: false
@@ -431,7 +430,7 @@ screened_data <- screened_data |>
       pick(fail_attention, fail_time, fail_longstring,
            fail_irv, fail_mahalanobis),
       \(...) {
-        labels <- c("atenção", "tempo", "longstring", "IRV", "Mahalanobis")
+        labels <- c("attention", "time", "longstring", "IRV", "Mahalanobis")
         str_c(labels[c(...)], collapse = " + ") |> na_if("")
       }
     )
@@ -440,15 +439,15 @@ screened_data <- screened_data |>
 # Preserve the screening data and summarize failures by criterion.
 intermediate_data <- screened_data
 criterion_summary <- tibble(
-  Critério = c("Itens de atenção", "Tempo de resposta", "Longstring", "IRV",
-               "Distância de Mahalanobis"),
-  `N sinalizado` = c(
+  Criterion = c("Attention checks", "Completion time", "Longstring", "IRV",
+               "Mahalanobis distance"),
+  `N flagged` = c(
     sum(screened_data$fail_attention), sum(screened_data$fail_time),
     sum(screened_data$fail_longstring), sum(screened_data$fail_irv),
     sum(screened_data$fail_mahalanobis)
   )
 ) |>
-  mutate(`Percentual (%)` = `N sinalizado` / nrow(screened_data) * 100)
+  mutate(`Percentage (%)` = `N flagged` / nrow(screened_data) * 100)
 
 # Create the output directory if it is missing.
 dir.create(here::here("Data", "IntermediateData"), showWarnings = FALSE)
@@ -468,7 +467,7 @@ write_csv2(intermediate_data |> filter(exclude), here::here(
 ))
 
 # Present the frequency of screening failures.
-criterion_summary |> mutate(`Percentual (%)` = round(`Percentual (%)`, 1)) |>
+criterion_summary |> mutate(`Percentage (%)` = round(`Percentage (%)`, 1)) |>
   knitr::kable()
 
 # Save the screening failure summary.
@@ -482,11 +481,11 @@ write_csv2(
 
 ::::
 
-A aplicação conjunta dos cinco obstáculos resultou em redução amostral de `r formatC(nrow(raw_data), format = "d", big.mark = ".", decimal.mark = ",")` para `r formatC(sum(!intermediate_data$exclude), format = "d", big.mark = ".", decimal.mark = ",")` participantes. Dos `r formatC(nrow(raw_data), format = "d", big.mark = ".", decimal.mark = ",")` registros brutos, `r formatC(sum(prepared_data$dropout), format = "d", big.mark = ".", decimal.mark = ",")` foram eliminados na etapa preliminar por não apresentarem as condições mínimas de preenchimento da escala. Entre os `r formatC(nrow(indicator_data), format = "d", big.mark = ".", decimal.mark = ",")` respondentes elegíveis aos obstáculos, `r formatC(sum(intermediate_data$exclude), format = "d", big.mark = ".", decimal.mark = ",")` falharam em pelo menos um critério e foram excluídos da base analítica. Essa trajetória evidencia que a maior perda amostral ocorreu antes da aplicação dos indicadores de C/IER, ao passo que a triagem comportamental produziu uma exclusão proporcionalmente menor, concentrada em padrões incompatíveis com o preenchimento atencioso. A @tbl-analysis-sample-summary sintetiza essa evolução.
+Applying the five hurdles together reduced the sample from `r formatC(nrow(raw_data), format = "d", big.mark = ".", decimal.mark = ",")` to `r formatC(sum(!intermediate_data$exclude), format = "d", big.mark = ".", decimal.mark = ",")` participants. Of the `r formatC(nrow(raw_data), format = "d", big.mark = ".", decimal.mark = ",")` raw records, we removed `r formatC(sum(prepared_data$dropout), format = "d", big.mark = ".", decimal.mark = ",")` during the preliminary step because they failed to meet the minimum requirements for inclusion. Among the `r formatC(nrow(indicator_data), format = "d", big.mark = ".", decimal.mark = ",")` respondents eligible for screening, `r formatC(sum(intermediate_data$exclude), format = "d", big.mark = ".", decimal.mark = ",")` failed at least one criterion and were excluded from the analysis sample. Most of the sample loss occurred before we applied the C/IER indicators. Behavioral screening excluded a smaller share of respondents and targeted patterns inconsistent with attentive responding. The @tbl-analysis-sample-summary reports the counts at each stage.
 
 ```{r}
 #| label: tbl-analysis-sample-summary
-#| tbl-cap: "Trajetória da amostra durante o pré-processamento."
+#| tbl-cap: "Sample size at each preprocessing stage."
 #| echo: false
 
 # Retain eligible respondents and reverse-score the negative items.
@@ -497,8 +496,8 @@ final_analysis_data <- screened_data |>
 
 # Summarize the sample size at each preprocessing stage.
 sample_summary <- tibble(
-  Etapa = c("Banco bruto", "Dropouts removidos", "Elegíveis aos obstáculos",
-            "Excluídos por pelo menos um obstáculo", "Amostra final"),
+  Stage = c("Raw records", "Incomplete records removed", "Eligible for screening",
+            "Excluded after failing at least one hurdle", "Final analysis sample"),
   N = c(nrow(raw_data), sum(prepared_data$dropout), nrow(indicator_data),
         sum(intermediate_data$exclude), nrow(final_analysis_data))
 )
@@ -529,23 +528,23 @@ write_csv2(
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-analysis-sample-summary" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-analysis-sample-summary" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Obter a base de análise final e documentar a trajetória de seleção da amostra.
+Create the final analysis dataset and document sample selection at each stage.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `screened_data` com a decisão `exclude` criada no bloco anterior, os itens identificados em `scale_items` e os objetos que registram as etapas precedentes.
+Use `screened_data` with the `exclude` decision from the previous chunk, the items in `scale_items`, and the objects that record the preceding steps.
 
-**Procedimento**
+**Procedure**
 
-O processamento retém os respondentes aprovados em todos os obstáculos, seleciona identificação e itens, e recodifica os itens com polaridade invertida. A tabela `sample_summary` reúne as contagens desde os registros brutos até a amostra final. As verificações asseguram a correspondência entre a regra de exclusão e o número de linhas, além da ausência de identificadores nulos. Ao adaptar a rotina, recomenda-se conferir a polaridade e a escala de resposta dos itens antes de reutilizar a recodificação.
+The chunk retains respondents who passed all hurdles, selects their identifiers and items, and reverse-scores the negatively worded items. The `sample_summary` table reports counts from the raw records through the final sample. The checks verify that the row count matches the exclusion rule and that no identifiers are missing. Check the direction and response scale of the items before reusing the reverse-scoring procedure.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para criar `final_analysis_data`, salvar `Data/AnalysisData/whoqol_analysis.csv` e apresentar e exportar a trajetória em `Output/Results/Tables/tbl-analysis-sample-summary.csv`.
+Run the chunk to create `final_analysis_data`, save `Data/AnalysisData/whoqol_analysis.csv`, and display and export the sample-selection summary to `Output/Results/Tables/tbl-analysis-sample-summary.csv`.
 
 ```{r}
 #| eval: false
@@ -559,8 +558,8 @@ final_analysis_data <- screened_data |>
 
 # Summarize the sample size at each preprocessing stage.
 sample_summary <- tibble(
-  Etapa = c("Banco bruto", "Dropouts removidos", "Elegíveis aos obstáculos",
-            "Excluídos por pelo menos um obstáculo", "Amostra analítica final"),
+  Stage = c("Raw records", "Incomplete records removed", "Eligible for screening",
+            "Excluded after failing at least one hurdle", "Final analysis sample"),
   N = c(nrow(raw_data), sum(prepared_data$dropout), nrow(indicator_data),
         sum(intermediate_data$exclude), nrow(final_analysis_data))
 )
@@ -593,13 +592,13 @@ write_csv2(
 
 ::::
 
-## Descrição dos itens {#sec-cier-description}
+## Item description {#sec-cier-description}
 
-Com a amostra de análise delimitada, a etapa seguinte consistiu em avaliar o comportamento empírico dos itens que integram o modelo de AFC. Essa inspeção preliminar verifica o volume de respostas disponíveis, a tendência central, a dispersão e o formato das distribuições, fornecendo subsídios diretos para a escolha do estimador psicométrico. Em termos gerais, os itens apresentaram médias superiores ao ponto médio da escala e variabilidade adequada para capturar as diferenças individuais. A proporção de dados ausentes variou discretamente entre os itens, mantendo-se em níveis residuais e justificando a retenção dos participantes mediante tratamento por FIML. A @tbl-item-description sintetiza essas estatísticas.
+After defining the analysis sample, we examined the items in the CFA model. This preliminary inspection covers the number of available responses, central tendency, dispersion, and distribution shape. These features inform the choice of estimator. Item means were generally above the scale midpoint, and the items showed enough variation to capture individual differences. The proportion of missing responses varied slightly across items but remained low, which supported retaining participants and handling missingness with FIML. The @tbl-item-description reports these statistics.
 
 ```{r}
 #| label: tbl-item-description
-#| tbl-cap: "Estatísticas descritivas dos itens utilizados na AFC."
+#| tbl-cap: "Descriptive statistics for the CFA items."
 #| echo: false
 
 # Identify the indicators used in the factor analysis.
@@ -620,8 +619,8 @@ vif_values <- tibble(
 item_description <- psych::describe(item_data, fast = FALSE) |>
   as.data.frame() |> rownames_to_column("Item") |> as_tibble() |>
   transmute(
-    Item, `Respostas válidas` = n, Média = mean, `Desvio-padrão` = sd,
-    Assimetria = skew, Curtose = kurtosis
+    Item, `Valid responses` = n, Mean = mean, `Standard deviation` = sd,
+    Skewness = skew, Kurtosis = kurtosis
   )
 
 # Combine item descriptions and collinearity diagnostics.
@@ -640,25 +639,25 @@ item_description |> mutate(across(where(is.numeric), ~ round(.x, 3))) |>
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-item-description" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-item-description" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Descrever os indicadores da AFC e reunir o diagnóstico de colinearidade na mesma tabela.
+Describe the CFA indicators and report the collinearity diagnostics in the same table.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se `final_analysis_data`, já submetida à triagem e à recodificação. Os indicadores da análise compreendem os itens Q3 a Q26.
+Use `final_analysis_data` after screening and reverse-scoring. The indicators in the analysis are items Q3 through Q26.
 
-**Procedimento**
+**Procedure**
 
-O bloco cria `item_data` e calcula contagem de respostas válidas, média, desvio-padrão, assimetria e curtose. Uma regressão auxiliar usa os itens como preditores e `ID` como variável dependente apenas para extrair os respectivos VIFs: esse diagnóstico decorre exclusivamente das inter-relações lineares entre os preditores.
+The chunk creates `item_data` and calculates the number of valid responses, mean, standard deviation, skewness, and kurtosis. An auxiliary regression uses the items as predictors and `ID` as the dependent variable solely to obtain the variance inflation factors (VIFs), which depend only on the linear relationships among the predictors.
 
-As estatísticas descritivas e os VIFs são combinados pelo rótulo do item em `item_description`. A gravação preserva os valores originais; a exibição arredonda os dados para três casas decimais.
+The chunk joins the descriptive statistics and VIFs by item label in `item_description`. The export retains full precision, and the displayed table rounds values to three decimal places.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para criar `item_data`, apresentar a tabela e salvar `tbl-item-description.csv` em `Output/Results/Tables`. O objeto `item_data` também será utilizado no gráfico subsequente.
+Run the chunk to create `item_data`, display the table, and save `tbl-item-description.csv` in `Output/Results/Tables`. The next plot also uses `item_data`.
 
 ```{r}
 #| eval: false
@@ -683,8 +682,8 @@ vif_values <- tibble(
 item_description <- psych::describe(item_data, fast = FALSE) |>
   as.data.frame() |> rownames_to_column("Item") |> as_tibble() |>
   transmute(
-    Item, `Respostas válidas` = n, Média = mean, `Desvio-padrão` = sd,
-    Assimetria = skew, Curtose = kurtosis
+    Item, `Valid responses` = n, Mean = mean, `Standard deviation` = sd,
+    Skewness = skew, Kurtosis = kurtosis
   )
 
 # Combine item descriptions and collinearity diagnostics.
@@ -705,18 +704,18 @@ item_description |> mutate(across(where(is.numeric), ~ round(.x, 3))) |>
 
 ::::
 
-A @tbl-item-description permite também avaliar a distribuição dos itens. Observa-se assimetria predominantemente negativa, sobretudo nos itens com maior concentração nas categorias superiores, ao passo que determinados itens exibem coeficientes de curtose mais elevados. Esses achados são compatíveis com o padrão característico de respostas em escalas Likert, nas quais a amplitude discreta de categorias e a assimetria das respostas produzem afastamentos em relação à normalidade multivariada. Por essa razão, a estimação subsequente requer procedimentos dotados de correções robustas para os erros-padrão e para as estatísticas de teste [@li2016cfa; @li2016sem].
+The @tbl-item-description also shows how the item distributions vary. Skewness was predominantly negative, especially for items with responses concentrated in the upper categories. Some items had higher kurtosis coefficients. These findings are consistent with typical Likert-scale responses, for which a discrete set of categories and asymmetric responses can produce departures from multivariate normality. The subsequent estimation therefore requires robust corrections to standard errors and test statistics [@li2016cfa; @li2016sem].
 
-A presença de dados ausentes residuais em determinados itens igualmente orienta a escolha metodológica. Como os participantes não foram descartados por omissões pontuais, a análise preserva a integralidade das informações observadas ao empregar o procedimento FIML [@lai2021missing; @lei2020]. Dessa forma, as respostas disponíveis de cada participante contribuem para a função de verossimilhança sem necessidade de exclusão *listwise*.
+The small proportion of missing responses on some items also informed the choice of method. We retained participants with occasional missing responses and used FIML to preserve the observed information [@lai2021missing; @lei2020]. Each participant's available responses contribute to the likelihood without listwise deletion.
 
-Os valores de VIF complementam a inspeção univariada ao rastrear eventuais redundâncias lineares severas entre os indicadores. Todas as estimativas situaram-se confortavelmente abaixo do ponto de corte de 5 [@kyriazos2023], assegurando a ausência de multicolinearidade crítica entre os itens da AFC e garantindo a estabilidade numérica na inversão das matrizes de covariâncias e de informação.
+The VIFs supplement the univariate inspection by checking for severe linear redundancy among indicators. All VIFs were well below the cutoff of 5 [@kyriazos2023], indicating no severe multicollinearity among the CFA items and supporting stable inversion of the covariance and information matrices.
 
-Como exemplo, a @fig-likert-social ilustra a distribuição empírica das respostas nos itens do construto Relações Sociais. O gráfico evidencia simultaneamente a concentração das marcações, a baixa frequência nas categorias inferiores e a assimetria de cada indicador. Observa-se maior adensamento nas categorias 4 e 5 da escala, padrão plenamente condizente com as médias elevadas reportadas na @tbl-item-description.
+The @fig-likert-social illustrates the empirical response distributions for the Social Relationships domain. It shows where responses cluster, how rarely respondents selected the lower categories, and how each distribution is skewed. Responses clustered in categories 4 and 5, consistent with the high means reported in @tbl-item-description.
 
 ```{r}
 #| label: fig-likert-social
-#| fig-cap: "Distribuição das categorias de resposta Likert no construto Relações sociais."
-#| fig-alt: "Barras horizontais divergentes e centralizadas mostrando as respostas aos itens Q20, Q21 e Q22."
+#| fig-cap: "Distribution of Likert response categories in the Social Relationships domain."
+#| fig-alt: "Centered diverging horizontal bars show responses to items Q20, Q21, and Q22."
 #| fig-width: 8
 #| fig-height: 4.5
 #| echo: false
@@ -735,8 +734,8 @@ social_plot <- plot(
   centered = TRUE, include.center = TRUE,
   legend.position = "bottom"
 ) +
-  ggtitle("Relações sociais") +
-  labs(x = "Item", y = "Percentual", fill = "Resposta") +
+  ggtitle("Social Relationships") +
+  labs(x = "Item", y = "Percentage", fill = "Response") +
   theme_minimal() +
   theme(plot.title = element_text(hjust = 0.5), legend.position = "bottom")
 dir.create(here::here("Output", "Results", "Figures"),
@@ -750,23 +749,23 @@ social_plot
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-likert-social" collapse="true"}
+::: {.callout-note title="Rationale for @fig-likert-social" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Visualizar as frequências das categorias de resposta nos três itens de Relações sociais.
+Plot the response category frequencies for the three Social Relationships items.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se `item_data`, criada na descrição dos indicadores, selecionando-se os itens Q20, Q21 e Q22.
+Use `item_data` from the item description and select items Q20, Q21, and Q22.
 
-**Procedimento**
+**Procedure**
 
-As respostas são convertidas em fatores ordenados com cinco níveis possíveis, preservando também categorias sem observações. O argumento `nlevels = 5` mantém essa estrutura na preparação com `likert()`. O desenho com `centered = TRUE` organiza barras divergentes em torno do ponto central. A apresentação mantém as cores padrão e acrescenta título e rótulos básicos.
+The chunk converts responses to ordered factors with five possible levels and retains categories with no observations. The argument `nlevels = 5` preserves these levels in `likert()`. The argument `centered = TRUE` produces diverging bars around the midpoint. The plot uses the default colors and adds a title and labels.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para criar e apresentar `social_plot` e salvar `fig-likert-social.png` em `Output/Results/Figures`.
+Run the chunk to create and display `social_plot` and save `fig-likert-social.png` in `Output/Results/Figures`.
 
 ```{r}
 #| eval: false
@@ -786,8 +785,8 @@ social_plot <- plot(
   centered = TRUE, include.center = TRUE,
   legend.position = "bottom"
 ) +
-  ggtitle("Relações sociais") +
-  labs(x = "Item", y = "Percentual", fill = "Resposta") +
+  ggtitle("Social Relationships") +
+  labs(x = "Item", y = "Percentage", fill = "Response") +
   theme_minimal() +
   theme(plot.title = element_text(hjust = 0.5), legend.position = "bottom")
 dir.create(here::here("Output", "Results", "Figures"),

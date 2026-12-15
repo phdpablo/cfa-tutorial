@@ -1,4 +1,4 @@
-# Processo de estimação {#sec-estimation}
+# Model estimation {#sec-estimation}
 
 ```{r}
 #| label: setup-estimation
@@ -9,43 +9,43 @@ source(here::here("Scripts", "DataAppendixScripts", "models.R"))
 source(here::here("Scripts", "DataAppendixScripts", "helpers.R"))
 ```
 
-Após a seleção dos modelos e o pré-processamento, a presente seção estima as duas especificações da AFC na subamostra de calibração. A estimação traduz as relações previstas nos modelos teóricos em parâmetros empíricos, sob as condições estabelecidas nas etapas anteriores: tratamento contínuo dos itens, estimador MLR, procedimento FIML e identificação pela fixação unitária da variância dos fatores [@jackson2009; @nye2022].
+After selecting the models and preprocessing the data, we estimated both CFA specifications in the calibration subsample. Estimation expresses the relationships posited by the theoretical models as empirical parameters. We treated the items as continuous, used MLR with FIML, and identified the models by fixing the factor variances at one, as specified in the preceding sections [@jackson2009; @nye2022].
 
-Os 1.243 participantes da amostra de análise foram divididos aleatoriamente em duas parcelas: 621 para calibração e 622 para validação. A partição foi estratificada pela presença de respostas ausentes nos 24 indicadores, distribuindo os 60 participantes com alguma omissão de forma equilibrada entre os dois grupos. A subamostra de calibração é empregada para estimar os modelos e examinar seus diagnósticos, ao passo que a subamostra de validação é reservada à confirmação empírica da reespecificação selecionada.
+We randomly split the 1,243 participants in the analysis sample into 621 for calibration and 622 for validation. We stratified the split by whether responses were missing on any of the 24 indicators and distributed the 60 participants with at least one missing response evenly between the two groups. The calibration subsample is used to estimate the models and examine their diagnostics. The validation subsample is reserved for empirical confirmation of the selected respecification.
 
-## Fundamentação da estimação
+## Rationale for the estimation method
 
-Os itens foram tratados como variáveis contínuas, conforme a fundamentação desenvolvida na @sec-theory-estimation. De acordo com @rhemtulla2012, o estimador MLR exibe desempenho adequado em configurações com cinco ou mais categorias ordinais, em especial quando os limiares de resposta distribuem-se de maneira aproximadamente simétrica. @robitzsch2020a e @robitzsch2022a demonstram que as formulações contínua e ordinal definem alvos paramétricos distintos. Com cinco categorias e uma estrutura fatorial previamente fundamentada, adota-se a formulação contínua como aproximação de mensuração no presente estudo.
+We treated the items as continuous for the reasons given in @sec-theory-estimation. According to @rhemtulla2012, MLR performs adequately with five or more ordinal categories, particularly when response thresholds are approximately symmetric. @robitzsch2020a and @robitzsch2022a show that continuous and ordinal formulations target different parameters. Given five response categories and a factor structure specified on theoretical grounds, we used the continuous formulation as a measurement approximation in this study.
 
-O método MLR foi selecionado por combinar a ML com erros-padrão robustos e estatísticas de teste corrigidas por escala. Essa combinação ajusta-se com precisão às distribuições observadas no pré-processamento e atende às recomendações metodológicas para dados sob violação de normalidade multivariada [@brown2015; @kline2023; @rogers2024c].
+We chose MLR because it combines maximum likelihood (ML) estimation with robust standard errors and scaled test statistics. These corrections address the distributional departures observed during preprocessing and follow methodological recommendations for data that violate multivariate normality [@brown2015; @kline2023; @rogers2024c].
 
-O volume residual de respostas ausentes foi tratado por meio do FIML. O procedimento aproveita toda a informação observada de cada respondente e preserva os 621 casos da subamostra de calibração. A opção segue as diretrizes da literatura para tratamento de dados omissos sob o método de ML e suas variantes robustas [@brown2023; @kline2023].
+We handled the remaining missing responses using FIML. The procedure uses all observed information from each respondent and retains all 621 cases in the calibration subsample. This choice follows recommendations for handling missing data under ML and its robust variants [@brown2023; @kline2023].
 
-A escala dos fatores latentes foi definida fixando-se suas variâncias em 1. Essa estratégia de identificação permite estimar livremente todas as cargas fatoriais e assegura a mesma métrica nos dois modelos alternativos. Ambas as especificações foram estimadas sobre a mesma subamostra de calibração e sob condições analíticas idênticas. A comparação empírica concentra-se, assim, nas três relações cruzadas adicionais postuladas no modelo H~1~ [@jackson2009; @nye2022].
+We set the scale of the latent factors by fixing their variances at 1. This identification strategy allows all factor loadings to be estimated freely and puts both models on the same metric. We estimated both specifications in the same calibration subsample under identical analytical conditions. The empirical comparison therefore focuses on the three additional cross-loadings specified in H~1~ [@jackson2009; @nye2022].
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Como as amostras de calibração e validação foram obtidas" collapse="true"}
+::: {.callout-note title="How the calibration and validation subsamples were obtained" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Dividir a base de dados em duas subamostras (calibração e validação), balanceando a presença de respostas incompletas em ambas. A subamostra de calibração viabiliza a estimação e os diagnósticos dos modelos; a de validação destina-se à confirmação da especificação selecionada.
+Split the dataset into calibration and validation subsamples and balance the number of respondents with incomplete responses across them. Use the calibration subsample for model estimation and diagnostics and reserve the validation subsample for confirmation of the selected specification.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se `Data/AnalysisData/whoqol_analysis.csv`, gerado na etapa de pré-processamento (@sec-preprocessing), conforme a estrutura descrita na @sec-model-selection. A partição abrange os 24 indicadores (Q3–Q26), antes de qualquer exclusão de itens.
+Use `Data/AnalysisData/whoqol_analysis.csv`, generated during preprocessing (@sec-preprocessing) and structured as described in @sec-model-selection. The split uses all 24 indicators (Q3–Q26) before any items are removed.
 
-**Procedimento**
+**Procedure**
 
-O chunk abaixo lê a base, preserva os identificadores como texto e ordena os registros por `ID`. A variável `missing_flag` recebe 0 para quem respondeu aos 24 indicadores e 1 para quem apresenta omissões nesse conjunto. Esses dois estratos orientam o sorteio aleatório.
+The chunk below reads the dataset, keeps identifiers as text, and sorts the records by `ID`. The variable `missing_flag` is 0 for respondents who answered all 24 indicators and 1 for those with at least one missing response. These two categories define the strata for random allocation.
 
-Em cada estrato, a semente fixa a partição de metade dos registros para a subamostra de calibração. Quando o estrato tem tamanho ímpar, o registro excedente é alocado na validação. O vetor `sample_group` identifica a subamostra: 0 para calibração e 1 para validação. Essa variável também pode identificar grupos em análises de invariança, distinguindo-se de `missing_flag`, restrita à estratificação de ausências.
+A fixed seed makes the random allocation to the calibration subsample reproducible. Within each stratum, the chunk assigns half the records, rounded down, to calibration. If a stratum has an odd number of records, the extra record goes to validation. The `sample_group` vector identifies calibration cases as 0 and validation cases as 1. This variable can also identify groups in measurement invariance analyses. The `missing_flag` variable is used only to stratify by missingness.
 
-O objeto `cv_data` conserva todos os participantes e as duas flags. A partição é salva em `Data/AnalysisData/whoqol_cv.csv`; nas execuções subsequentes, o bloco lê esse arquivo e verifica sua integridade com os dados de entrada. Assim, as seções posteriores recuperam exatamente a mesma partição, de forma reprodutível e independente da sessão.
+The `cv_data` object retains all participants and both flags. The chunk saves the partition in `Data/AnalysisData/whoqol_cv.csv`. On subsequent runs, it reads the saved file and verifies it against the input data. Later sections can therefore recover the same partition across sessions.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco abaixo antes da @tbl-estimation-parameters. Ele mantém a base completa em `cv_data` e extrai `calibration_data` para a estimação dessa seção. A subamostra de validação permanece identificada por `sample_group == 1` no arquivo gravado e será recuperada na etapa oportuna, preservando-se a integridade do banco original.
+Run the chunk below before @tbl-estimation-parameters. It keeps the full dataset in `cv_data` and extracts `calibration_data` for estimation in this section. Validation cases remain identified by `sample_group == 1` in the saved file and can be retrieved at the validation stage. The original dataset remains intact.
 
 ```{r}
 #| label: prepare-cv-partition
@@ -116,17 +116,17 @@ calibration_data <- cv_data[cv_data$sample_group == 0L, ]
 
 ::::
 
-## Parâmetros estimados
+## Estimated parameters
 
-Antes da avaliação do ajuste, a @tbl-estimation-parameters apresenta os parâmetros fatoriais estimados. Para cada relação entre fator e item, a tabela sintetiza a carga não padronizada, o erro-padrão robusto, a estatística $z$ de teste e a carga padronizada, conforme recomendado por @jackson2009 e @nye2022.
+Before assessing model fit, @tbl-estimation-parameters reports the estimated factor parameters. For each factor–item relationship, the table gives the unstandardized loading, robust standard error, $z$ test statistic, and standardized loading, as recommended by @jackson2009 and @nye2022.
 
-As cargas não padronizadas reportam a métrica original da escala. Por sua vez, as cargas padronizadas viabilizam a comparação direta da magnitude das relações em cada especificação, enquanto os erros-padrão asseguram inferência estatística corrigida para desvios de normalidade pelo método MLR.
+The unstandardized loadings are on the original scale. The standardized loadings allow direct comparisons of the magnitude of the relationships within each specification. The MLR standard errors account for departures from normality in statistical inference.
 
-A tabela consolida ambos os modelos, evidenciando as três relações adicionais de H~1~ ao lado das cargas primárias. A avaliação dessas cargas conjuga os parâmetros estimados aos índices de ajuste global e local examinados nas seções subsequentes.
+The table combines the results for both models and reports the three additional H~1~ cross-loadings alongside the primary loadings. The assessment considers these estimates together with the global and local fit indices examined in the following sections.
 
 ```{r}
 #| label: tbl-estimation-parameters
-#| tbl-cap: "Parâmetros fatoriais estimados nos modelos H~0~ e H~1~."
+#| tbl-cap: "Estimated factor parameters for models H~0~ and H~1~."
 #| echo: false
 
 # Estimate H0 using MLR/FIML and unit latent variances.
@@ -148,8 +148,8 @@ fit_h1modelfree <- lavaan::cfa(
 )
 
 # Prepare each model's formatted loading table.
-parameter_table_h0 <- table_par(fit_analyzemodel, lang = "pt")
-parameter_table_h1 <- table_par(fit_h1modelfree, lang = "pt")
+parameter_table_h0 <- table_par(fit_analyzemodel, lang = "en")
+parameter_table_h1 <- table_par(fit_h1modelfree, lang = "en")
 
 # Validate the display data before combining and exporting the tables.
 parameter_display_h0 <- attr(parameter_table_h0, "table_data")
@@ -164,7 +164,7 @@ if (!is.data.frame(parameter_display_h0) ||
 parameter_estimates <- dplyr::bind_rows(
   H0 = parameter_display_h0,
   H1 = parameter_display_h1,
-  .id = "Modelo"
+  .id = "Model"
 )
 
 # Export exactly the content displayed in the combined table.
@@ -181,25 +181,25 @@ knitr::kable(parameter_estimates, align = c("l", "l", "r", "r", "r", "r"),
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-estimation-parameters" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-estimation-parameters" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Estimar os dois modelos na subamostra de calibração e consolidar as cargas fatoriais em tabela única, contendo estimativas não padronizadas, erros-padrão robustos, estatísticas $z$ e cargas padronizadas.
+Estimate both models in the calibration subsample and combine their factor loadings in one table with unstandardized estimates, robust standard errors, $z$ statistics, and standardized loadings.
 
-**Preparação**
+**Preparation**
 
-O procedimento utiliza as especificações `analyzemodel` e `h1modelfree`, definidas em [models.R](../Scripts/DataAppendixScripts/models.R), e as funções de [helpers.R](../Scripts/DataAppendixScripts/helpers.R), conforme a organização apresentada no início da @sec-model-selection. O chunk anterior, `prepare-cv-partition`, lê a base produzida no pré-processamento (@sec-cier-decision) e disponibiliza a subamostra de calibração em `calibration_data`. Os dois ajustes utilizam esse objeto diretamente. A exportação utiliza a pasta `Output/Results/Tables`.
+Use the `analyzemodel` and `h1modelfree` specifications defined in [models.R](../Scripts/DataAppendixScripts/models.R) and the functions in [helpers.R](../Scripts/DataAppendixScripts/helpers.R), as described at the start of @sec-model-selection. The preceding chunk, `prepare-cv-partition`, reads the dataset produced during preprocessing (@sec-cier-decision) and makes the calibration subsample available as `calibration_data`. Both models use this object directly. The export goes to `Output/Results/Tables`.
 
-**Procedimento**
+**Procedure**
 
-O bloco estima H~0~ e H~1~ na subamostra de calibração sob condições idênticas. Em seguida, organiza as cargas de cada ajuste e reúne os dois conjuntos em uma tabela unificada, identificando o modelo de origem de cada linha.
+The chunk estimates H~0~ and H~1~ in the calibration subsample under identical conditions. It then organizes the loadings from the two fits in a single table and identifies the model for each row.
 
-A função `table_par()` recebe cada ajuste e prepara sua tabela de parâmetros. Com `lang = "pt"`, utiliza rótulos em português e mantém a seleção padrão de cargas livres. A rotina auxiliar `tidy_par()` preserva os parâmetros numéricos completos. O atributo `table_data` reúne as estimativas para apresentação em tela e exportação, enquanto `par_data` retém os parâmetros numéricos com precisão completa. Antes de combinar as tabelas, o código verifica se os dados de apresentação estão disponíveis e íntegros. A exportação reproduz os mesmos rótulos, ordem e valores de exibição em formato CSV compatível com o Excel.
+The `table_par()` function takes each fitted model and prepares its parameter table. The `lang = "en"` argument sets English labels and keeps the default selection of freely estimated loadings. The `tidy_par()` helper preserves the full set of numerical parameters. The `table_data` attribute contains the estimates formatted for display and export, and `par_data` retains the numerical parameters at full precision. Before combining the tables, the code checks that the display data are available and intact. The Excel-compatible CSV uses the same labels, order, and displayed values.
 
-**Execução e resultado**
+**Execution and output**
 
-Após a preparação indicada, execute o bloco completo. Ele gera a tabela apresentada acima, preserva os ajustes `fit_analyzemodel` e `fit_h1modelfree` na sessão e salva `tbl-estimation-parameters.csv` em `Output/Results/Tables`.
+After completing the preparation, run the full chunk. It produces the table above, keeps the fitted models `fit_analyzemodel` and `fit_h1modelfree` in the session, and saves `tbl-estimation-parameters.csv` in `Output/Results/Tables`.
 
 ```{r}
 #| eval: false
@@ -224,8 +224,8 @@ fit_h1modelfree <- lavaan::cfa(
 )
 
 # Prepare each model's formatted loading table.
-parameter_table_h0 <- table_par(fit_analyzemodel, lang = "pt")
-parameter_table_h1 <- table_par(fit_h1modelfree, lang = "pt")
+parameter_table_h0 <- table_par(fit_analyzemodel, lang = "en")
+parameter_table_h1 <- table_par(fit_h1modelfree, lang = "en")
 
 # Validate the display data before combining and exporting the tables.
 parameter_display_h0 <- attr(parameter_table_h0, "table_data")
@@ -240,7 +240,7 @@ if (!is.data.frame(parameter_display_h0) ||
 parameter_estimates <- dplyr::bind_rows(
   H0 = parameter_display_h0,
   H1 = parameter_display_h1,
-  .id = "Modelo"
+  .id = "Model"
 )
 
 # Export exactly the content displayed in the combined table.
@@ -259,15 +259,15 @@ knitr::kable(parameter_estimates, align = c("l", "l", "r", "r", "r", "r"),
 
 ::::
 
-## Convergência e admissibilidade
+## Convergence and admissibility
 
-A verificação de convergência e admissibilidade encerra formalmente a etapa de estimação. A convergência atesta que o algoritmo encontrou uma solução estável para o modelo especificado. A admissibilidade matemática, por sua vez, é avaliada pela ausência de variâncias residuais negativas (casos Heywood) e de cargas padronizadas superiores à unidade [@brown2015; @nye2022]. A @tbl-estimation-checks sintetiza essas verificações para H~0~ e H~1~, registrando o tamanho amostral efetivo e o número de parâmetros livres.
+The estimation stage ends with checks for convergence and admissibility. Convergence indicates that the algorithm found a stable solution for the specified model. A mathematically admissible solution has no negative residual variances (Heywood cases) or standardized loadings with an absolute value greater than one [@brown2015; @nye2022]. The @tbl-estimation-checks reports these checks for H~0~ and H~1~, together with the effective sample size and the number of free parameters.
 
-Na subamostra de calibração, ambos os modelos convergiram satisfatoriamente, sem apresentar estimativas impróprias de variância nem cargas padronizadas superiores a 1. As soluções mostram-se matematicamente admissíveis e aptas para as avaliações de ajuste global e local.
+Both models converged in the calibration subsample. Neither produced improper variance estimates or standardized loadings with an absolute value greater than 1. Both solutions were mathematically admissible and could be assessed for global and local fit.
 
 ```{r}
 #| label: tbl-estimation-checks
-#| tbl-cap: "Verificações de convergência e admissibilidade das soluções estimadas."
+#| tbl-cap: "Convergence and admissibility checks for the fitted models."
 #| echo: false
 
 # Collect the fitted models for diagnostic checks.
@@ -303,12 +303,12 @@ estimation_checks <- purrr::imap_dfr(
 
     # Summarize the diagnostic checks for the current model.
     tibble::tibble(
-      Modelo = model_name,
-      `N observado` = as.integer(lavaan::lavInspect(fit, "nobs")),
-      `Parâmetros livres` = sum(free_parameters$free > 0),
-      Convergência = if (converged) "Sim" else "Não",
-      `Variâncias negativas` = negative_variances,
-      `Cargas padronizadas > 1` = heywood_loadings
+      Model = model_name,
+      `Observed N` = as.integer(lavaan::lavInspect(fit, "nobs")),
+      `Free parameters` = sum(free_parameters$free > 0),
+      Converged = if (converged) "Yes" else "No",
+      `Negative variances` = negative_variances,
+      `Standardized loadings with absolute values > 1` = heywood_loadings
     )
   }
 )
@@ -328,25 +328,25 @@ estimation_checks |>
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-estimation-checks" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-estimation-checks" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Atestar a convergência e a admissibilidade paramétrica dos dois modelos estimados, sumarizando o tamanho amostral e o número de parâmetros livres.
+Check convergence and parameter admissibility for both fitted models and report the sample size and number of free parameters.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `fit_analyzemodel` e `fit_h1modelfree`, estimados no bloco da @tbl-estimation-parameters.
+Use `fit_analyzemodel` and `fit_h1modelfree`, estimated in the chunk for @tbl-estimation-parameters.
 
-**Procedimento**
+**Procedure**
 
-A lista `diagnostic_fits` viabiliza a inspeção padronizada de ambos os modelos. Para cada ajuste, o código recupera o status de convergência e o número de observações, calcula os parâmetros livres e examina variâncias e cargas padronizadas. As contagens registram variâncias negativas e cargas padronizadas maiores que 1.
+The `diagnostic_fits` list applies the same checks to both models. For each fit, the code retrieves the convergence status and number of observations, counts the free parameters, and inspects the variances and standardized loadings. It counts negative variances and standardized loadings whose absolute values exceed 1.
 
-O objeto `estimation_checks` reúne uma linha por modelo. A tabela apresentada e o CSV derivam do mesmo objeto, mantendo uma cópia dos diagnósticos para auditoria.
+The `estimation_checks` object contains one row per model. The displayed table and CSV use the same object, which preserves a copy of the diagnostics for audit.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar e salvar `tbl-estimation-checks.csv` em `Output/Results/Tables`, utilizando os ajustes existentes.
+Run the chunk with the existing fitted models to display the diagnostics and save `tbl-estimation-checks.csv` in `Output/Results/Tables`.
 
 ```{r}
 #| eval: false
@@ -385,12 +385,12 @@ estimation_checks <- purrr::imap_dfr(
 
     # Summarize the diagnostic checks for the current model.
     tibble::tibble(
-      Modelo = model_name,
-      `N observado` = as.integer(lavaan::lavInspect(fit, "nobs")),
-      `Parâmetros livres` = sum(free_parameters$free > 0),
-      Convergência = if (converged) "Sim" else "Não",
-      `Variâncias negativas` = negative_variances,
-      `Cargas padronizadas > 1` = heywood_loadings
+      Model = model_name,
+      `Observed N` = as.integer(lavaan::lavInspect(fit, "nobs")),
+      `Free parameters` = sum(free_parameters$free > 0),
+      Converged = if (converged) "Yes" else "No",
+      `Negative variances` = negative_variances,
+      `Standardized loadings with absolute values > 1` = heywood_loadings
     )
   }
 )

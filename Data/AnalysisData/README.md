@@ -1,29 +1,29 @@
-# Bases para análise
+# Analysis datasets
 
-## Visão geral
+## Overview
 
-Esta pasta contém a base final recodificada e sua partição em calibração e validação, utilizadas nas seções empíricas do artigo.
+This directory contains the final recoded dataset and its calibration and validation partition, used in the empirical sections of the article.
 
-## Conteúdo
+## Contents
 
-| Arquivo | Produção | Conteúdo atual |
+| File | Source | Contents |
 | --- | --- | --- |
-| `whoqol_analysis.csv` | [Seção 5](../../Article/05_preprocessing.qmd) | 1.243 participantes, `ID` e `Q1`–`Q26`; Q3, Q4 e Q26 recodificados por `6 - resposta` |
-| `whoqol_cv.csv` | [Seção 6](../../Article/06_estimation.qmd) | Mesma base, com `missing_flag` e `sample_group` para calibração/validação |
+| `whoqol_analysis.csv` | [Section 5](../../Article/05_preprocessing.qmd) | 1,243 participants, `ID`, and `Q1`–`Q26`. Q3, Q4, and Q26 are reverse-scored by subtracting each response from 6 |
+| `whoqol_cv.csv` | [Section 6](../../Article/06_estimation.qmd) | Same dataset with `missing_flag` and `sample_group` for calibration and validation |
 
-A base final da seção 5 retém quem não falhou em nenhum dos cinco critérios de triagem. Os itens globais Q1 e Q2 permanecem no arquivo, mas os modelos de quatro domínios utilizam indicadores de Q3–Q26.
+The final dataset retains participants who passed all five screening criteria. The global items Q1 and Q2 remain in the file, and the four-domain models use indicators from Q3–Q26.
 
-Na partição, `missing_flag = 0` indica ausência de valores omissos nos 24 indicadores; `1` indica pelo menos uma ausência. A divisão é estratificada por essa flag:
+The partition is stratified by `missing_flag`. A value of `0` indicates complete responses on the 24 indicators, and `1` indicates at least one missing response.
 
-| `sample_group` | Parcela | Completos | Incompletos | Total |
+| `sample_group` | Subsample | Complete | Incomplete | Total |
 | --- | --- | ---: | ---: | ---: |
-| 0 | Calibração | 591 | 30 | 621 |
-| 1 | Validação | 592 | 30 | 622 |
+| 0 | Calibration | 591 | 30 | 621 |
+| 1 | Validation | 592 | 30 | 622 |
 
-## Instruções de uso
+## Usage
 
-Os CSVs usam ponto e vírgula e convenção decimal de `write_csv2()`. Leia `ID` como texto quando for necessário preservar sua representação.
+The CSVs use semicolon delimiters and `write_csv2()` decimal conventions. Read `ID` as text when its original representation matters.
 
-A seção 6 reaproveita a partição salva e verifica sua correspondência com a base atual; ela não deve ser apagada para selecionar uma divisão favorável. As seções 6–7 utilizam calibração; a seção 8 utiliza validação e, na invariância multigrupo, as duas parcelas.
+Section 6 reuses the saved partition and checks it against the current dataset. Use that partition for reproduction and avoid choosing a split based on favorable results. Sections 6–7 use calibration. Section 8 uses validation and includes both subsamples for multigroup invariance tests.
 
-Ao substituir os dados, revise o protocolo e a partição antes de reexecutar as análises dependentes. A explicação executável da divisão está no callout próprio da seção 6. O [registro de exclusões](../../Output/DataAppendixOutput/README.md) documenta a triagem anterior.
+When replacing the input data, review the protocol and partition before rerunning dependent analyses. Section 6 explains the split in an executable callout. The [exclusion log](../../Output/DataAppendixOutput/README.md) documents the preceding screening stage.

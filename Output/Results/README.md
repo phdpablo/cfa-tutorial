@@ -1,18 +1,18 @@
-# Tabelas e figuras do artigo
+# Article tables and figures
 
-## Visão geral
+## Overview
 
-Esta pasta reúne as exportações de apresentação dos resultados analíticos do artigo, separando tabelas e figuras.
+This directory contains the article's analytical outputs organized into tables and figures.
 
-## Conteúdo
+## Contents
 
-| Pasta | Conteúdo e mapa para as fontes |
+| Directory | Contents |
 | --- | --- |
-| [Tables/](Tables/README.md) | CSVs de triagem, parâmetros, ajuste, confiabilidade, poder, 3DFI e invariância |
-| [Figures/](Figures/README.md) | Figuras das seções 2–8: mapa conceitual, modelos, poder, Likert, resíduos, 3DFI e permutação |
+| [Tables/](Tables/README.md) | CSVs for screening, parameters, fit, reliability, power, 3DFI, and invariance |
+| [Figures/](Figures/README.md) | Figures from Sections 2–8, including the decision map, models, power, Likert responses, residuals, 3DFI, and permutation plots |
 
-As fontes estão em [Article/](../../Article/README.md). As figuras são exportadas pelos QMDs ou pela rotina pós-renderização a partir do HTML. As tabelas têm exportação explícita nos QMDs; nem toda tabela apresentada no documento possui CSV próprio.
+The source documents are in [Article/](../../Article/README.md). The QMDs export figures directly or through the HTML post-render hook. Table exports are defined in the QMDs. The table inventory identifies which outputs have separate CSVs.
 
-## Instruções de uso
+## Usage
 
-As exportações acompanham o que o código solicita: tabelas de apresentação podem conter valores já arredondados e rótulos em português. Para análises numéricas, use os dados ou objetos de origem, preservando a precisão; não recupere precisão a partir de uma célula formatada.
+Presentation exports can contain rounded values and display labels. Render the English sources to refresh generated labels for this branch. For numerical analysis, use the original data or analysis objects at full precision.

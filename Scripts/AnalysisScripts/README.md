@@ -1,13 +1,13 @@
-# Scripts de análise
+# Analysis scripts
 
-## Visão geral
+## Overview
 
-Esta pasta está reservada na organização do projeto e atualmente contém apenas este README. Não há um conjunto adicional de scripts analíticos para executar aqui.
+This directory is reserved in the project structure and currently contains only this README.
 
-## Conteúdo
+## Contents
 
-As análises estão nos QMDs de [Article/](../../Article/README.md): poder na seção 4, estimação na seção 6, avaliação dos modelos na seção 7 e modificações/validação/invariância na seção 8. Os modelos e helpers reutilizáveis ficam em [DataAppendixScripts/](../DataAppendixScripts/README.md).
+The QMDs in [Article/](../../Article/README.md) contain the analyses: power in Section 4, estimation in Section 6, model assessment in Section 7, and modification, validation, and invariance in Section 8. See [DataAppendixScripts/](../DataAppendixScripts/README.md) for reusable models and helper functions.
 
-## Instruções de uso
+## Usage
 
-O Quarto coordena essas seções conforme `_quarto.yml`. As saídas exportadas estão em [Output/Results/](../../Output/Results/README.md), e os resultados persistidos das etapas demoradas estão em [Data/IntermediateData/](../../Data/IntermediateData/README.md). Consulte o procedimento de reaproveitamento e recálculo antes de executar uma seção isolada.
+Quarto runs the sections in the order set in `_quarto.yml`. See [Output/Results/](../../Output/Results/README.md) for exports and [Data/IntermediateData/](../../Data/IntermediateData/README.md) for saved results from computationally intensive steps. Review the instructions for reuse and recalculation before rendering a single section.

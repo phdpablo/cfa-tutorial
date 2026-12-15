@@ -1,24 +1,24 @@
-# Seleção do modelo de medida {#sec-model-selection}
+# Measurement model selection {#sec-model-selection}
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-important title="Como as análises estão organizadas" collapse="true"}
+::: {.callout-important title="How the analyses are organized" collapse="true"}
 
-A partir dessa seção, as análises seguem princípios de programação funcional e do [Tidyverse Style Guide](https://style.tidyverse.org/): funções modulares e reutilizáveis, nomes em `snake_case`, uso do pipe nativo `|>` e separação entre computação estatística e apresentação dos resultados. Preservam-se as nomenclaturas dos modelos e as constantes compartilhadas do projeto.
+From this section onward, the analyses follow functional programming principles and the [Tidyverse Style Guide](https://style.tidyverse.org/). They use modular, reusable functions, names in `snake_case`, and the native pipe `|>`. Statistical computation and presentation are separate. Model names and shared project constants remain consistent across sections.
 
-Nas seções seguintes, cada arquivo inicia com um chunk de preparação oculto, que carrega com `source()` os scripts locais necessários à execução analítica. O script [models.R](../Scripts/DataAppendixScripts/models.R) reúne as especificações populacionais e empíricas dos modelos. O script [helpers.R](../Scripts/DataAppendixScripts/helpers.R) carrega os pacotes requeridos e define funções auxiliares e parâmetros compartilhados. Os caminhos são resolvidos por `here::here()` a partir da raiz do projeto. Os scripts são reutilizáveis, mas sua seleção varia entre as seções: o pré-processamento, por exemplo, utiliza apenas `helpers.R`, enquanto as etapas com simulação carregam também os utilitários de cache.
+Each subsequent file starts with a hidden setup chunk that uses `source()` to load the local scripts needed for the analysis. [models.R](../Scripts/DataAppendixScripts/models.R) contains the population and empirical model specifications. [helpers.R](../Scripts/DataAppendixScripts/helpers.R) loads the required packages and defines helper functions and shared parameters. `here::here()` resolves paths from the project root. The scripts are reusable, and each section loads the ones it needs. Preprocessing, for example, uses only `helpers.R`, while the simulation sections also load the cache utilities.
 
-O script [cache_utils.R](../Scripts/DataAppendixScripts/cache_utils.R) define a função `cache_or_run()`, que reaproveita um objeto da sessão ou seu respectivo arquivo `.rds` e, quando nenhum deles existe, executa a expressão computacional e salva o resultado. O script [cache_loader.R](../Scripts/DataAppendixScripts/cache_loader.R) define `cache_load_existing()`, que lê os arquivos `.rds` em `Data/IntermediateData` e disponibiliza os objetos na sessão. Ambos os scripts são carregados nas etapas intensivas para viabilizar o reaproveitamento de rotinas de simulação, operando como um mecanismo independente do cache nativo de chunks do Quarto.
+[cache_utils.R](../Scripts/DataAppendixScripts/cache_utils.R) defines `cache_or_run()`. The function reuses an object from the current session or its corresponding `.rds` file. If neither exists, it runs the computational expression and saves the result. [cache_loader.R](../Scripts/DataAppendixScripts/cache_loader.R) defines `cache_load_existing()`, which reads the `.rds` files in `Data/IntermediateData` and makes their objects available in the session. The computationally intensive sections load both scripts to reuse simulation results independently of Quarto's native chunk cache.
 
-Cada seção instancia os objetos de que necessita, desde que os dados brutos e resultados intermediários estejam disponíveis no repositório. A leitura das bases, a estimação dos modelos e as demais operações específicas constam nos chunks das saídas correspondentes (Racional da saída). No pré-processamento, a geração de determinadas análises possui bloco próprio, pois produz a base analítica empregada nas fases subsequentes.
+Each section creates the objects it needs, provided that the raw data and intermediate results are available in the repository. The chunks for each output, explained in the corresponding rationale panel, contain the code for reading data, fitting models, and carrying out other operations specific to that output. Some preprocessing analyses have a separate block because they produce the analytical data set used in later stages.
 
-Os documentos HTML e PDF preservam o rigor do enredo científico. No formato HTML, cada saída (tabela ou figura) é acompanhada de um bloco expansível (Racional da saída) que elucida o encadeamento procedimental: quais operações são executadas e como geram determinado resultado. O conteúdo detalha a finalidade, a preparação requerida, o procedimento técnico e o código executável, indicando o resultado esperado.
+The HTML and PDF editions retain the same scientific narrative. In the HTML edition, each output, whether a table or a figure, has an expandable rationale panel that explains which operations the code runs and how they produce the result. Each panel describes the purpose, required preparation, technical procedure, and executable code, and identifies the expected output.
 
-Nos blocos de código em HTML, os nomes de funções destacados como links franqueiam acesso à documentação oficial. Ao passar o cursor sobre o identificador, o link direciona para a consulta de sintaxe, argumentos e funcionamento. As rotinas autorais do projeto são explicadas nos callouts e documentadas nos scripts correspondentes. Acima de cada bloco lógico de código, um comentário sucinto em inglês, iniciado por `#`, resume a operação executada.
+In the HTML code blocks, linked function names lead to their official documentation. Use the links on these identifiers to check the syntax, arguments, and behavior of each function. The panels explain the routines written for the project, and the corresponding scripts document them. A short comment beginning with `#` precedes each logical block and describes what the code does.
 
-Para reproduzir integralmente o trabalho, recomenda-se clonar o repositório do [projeto](https://github.com/phdpablo/cfa-tutorial) e seguir as orientações metodológicas e de ambiente documentadas no [README](../README.md).
+To reproduce the full study, clone the [project repository](https://github.com/phdpablo/cfa-tutorial) and follow the methodological and environment setup instructions in the [README](../README.md).
 
-O bloco abaixo exemplifica e executa a rotina de preparação dessa seção:
+The block below shows and runs the setup for this section.
 
 ```{r}
 #| label: setup-model-selection
@@ -33,25 +33,21 @@ source(here::here("Scripts", "DataAppendixScripts", "helpers.R"))
 
 ::::
 
-Utiliza-se como aplicação empírica a escala *World Health Organization Quality of Life - Abbreviated Version* (WHOQOL-Bref), um instrumento de autorrelato amplamente empregado na mensuração da qualidade de vida em diversas populações e contextos transculturais [@lin2022; @mosqueirataipe2026; @skevington2018]. O instrumento compreende 26 itens estruturados em cinco categorias de resposta. Os dois primeiros itens mensuram a percepção global da qualidade de vida e a satisfação geral com a saúde; os 24 itens restantes compõem quatro domínios específicos: físico (FIS), psicológico (PSI), relações sociais (SOC) e ambiente (AMB).
+The empirical application uses the *World Health Organization Quality of Life - Abbreviated Version* (WHOQOL-Bref), a self-report instrument widely used to assess quality of life across populations and cultures [@lin2022; @mosqueirataipe2026; @skevington2018]. The instrument has 26 items, each with five response categories. The first two items assess overall perceived quality of life and general satisfaction with health. The remaining 24 items cover four domains: physical health (PHY), psychological health (PSY), social relationships (SOC), and environment (ENV).
 
-A escolha da escala WHOQOL-Bref operacionaliza a diretriz metodológica delineada na @sec-theory-selection: partir de um instrumento com fundamentação teórica consolidada e evidências psicométricas acumuladas, cujos itens viabilizem o tratamento contínuo das variáveis observadas. A presença de cinco categorias de resposta oferece sustentação empírica inicial a essa estratégia, cujas implicações serão examinadas detalhadamente na descrição dos indicadores (@sec-cier-description) e na estimação robusta (@sec-estimation). O propósito da aplicação consiste em explicitar as decisões de uma AFC e seus fundamentos, preservando o conteúdo dos itens e o formato métrico original do instrumento.
+The choice of the WHOQOL-Bref follows the recommendation in @sec-theory-selection to start with an instrument that has a developed theoretical basis, prior psychometric evidence, and items that can be treated as continuous. Five response categories provide initial support for this strategy. The description of the indicators (@sec-cier-description) and the discussion of robust estimation (@sec-estimation) examine its implications in detail. The application explains the decisions involved in CFA and their rationale while retaining the original item content and response format.
 
-As sínteses da literatura corroboram a estrutura de quatro domínios, indicando simultaneamente que sua aplicação empírica requer atenção às inter-relações entre itens específicos. @lin2022 integraram achados de 16 estudos de análise fatorial exploratória e sustentaram a solução de quatro fatores por sua interpretabilidade e parcimônia. Nessa estrutura fatorial, o item Q8 (segurança na vida diária) exibiu carga mais pronunciada no domínio psicológico do que no ambiental, ao qual se vincula teoricamente. Esse resultado evidencia que a sustentação da organização tetrafatorial pode coexistir com complexidades empíricas locais que se afastam de uma estrutura fatorial simples.
+Research syntheses support the four-domain structure and show that its application requires attention to the relations among specific items. @lin2022 synthesized findings from 16 exploratory factor analysis studies and supported the four-factor solution because it was interpretable and parsimonious. In that solution, item Q8 (safety in daily life) loaded more strongly on the psychological domain than on the environment domain, where it belongs theoretically. Support for the four-factor structure can therefore coexist with departures from simple structure at the item level.
 
-A revisão sistemática conduzida por @mosqueirataipe2026 amplia essa constatação: a partir de 439 registros mapeados, foram incluídos 36 estudos empíricos, dos quais 64% identificaram a estrutura original de quatro fatores. A revisão respalda a arquitetura conceitual da escala, mas documenta reespecificações associadas a especificidades socioculturais e clínicas, além de expressiva heterogeneidade nos protocolos analíticos e no reporte dos índices de ajuste. Dessa forma, esse conjunto de evidências justifica adotar os quatro domínios teóricos como ponto de partida e prever formalmente as relações residuais e cruzadas a serem avaliadas.
+The systematic review by @mosqueirataipe2026 extends this evidence. Of 439 records identified, 36 empirical studies were included, and 64% of those studies identified the original four-factor structure. The review supports the conceptual structure of the scale and documents respecifications associated with sociocultural and clinical differences. It also reports wide variation in analytical protocols and in how studies reported fit indices. This evidence supports using the four theoretical domains as a starting point and specifying in advance which residual covariances and cross-loadings to evaluate.
 
-Nesse sentido, a partir dos achados de @lin2022, especifica-se o modelo de medida primário ($H_0$), que incorpora uma covariância residual entre o item Q3 (dor física e desconforto) e o item Q4 (dependência de tratamento médico) (@fig-popmodel). Ambos integram o domínio físico e possuem enunciados direcionados negativamente à qualidade de vida. A sobreposição semântica e a polaridade compartilhada tornam plausível uma associação residual não explicada unicamente pelo fator latente físico. Essa especificação encontra precedentes nos estudos compilados por @mosqueirataipe2026. No âmbito do viés de método comum (*Common Method Bias*, CMB), interpreta-se essa covariância residual como uma hipótese de dependência local decorrente de variância de método compartilhada ou especificidade de conteúdo.
+Based on the findings of @lin2022, we specified a primary measurement model ($H_0$) with a residual covariance between Q3 (physical pain and discomfort) and Q4 (dependence on medical treatment) (@fig-popmodel). Both items belong to the physical health domain and are worded in the negative direction with respect to quality of life. Their overlapping content and common wording direction make a residual association beyond what the physical health factor explains plausible. The studies compiled by @mosqueirataipe2026 provide precedents for this specification. In the context of common method bias (CMB), the residual covariance expresses a hypothesis of local dependence due to shared method variance or item-specific content.
 
 ```{r}
 #| label: fig-popmodel
 #| fig-cap: >-
-#|   Modelo de quatro fatores correlacionados com covariância residual entre Q3 e Q4.
-#|   *Nota.* PSI = psicológico; FIS = físico; SOC = relações sociais; AMB = ambiente. A figura
-#|   representa a especificação (cargas fixas) do modelo populacional. Ao estimar com parâmetros
-#|   livres, as cargas e a covariância residual são ajustadas à amostra de análise, configurando o
-#|   modelo de medida primário (H~0~).
-#| fig-alt: "Diagrama com quatro fatores correlacionados e covariância residual destacada entre Q3 e Q4."
+#|   Four correlated factors with a residual covariance between Q3 and Q4. *Note.* PSY = psychological health, PHY = physical health, SOC = social relationships, and ENV = environment. The diagram shows the population model with fixed loadings. Estimating the loadings and residual covariance freely in the analytical sample yields the primary measurement model (H~0~).
+#| fig-alt: "Four correlated factors with the residual covariance between Q3 and Q4 highlighted."
 #| fig-width: 10
 #| fig-height: 8
 #| fig-align: center
@@ -63,29 +59,29 @@ plot_cfa(popmodel, color = "BW", node_labels = LABELS)
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-popmodel" collapse="true"}
+::: {.callout-note title="Rationale for @fig-popmodel" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Representar graficamente a especificação populacional de quatro fatores correlacionados, com a covariância residual planejada entre Q3 e Q4. Os valores apresentados correspondem aos parâmetros fixados nessa especificação.
+Show the population specification with four correlated factors and the planned residual covariance between Q3 and Q4. The values in the diagram are the parameters fixed in this specification.
 
-**Preparação**
+**Preparation**
 
-Adote a rotina de preparação detalhada em “Como as análises estão organizadas”, no início dessa seção. O script [models.R](../Scripts/DataAppendixScripts/models.R) define o modelo `popmodel`, e o script [helpers.R](../Scripts/DataAppendixScripts/helpers.R) disponibiliza a função gráfica `plot_cfa()` e o vetor de rótulos `LABELS`.
+Run the setup described under “How the analyses are organized” at the start of this section. [models.R](../Scripts/DataAppendixScripts/models.R) defines `popmodel`. [helpers.R](../Scripts/DataAppendixScripts/helpers.R) provides the plotting function `plot_cfa()` and the label vector `LABELS`.
 
-**Procedimento**
+**Procedure**
 
-A função `plot_cfa()` recebe a especificação paramétrica no argumento `model` e compila seu diagrama de caminhos. Internamente, emprega `semPlot::semPlotModel()` para estruturar o modelo e `semPlot::semPaths()` para desenhar as relações estruturais. A rotina também aceita objetos de modelos já estimados.
+The `plot_cfa()` function takes the parameter specification in its `model` argument and produces a path diagram. It calls `semPlot::semPlotModel()` to prepare the model structure and `semPlot::semPaths()` to draw the structural relations. It also accepts fitted model objects.
 
-O argumento `color = "color"` utiliza a paleta automática dos grupos fatoriais. Para gerar o diagrama em escala de cinza e alto contraste, adota-se `color = "BW"`: os vértices são configurados em fundo branco, e os traçados, bordas e legendas permanecem pretos. Essa configuração assegura legibilidade para publicações impressas.
+The `color = "color"` option uses the automatic palette for the factor groups. Use `color = "BW"` for a high-contrast grayscale diagram. Nodes have a white background, and paths, borders, and labels are black. This configuration keeps the diagram legible in print.
 
-O argumento opcional `node_labels = LABELS` recorre ao vetor nomeado definido em `helpers.R` para substituir os identificadores originais `psycho`, `physical`, `social` e `environment` pelas siglas padronizadas `PSI`, `FIS`, `SOC` e `AMB`. As substituições operam sobre o nome original de cada vértice, preservando-se rótulos não declarados no vetor. Na ausência desse argumento, a função mantém a nomenclatura original do código-fonte.
+The optional argument `node_labels = LABELS` uses the named vector in `helpers.R` to replace the original identifiers `psycho`, `physical`, `social`, and `environment` with the abbreviations `PSY`, `PHY`, `SOC`, and `ENV`. The function matches each replacement to the original node name and retains labels that are absent from the vector. If this argument is omitted, the function uses the names in the source code.
 
-Os demais parâmetros mantêm as definições padrão: `layout = "circle"` organiza a representação fatorial em anel, e `what_labels = "est"` exibe os valores da especificação informada, correspondentes aos parâmetros populacionais de referência.
+The other arguments retain their defaults. `layout = "circle"` arranges the factor diagram in a ring, and `what_labels = "est"` displays the values from the supplied specification. Here, these are the reference population parameters.
 
-**Execução e resultado**
+**Code and output**
 
-Após a execução da rotina preparatória, o bloco abaixo gera o diagrama apresentado acima.
+After running the setup, use the block below to generate the diagram above.
 
 ```{r}
 #| eval: false
@@ -99,21 +95,15 @@ plot_cfa(popmodel, color = "BW", node_labels = LABELS)
 
 ::::
 
-O segundo modelo mantém a covariância residual entre Q3 e Q4 e adiciona três cargas cruzadas: Q8 e Q9 associados ao domínio psicológico e Q15 associado ao domínio ambiental (@fig-h1model). A especificação dessas relações fundamenta-se na solução fatorial exploratória documentada por @lin2022. A segurança pessoal percebida em Q8 e as condições do espaço físico em Q9 compartilham conteúdo com o bem-estar psicológico, enquanto a mobilidade funcional aferida por Q15 envolve tanto capacidade física quanto acessibilidade ambiental. Essas interpretações fornecem justificativas teóricas para testar tais parâmetros, constituindo hipóteses a serem confrontadas empiricamente na amostra do presente tutorial.
+The second model retains the residual covariance between Q3 and Q4 and adds three cross-loadings. Q8 and Q9 also load on the psychological domain, and Q15 also loads on the environment domain (@fig-h1model). We based these relations on the exploratory factor solution documented by @lin2022. Perceived personal safety (Q8) and conditions of the physical environment (Q9) share content with psychological well-being. Functional mobility (Q15) involves both physical ability and environmental accessibility. These interpretations provide a theoretical basis for testing the proposed parameters. The cross-loadings are hypotheses to assess empirically in the tutorial sample.
 
-Mantêm-se as cargas principais de Q8 e Q9 no domínio ambiental e a de Q15 no domínio físico, acrescentando-se as relações propostas em vez de reatribuir os itens de domínio. Tampouco se incorporam todas as cargas secundárias da solução exploratória de @lin2022. O modelo alternativo (mal especificado) configura uma especificação delimitada para o presente estudo, apoiada na literatura empírica e na análise semântica dos itens, e não uma AFC previamente validada com essa exata parametrização.
+Q8 and Q9 retain their primary loadings on the environment domain, and Q15 retains its primary loading on the physical health domain. Each proposed cross-loading adds a relation while keeping the item's original domain assignment. We included only a subset of the secondary loadings from the exploratory solution of @lin2022. The alternative (misspecified) model is a specification developed for this study from empirical literature and an analysis of item content. This exact CFA specification has yet to be validated.
 
 ```{r}
 #| label: fig-h1model
 #| fig-cap: >-
-#|   Modelo de quatro fatores correlacionados com covariância residual entre Q3 e Q4 e
-#|   três cargas cruzadas. *Nota.* PSI = psicológico; FIS = físico; SOC = relações
-#|   sociais; AMB = ambiente. Mantém-se a estrutura do modelo primário e acrescentam-se
-#|   as cargas do fator psicológico em Q8 e Q9 e do fator ambiental em Q15.
-#|   A figura representa a especificação (cargas fixas) do modelo populacional alternativo. Ao
-#|   estimar com parâmetros livres, as cargas e a covariância residual são ajustadas à amostra,
-#|   configurando o modelo alternativo (H~1~).
-#| fig-alt: "Diagrama com quatro fatores correlacionados, covariância residual Q3-Q4 e cargas cruzadas destacadas em Q8, Q9 e Q15."
+#|   Four correlated factors with a residual covariance between Q3 and Q4 and three cross-loadings. *Note.* PSY = psychological health, PHY = physical health, SOC = social relationships, and ENV = environment. The model retains the primary structure and adds loadings from the psychological factor to Q8 and Q9 and from the environment factor to Q15. The diagram shows the alternative population model with fixed loadings. Estimating the loadings and residual covariance freely in the sample yields the alternative model (H~1~).
+#| fig-alt: "Four correlated factors, with the residual covariance between Q3 and Q4 and the cross-loadings for Q8, Q9, and Q15 highlighted."
 #| fig-width: 10
 #| fig-height: 8
 #| fig-align: center
@@ -125,23 +115,23 @@ plot_cfa(h1model, color = "BW", node_labels = LABELS)
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-h1model" collapse="true"}
+::: {.callout-note title="Rationale for @fig-h1model" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Representar graficamente a especificação populacional alternativa, contendo as três cargas cruzadas planejadas e as cargas principais retidas.
+Show the alternative population specification, including the three planned cross-loadings and the retained primary loadings.
 
-**Preparação**
+**Preparation**
 
-Utilize os objetos `h1model` e `LABELS`, carregados pela rotina preparatória dessa seção. A função gráfica corresponde à rotina descrita no racional da @fig-popmodel.
+Use `h1model` and `LABELS`, which the setup for this section loads. The plotting function is the one described in the rationale for @fig-popmodel.
 
-**Procedimento**
+**Procedure**
 
-A instrução substitui `popmodel` por `h1model`, incorporando as relações estruturais PSI → Q8, PSI → Q9 e AMB → Q15. Os parâmetros visuais são preservados: os fatores latentes recebem as mesmas abreviações, e os coeficientes numéricos continuam refletindo os valores populacionais fixados.
+The call replaces `popmodel` with `h1model` and adds paths from PSY to Q8 and Q9 and from ENV to Q15. The visual settings remain the same. The latent factors retain their abbreviations, and the numerical coefficients display the fixed population values.
 
-**Execução e resultado**
+**Code and output**
 
-O bloco abaixo executa a instrução que compila o diagrama da especificação alternativa.
+The block below runs the call that draws the diagram for the alternative specification.
 
 ```{r}
 #| eval: false

@@ -1,19 +1,19 @@
-# Scripts compartilhados
+# Shared scripts
 
-## Visão geral
+## Overview
 
-A execução do artigo é organizada pelos QMDs de [Article/](../Article/README.md), na ordem definida em `_quarto.yml`. Os scripts desta pasta fornecem especificações, parâmetros, funções de apresentação e persistência.
+Quarto executes the documents in [Article/](../Article/README.md) in the order set in `_quarto.yml`. The shared scripts provide model specifications, parameters, presentation functions, and persistence for saved results.
 
-## Conteúdo
+## Contents
 
-| Pasta | Situação atual |
+| Directory | Purpose |
 | --- | --- |
-| [DataAppendixScripts/](DataAppendixScripts/README.md) | Modelos, helpers, persistência e rotinas de pré/pós-renderização |
-| [ProcessingScripts/](ProcessingScripts/README.md) | Contém apenas README; o pré-processamento está na seção 5 |
-| [AnalysisScripts/](AnalysisScripts/README.md) | Contém apenas README; as análises estão nas seções 4 e 6–8 |
+| [DataAppendixScripts/](DataAppendixScripts/README.md) | Models, helpers, caching, and pre-render and post-render hooks |
+| [ProcessingScripts/](ProcessingScripts/README.md) | Directory reserved for processing scripts. Section 5 contains preprocessing code |
+| [AnalysisScripts/](AnalysisScripts/README.md) | Directory reserved for analysis scripts. Sections 4 and 6–8 contain the analyses |
 
-Não há um script mestre R separado: o Quarto coordena a execução dos documentos. Cada seção carrega seus scripts e insumos próprios; uma sessão interativa com objetos de outra seção não deve ser requisito da reprodução.
+Quarto coordinates execution across the documents. Each section loads its own scripts and inputs, so reproduction can start in a fresh R session.
 
-## Instruções de uso
+## Usage
 
-Os caminhos são relativos à raiz, com `here::here()` e `execute-dir: project`. A descrição dos argumentos dos helpers permanece no código; estas páginas documentam os papéis dos arquivos. Para instalar dependências e executar, use o [README principal](../README.md).
+Paths resolve from the root through `here::here()` and `execute-dir: project`. This documentation explains file roles. The scripts document their function arguments alongside the code. See the [main README](../README.md) to install dependencies and run the project.

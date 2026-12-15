@@ -1,4 +1,4 @@
-# Comparações e modificações dos modelos {#sec-model-comparison}
+# Model comparison and modification {#sec-model-comparison}
 
 
 ```{r}
@@ -12,13 +12,13 @@ source(here::here("Scripts", "DataAppendixScripts", "cache_utils.R"))
 source(here::here("Scripts", "DataAppendixScripts", "cache_loader.R"))
 ```
 
-## Fundamentação das modificações {#sec-modification-rationale}
+## Rationale for the modifications {#sec-modification-rationale}
 
-O diagnóstico da @sec-model-fit, realizado na subamostra de calibração, destacou pontos de discrepância empírica que orientam modificações estruturais em H~0~. A definição das alterações conjuga a magnitude das cargas primárias, a demanda empírica por cargas cruzadas, as correlações residuais entre termos de erro e o conteúdo conceitual dos indicadores, alinhando-se aos precedentes da literatura. A @tbl-whoqol-modification-evidence sintetiza as variações de representação fatorial catalogadas por @lin2022 e por @mosqueirataipe2026. O levantamento abrange também indicadores que serão preservados, proporcionando um panorama das dificuldades psicométricas documentadas para o instrumento.
+The diagnostics in @sec-model-fit identified discrepancies in the calibration subsample that informed structural changes to H~0~. We based the changes on the magnitude of primary loadings, evidence for cross-loadings, residual associations, and item content, in light of prior studies. The @tbl-whoqol-modification-evidence summarizes differences in how the items were represented in factor models catalogued by @lin2022 and @mosqueirataipe2026. It also covers retained items to show the range of psychometric difficulties documented for the instrument.
 
 ```{r}
 #| label: tbl-whoqol-modification-evidence
-#| tbl-cap: "Síntese das evidências na literatura sobre a representação dos indicadores do WHOQOL-Bref."
+#| tbl-cap: "Evidence from the literature on how WHOQOL-Bref indicators are represented in factor models."
 #| echo: false
 
 # Read the author-reviewed literature synthesis prepared before.
@@ -38,29 +38,29 @@ knitr::kable(
 )
 ```
 
-**Fontes:** @lin2022 e @mosqueirataipe2026. Os estudos individuais são conhecidos por intermédio dessas sínteses.
+**Sources.** @lin2022 and @mosqueirataipe2026. The individual studies are cited through these reviews.
 
-**Nota:** A prioridade de atenção na literatura considera a recorrência dos registros e suas implicações para a interpretação do modelo, atribuindo maior peso às cargas cruzadas, seguido da exclusão de itens (cargas baixas) e das covariâncias residuais. A classificação avalia o conjunto das evidências de cada foco. A seleção reúne achados destacados pelas revisões e precedentes recorrentes ou considerados relevantes.
+**Note.** Priority in the literature reflects how often a finding was reported and its implications for model interpretation. The classification gives greatest weight to cross-loadings, followed by item removal for low loadings and then residual covariances. Each priority rating reflects the evidence taken together for that item or relationship. The table includes findings emphasized in the reviews and precedents that recurred or were deemed relevant.
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-whoqol-modification-evidence" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-whoqol-modification-evidence" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Apresentar a síntese bibliográfica que informa a avaliação das possíveis modificações do modelo.
+Present the literature synthesis used to evaluate possible model modifications.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se o levantamento curado `Data/InputData/whoqol_modification_evidence.csv`, preparado e revisado antes dessa análise.
+Use the curated file `Data/InputData/whoqol_modification_evidence.csv`, prepared and reviewed before this analysis.
 
-**Procedimento**
+**Procedure**
 
-O bloco lê o arquivo em `modification_evidence` e apresenta uma linha por item ou relação, preservando os cabeçalhos e a ordem das prioridades. O levantamento é um insumo da análise: as fontes e a nota de classificação são informadas diretamente abaixo da tabela.
+The chunk reads the file into `modification_evidence` and displays one row per item or relationship, preserving the column headings and priority order. The literature synthesis is an input to the analysis. The sources and classification note appear directly below the table.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para ler o levantamento e apresentar a tabela, sem gerar ou alterar a síntese bibliográfica.
+Run the chunk to read and display the existing literature synthesis.
 
 ```{r}
 #| eval: false
@@ -87,22 +87,22 @@ knitr::kable(
 
 ::::
 
-A especificação modificada proposta para as análises subsequentes exclui os itens Q5, Q15 e Q24. Em Q5, a concentração de correlações residuais com Q6 e Q14 e as demandas de cargas cruzadas revelam dificuldades de delimitação dimensional. A literatura reporta essas dependências e alterações de alocação, ao passo que a síntese de @lin2022 indica expressiva sobreposição com o domínio Psicológico. Sua exclusão responde diretamente às distorções locais detectadas na calibração. Quanto a Q15, a carga primária atenuada e a atração pelo domínio Meio Ambiente convergem com precedentes de eliminação em amostras lusófonas e propostas de alocação alternativa. O item Q24 conjuga carga reduzida e forte associação de erro com Q25, padrão igualmente documentado nos estudos prévios [@lin2022; @mosqueirataipe2026].
+The modified specification proposed for the subsequent analyses excludes Q5, Q15, and Q24. For Q5, residual correlations with Q6 and Q14 and evidence of cross-loadings indicate difficulty distinguishing the domains. Prior studies report these dependencies and changes in factor assignment, and the synthesis by @lin2022 indicates substantial overlap with the Psychological domain. Removing Q5 addresses the local discrepancies detected in calibration. For Q15, the weak primary loading and evidence of a loading on Environment are consistent with prior removals in Portuguese-speaking samples and proposals for alternative assignments. Q24 combines a low loading with a strong residual association with Q25, a pattern also documented in prior studies [@lin2022; @mosqueirataipe2026].
 
-Os itens Q3, Q4 e Q8 foram mantidos, nada obstante suas cargas modestas. Dor física e necessidade de tratamento médico representam facetas da saúde física cuja variância depende intrinsecamente do perfil clínico da amostra. A literatura relata a retenção de Q3 e Q4 em populações clínicas e sua eventual exclusão apenas em grupos jovens saudáveis. Preservam-se esses conteúdos conceituais e a covariância residual Q3–Q4 já contemplada na especificação original. Por sua vez, o item Q8 assegura a representação da segurança física no domínio Meio Ambiente. Sua proximidade empírica com o domínio Psicológico, apontada nas revisões, será considerada na interpretação do ajuste remanescente [@lin2022; @mosqueirataipe2026].
+We retained Q3, Q4, and Q8 despite their modest loadings. Physical pain and the need for medical treatment represent facets of physical health whose variance depends on the clinical profile of the sample. The literature reports retention of Q3 and Q4 in clinical populations, with occasional omission confined to healthy young groups. We preserved this content and the Q3–Q4 residual covariance in the original specification. Q8 represents physical safety in the Environment domain. Its empirical overlap with the Psychological domain, reported in the reviews, informs interpretation of the remaining misfit [@lin2022; @mosqueirataipe2026].
 
-Adicionou-se a covariância residual entre Q17 e Q18. A capacidade para o desempenho das atividades diárias e a aptidão laboral compartilham variância funcional específica, para além da dimensão física geral. A literatura documenta essa dependência residual em amostras de pacientes crônicos e de profissionais de saúde, sendo que o agrupamento conjunto desses indicadores em fatores funcionais específicos oferece evidência complementar dessa contiguidade. A inclusão desse parâmetro livre absorve a associação específica e viabiliza a permanência de ambos os itens no fator Físico [@lin2022; @mosqueirataipe2026].
+We added a residual covariance between Q17 and Q18. The ability to perform daily activities and capacity for work share functional variance beyond the general Physical domain. Studies of patients with chronic conditions and health professionals document this residual dependence. The grouping of these indicators in specific functional factors offers additional evidence of their similarity. Freeing this parameter accounts for the specific association and allows both items to remain in the Physical factor [@lin2022; @mosqueirataipe2026].
 
-O modelo ajustado preserva quatro fatores correlacionados e os três indicadores sociais, passando a integrar 21 itens: 5 psicológicos, 6 físicos, 3 sociais e 7 ambientais. As exclusões suprimem a aferição direta de sentimentos positivos, locomoção e acesso aos serviços de saúde, devendo essa limitação acompanhar a interpretação dos escores. A formulação apoia-se nos diagnósticos da calibração e assume caráter exploratório. A especificação resultante é submetida ao teste confirmatório na subamostra de validação, avaliando-se o ajuste global, os desajustes locais e a confiabilidade compósita. A @fig-adjusted-model esquematiza a estrutura resultante com as covariâncias residuais especificadas.
+The modified model retains four correlated factors and all three Social Relationships indicators. It has 21 items, including 5 Psychological, 6 Physical, 3 Social Relationships, and 7 Environment items. Removing the three items eliminates direct measurement of positive feelings, mobility, and access to health services. This limits the interpretation of the scores. The modifications were exploratory and based on diagnostics in the calibration subsample. We assessed the resulting specification in the validation subsample, examining global fit, local misfit, and composite reliability. The @fig-adjusted-model shows the resulting structure and specified residual covariances.
 
 ```{r}
 #| label: fig-adjusted-model
 #| fig-cap: >-
-#|   Modelo modificado de quatro fatores correlacionados e 21 indicadores,
-#|   com covariâncias residuais Q3–Q4 e Q17–Q18.
-#|   *Nota.* PSI = psicológico; FIS = físico; SOC = relações sociais;
-#|   AMB = ambiente. Q5, Q15 e Q24 foram excluídos.
-#| fig-alt: "Diagrama de quatro fatores correlacionados com 21 indicadores, sem Q5, Q15 e Q24, e covariâncias residuais Q3–Q4 e Q17–Q18."
+#|   Modified model with four correlated factors and 21 indicators,
+#|   with Q3–Q4 and Q17–Q18 residual covariances.
+#|   *Note.* PSY = psychological health, PHY = physical health, SOC = social relationships,
+#|   and ENV = environment. The model excludes Q5, Q15, and Q24.
+#| fig-alt: "Diagram of four correlated factors with 21 indicators and Q3–Q4 and Q17–Q18 residual covariances. Q5, Q15, and Q24 are omitted."
 #| fig-width: 10
 #| fig-height: 8
 #| fig-align: center
@@ -114,23 +114,23 @@ plot_cfa(adjustedzemodel, color = "BW", node_labels = LABELS, what_labels = "no"
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-adjusted-model" collapse="true"}
+::: {.callout-note title="Rationale for @fig-adjusted-model" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Representar a estrutura do modelo modificado antes de sua estimação.
+Show the structure of the modified model before estimation.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `adjustedzemodel`, definido em [models.R](../Scripts/DataAppendixScripts/models.R), e a rotina geral da @sec-model-selection.
+Use `adjustedzemodel`, defined in [models.R](../Scripts/DataAppendixScripts/models.R), and the general procedure in @sec-model-selection.
 
-**Procedimento**
+**Procedure**
 
-A chamada reutiliza `plot_cfa()` e as abreviações de `LABELS`, apresentados na @sec-model-selection. O argumento `color = "color"` mantém as cores dos grupos; `color = "BW"` produz a versão em preto e branco. O argumento `what_labels = "no"` omite os valores nas relações, destacando a estrutura especificada.
+The call reuses `plot_cfa()` and the abbreviations in `LABELS` from @sec-model-selection. The argument `color = "color"` retains the group colors, and `color = "BW"` produces a black-and-white version. The argument `what_labels = "no"` omits numerical values on the paths so the figure shows the specified structure.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar o diagrama do modelo modificado.
+Run the chunk to display the modified model diagram.
 
 ```{r}
 #| eval: false
@@ -144,13 +144,13 @@ plot_cfa(adjustedzemodel, color = "BW", node_labels = LABELS, what_labels = "no"
 
 ::::
 
-## Parâmetros estimados {#sec-adjusted-model-parameters}
+## Estimated parameters {#sec-adjusted-model-parameters}
 
-O modelo modificado é estimado sobre os 622 participantes da subamostra de validação, mantendo idênticas as condições analíticas delineadas na @sec-estimation. A avaliação reporta os parâmetros livres, verifica a admissibilidade matemática e examina o ajuste global e local da especificação formulada na calibração. A @tbl-adjusted-parameters sintetiza os parâmetros do modelo modificado.
+We estimated the modified model using the 622 participants in the validation subsample under the same analytical conditions as in @sec-estimation. We report the free parameters, check mathematical admissibility, and examine the global and local fit of the specification developed in calibration. The @tbl-adjusted-parameters summarizes the parameters of the modified model.
 
 ```{r}
 #| label: tbl-adjusted-parameters
-#| tbl-cap: "Parâmetros fatoriais estimados no modelo modificado."
+#| tbl-cap: "Estimated factor parameters for the modified model."
 #| echo: false
 
 # Read the saved partition created in Section 6.
@@ -178,8 +178,8 @@ fit_adjustedzemodel <- lavaan::cfa(
   missing = "fiml", std.lv = TRUE
 )
 
-# Prepare the formatted loading table in Portuguese.
-parameter_table_adjusted <- table_par(fit_adjustedzemodel, lang = "pt")
+# Prepare the formatted loading table with English labels.
+parameter_table_adjusted <- table_par(fit_adjustedzemodel, lang = "en")
 
 # Preserve full-precision parameters for the values inserted in the text.
 parameter_estimates_adjusted <- attr(parameter_table_adjusted, "par_data")
@@ -202,25 +202,25 @@ parameter_table_adjusted
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-adjusted-parameters" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-adjusted-parameters" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Estimar o modelo modificado e apresentar suas cargas fatoriais.
+Estimate the modified model and report its factor loadings.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se a base `Data/AnalysisData/whoqol_cv.csv`, salva na @sec-estimation, e `adjustedzemodel`, disponível na preparação dessa seção conforme a orientação geral da @sec-model-selection. O código seleciona `sample_group == 1` em `validation_data`, recuperando a amostra de validação.
+Use `Data/AnalysisData/whoqol_cv.csv`, saved in @sec-estimation, and `adjustedzemodel`, loaded in the setup for this section following @sec-model-selection. The code selects cases with `sample_group == 1` into `validation_data` to recover the validation sample.
 
-**Procedimento**
+**Procedure**
 
-O bloco lê a partição salva e estima o modelo na amostra de validação, mantendo as condições de estimação da @sec-estimation. A função `table_par()`, apresentada no racional da @tbl-estimation-parameters, mantém a seleção padrão de cargas livres e os rótulos em português.
+The chunk reads the saved partition and estimates the model in the validation sample under the conditions described in @sec-estimation. The `table_par()` function, described in the rationale for @tbl-estimation-parameters, retains the default selection of free loadings and uses English labels.
 
-O atributo `par_data` disponibiliza os parâmetros completos para os valores inseridos no texto; `table_data` fornece a tabela de apresentação. Após verificar seu conteúdo, o bloco exporta as mesmas células exibidas, preservando rótulos, ordem e valores.
+The `par_data` attribute provides full-precision parameters for reporting in the text, and `table_data` supplies the formatted table. The chunk checks the display data and exports the same cells with their labels, order, and values.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para criar `fit_adjustedzemodel`, apresentar as cargas e salvar `tbl-adjusted-parameters.csv` em `Output/Results/Tables`. O ajuste alimenta os diagnósticos seguintes.
+Run the chunk to create `fit_adjustedzemodel`, display the loadings, and save `tbl-adjusted-parameters.csv` in `Output/Results/Tables`. The subsequent diagnostics use this fitted model.
 
 ```{r}
 #| eval: false
@@ -251,8 +251,8 @@ fit_adjustedzemodel <- lavaan::cfa(
   missing = "fiml", std.lv = TRUE
 )
 
-# Prepare the formatted loading table in Portuguese.
-parameter_table_adjusted <- table_par(fit_adjustedzemodel, lang = "pt")
+# Prepare the formatted loading table with English labels.
+parameter_table_adjusted <- table_par(fit_adjustedzemodel, lang = "en")
 
 # Preserve full-precision parameters for the values inserted in the text.
 parameter_estimates_adjusted <- attr(parameter_table_adjusted, "par_data")
@@ -277,21 +277,21 @@ parameter_table_adjusted
 
 ::::
 
-As cargas fatoriais de Q3, Q4 e Q8 mantiveram-se modestas na validação: `r formatC(parameter_estimates_adjusted$std.all[parameter_estimates_adjusted$op == "=~" & parameter_estimates_adjusted$rhs == "Q3"], format = "f", digits = 3, decimal.mark = ",")`, `r formatC(parameter_estimates_adjusted$std.all[parameter_estimates_adjusted$op == "=~" & parameter_estimates_adjusted$rhs == "Q4"], format = "f", digits = 3, decimal.mark = ",")` e `r formatC(parameter_estimates_adjusted$std.all[parameter_estimates_adjusted$op == "=~" & parameter_estimates_adjusted$rhs == "Q8"], format = "f", digits = 3, decimal.mark = ",")`, respectivamente. A decisão teórica de reter esses indicadores preserva os aspectos de dor, dependência terapêutica e segurança física. As magnitudes estimadas confirmam que tais facetas são capturadas apenas parcialmente pela estrutura latente comum. A validação sustenta a especificação fechada na calibração, englobando a covariância residual Q3–Q4 e parametrizando com transparência suas limitações operacionais.
+The factor loadings for Q3, Q4, and Q8 remained modest in the validation subsample, at `r formatC(parameter_estimates_adjusted$std.all[parameter_estimates_adjusted$op == "=~" & parameter_estimates_adjusted$rhs == "Q3"], format = "f", digits = 3, decimal.mark = ".")`, `r formatC(parameter_estimates_adjusted$std.all[parameter_estimates_adjusted$op == "=~" & parameter_estimates_adjusted$rhs == "Q4"], format = "f", digits = 3, decimal.mark = ".")`, and `r formatC(parameter_estimates_adjusted$std.all[parameter_estimates_adjusted$op == "=~" & parameter_estimates_adjusted$rhs == "Q8"], format = "f", digits = 3, decimal.mark = ".")`, respectively. We retained these indicators on theoretical grounds to preserve coverage of pain, dependence on medical treatment, and physical safety. The estimates indicate that the common latent structure captures these facets only partially. The validation results support the specification fixed in calibration, including the Q3–Q4 residual covariance, and quantify its measurement limitations.
 
-O algoritmo convergiu plenamente para uma solução admissível, sem ocorrência de variâncias residuais negativas nem cargas padronizadas superiores à unidade. Esse diagnóstico atesta a regularidade matemática do ajuste, autorizando o avanço para a análise de ajuste global e local [@brown2015; @nye2022].
+The algorithm converged to an admissible solution with no negative residual variances or standardized loadings above one. These checks establish mathematical admissibility before the assessment of global and local fit [@brown2015; @nye2022].
 
-## Ajuste global do modelo modificado
+## Global fit of the modified model
 
-A @tbl-adjusted-model-fit-global reporta os índices de ajuste global do modelo modificado: $\chi^2$ com correção de escala, CFI, TLI e RMSEA robustos, intervalo de confiança de 90% do RMSEA e coeficiente SRMR, parametrizados para os 21 indicadores retidos.
+The @tbl-adjusted-model-fit-global reports global fit for the 21 retained indicators. The table gives the scaled $\chi^2$, robust CFI, TLI, and RMSEA, the 90% confidence interval for RMSEA, and SRMR.
 
 ```{r}
 #| label: tbl-adjusted-model-fit-global
-#| tbl-cap: "Ajuste global do modelo modificado, estimado por MLR/FIML."
+#| tbl-cap: "Global fit of the modified model estimated with MLR/FIML."
 #| echo: false
 
-# Prepare the formatted global fit table in Portuguese.
-fit_table_adjusted <- table_fit(fit_adjustedzemodel, lang = "pt")
+# Prepare the formatted global fit table with English labels.
+fit_table_adjusted <- table_fit(fit_adjustedzemodel, lang = "en")
 
 # Preserve full-precision measures for the values inserted in the text.
 fit_data_adjusted <- attr(fit_table_adjusted, "fit_data")
@@ -317,30 +317,30 @@ fit_table_adjusted
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-adjusted-model-fit-global" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-adjusted-model-fit-global" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Organizar as medidas de ajuste global do modelo modificado.
+Summarize the global fit measures for the modified model.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se `fit_adjustedzemodel`, estimado na subamostra de validação no bloco da @tbl-adjusted-parameters. Esse procedimento reaproveita o referido ajuste, sem nova leitura de dados.
+Use `fit_adjustedzemodel`, estimated in the validation subsample in the chunk for @tbl-adjusted-parameters. The procedure reuses the fit already in memory.
 
-**Procedimento**
+**Procedure**
 
-O procedimento aplica a função `table_fit()`, apresentada no racional da @tbl-model-fit-global, ao ajuste modificado. As métricas completas são recuperadas em `fit_data_adjusted` e organizadas em vetor nomeado. A tabela de apresentação é conferida e exportada com idênticos rótulos, ordem e valores numéricos.
+The procedure applies `table_fit()`, described in the rationale for @tbl-model-fit-global, to the modified model. It retrieves the full-precision measures in `fit_data_adjusted` and organizes them in a named vector. The chunk checks the formatted table and exports the same labels, order, and numerical values.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar a síntese e salvar `tbl-adjusted-model-fit-global.csv` em `Output/Results/Tables`, sem repetir a estimação.
+Run the chunk to display the summary and save `tbl-adjusted-model-fit-global.csv` in `Output/Results/Tables` using the existing fit.
 
 ```{r}
 #| eval: false
 #| code-fold: true
 
-# Prepare the formatted global fit table in Portuguese.
-fit_table_adjusted <- table_fit(fit_adjustedzemodel, lang = "pt")
+# Prepare the formatted global fit table with English labels.
+fit_table_adjusted <- table_fit(fit_adjustedzemodel, lang = "en")
 
 # Preserve full-precision measures for the values inserted in the text.
 fit_data_adjusted <- attr(fit_table_adjusted, "fit_data")
@@ -368,19 +368,19 @@ fit_table_adjusted
 
 ::::
 
-A especificação ajustada exibiu CFI robusto de `r formatC(fit_measures_adjusted["cfi.robust"], format = "f", digits = 3, decimal.mark = ",")`, TLI robusto de `r formatC(fit_measures_adjusted["tli.robust"], format = "f", digits = 3, decimal.mark = ",")`, RMSEA robusto de `r formatC(fit_measures_adjusted["rmsea.robust"], format = "f", digits = 3, decimal.mark = ",")` e SRMR de `r formatC(fit_measures_adjusted["srmr"], format = "f", digits = 3, decimal.mark = ",")`. As magnitudes mostram-se expressivamente mais favoráveis em comparação às estimativas das estruturas originais detalhadas na @sec-model-fit. Como esse confronto engloba composições de indicadores e subamostras distintas, ele não configura teste formal de superioridade paramétrica. O foco analítico repousa na adequação confirmatória da especificação modificada perante os dados de validação. No tocante ao ajuste estreito, o teste da hipótese nula de RMSEA robusto $\leq 0,05$ revelou $p = `r formatC(fit_measures_adjusted["rmsea.pvalue.robust"], format = "f", digits = 3, decimal.mark = ",")`$, não se rejeitando a hipótese de ajuste próximo na subamostra de validação.
+For the modified specification, robust CFI was `r formatC(fit_measures_adjusted["cfi.robust"], format = "f", digits = 3, decimal.mark = ".")`, robust TLI was `r formatC(fit_measures_adjusted["tli.robust"], format = "f", digits = 3, decimal.mark = ".")`, robust RMSEA was `r formatC(fit_measures_adjusted["rmsea.robust"], format = "f", digits = 3, decimal.mark = ".")`, and SRMR was `r formatC(fit_measures_adjusted["srmr"], format = "f", digits = 3, decimal.mark = ".")`. These values indicated better fit than the estimates for the original models in @sec-model-fit. The comparison is descriptive because the models use different sets of indicators and different subsamples. The confirmatory assessment concerns how well the modified specification fits the validation data. The test of close fit, with a null hypothesis of robust RMSEA $\leq 0.05$, yielded $p = `r formatC(fit_measures_adjusted["rmsea.pvalue.robust"], format = "f", digits = 3, decimal.mark = ".")`$. The test therefore did not reject close fit in the validation subsample.
 
-## Confiabilidade dos escores
+## Score reliability
 
-A @tbl-adjusted-domain-reliability expõe os coeficientes ômega e GLB calculados para os quatro escores com os 21 itens retidos. O ômega reproduz a parametrização do modelo modificado, incorporando as covariâncias residuais Q3–Q4 e Q17–Q18, ao passo que o GLB repousa na premissa algébrica de independência residual [@flora2020; @cho2022; @trizano-hermosilla2016].
+The @tbl-adjusted-domain-reliability reports omega and GLB for the four scores based on the 21 retained items. Omega follows the modified model and incorporates the Q3–Q4 and Q17–Q18 residual covariances. The algebraic GLB assumes residual independence [@flora2020; @cho2022; @trizano-hermosilla2016].
 
 ```{r}
 #| label: tbl-adjusted-domain-reliability
-#| tbl-cap: "Confiabilidade dos escores no modelo modificado."
+#| tbl-cap: "Score reliability for the modified model."
 #| echo: false
 
-# Prepare the formatted score reliability table in Portuguese.
-reliability_table_adjusted <- table_reliability(fit_adjustedzemodel, lang = "pt")
+# Prepare the formatted score reliability table with English labels.
+reliability_table_adjusted <- table_reliability(fit_adjustedzemodel, lang = "en")
 
 # Preserve full-precision coefficients for the values inserted in the text.
 reliability_adjusted <- attr(reliability_table_adjusted, "reliability_data")
@@ -403,32 +403,32 @@ reliability_table_adjusted
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-adjusted-domain-reliability" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-adjusted-domain-reliability" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Recalcular a confiabilidade dos escores correspondentes aos itens retidos no modelo modificado.
+Recalculate reliability for scores based on the retained items in the modified model.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se `fit_adjustedzemodel`, estimado na subamostra de validação no bloco da @tbl-adjusted-parameters. Esse procedimento reutiliza o referido ajuste.
+Reuse `fit_adjustedzemodel`, estimated in the validation subsample in the chunk for @tbl-adjusted-parameters.
 
-**Procedimento**
+**Procedure**
 
-A chamada utiliza `table_reliability()`, apresentada no racional da @tbl-domain-reliability. A composição de cada escore é obtida do ajuste modificado; ômega e GLB correspondem ao mesmo conjunto de itens em cada domínio.
+The call uses `table_reliability()`, described in the rationale for @tbl-domain-reliability. The item composition of each score comes from the modified model. Omega and GLB use the same set of items within each domain.
 
-O atributo `reliability_data` preserva coeficientes completos, composição dos escores e resultados nativos para consulta. O conteúdo de `table_data` é verificado e exportado com os mesmos rótulos e valores apresentados.
+The `reliability_data` attribute retains the full-precision coefficients, score composition, and original results for inspection. The chunk checks `table_data` and exports the same labels and values shown in the table.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar a confiabilidade e salvar `tbl-adjusted-domain-reliability.csv` em `Output/Results/Tables`, utilizando o ajuste existente.
+Run the chunk with the existing fit to display the reliability estimates and save `tbl-adjusted-domain-reliability.csv` in `Output/Results/Tables`.
 
 ```{r}
 #| eval: false
 #| code-fold: true
 
-# Prepare the formatted score reliability table in Portuguese.
-reliability_table_adjusted <- table_reliability(fit_adjustedzemodel, lang = "pt")
+# Prepare the formatted score reliability table with English labels.
+reliability_table_adjusted <- table_reliability(fit_adjustedzemodel, lang = "en")
 
 # Preserve full-precision coefficients for the values inserted in the text.
 reliability_adjusted <- attr(reliability_table_adjusted, "reliability_data")
@@ -453,19 +453,19 @@ reliability_table_adjusted
 
 ::::
 
-A reespecificação redefiniu a composição dos escores Psicológico, Físico e Meio Ambiente, mantendo-se intacto o fator Relações Sociais com seus três itens. Na subamostra de validação, os coeficientes ômega dos escores Psicológico, Social e Meio Ambiente suplantaram o limiar de 0,70. No domínio Físico, a estimativa fixou-se em `r formatC(reliability_adjusted$omega[reliability_adjusted$factor == "physical"], format = "f", digits = 3, decimal.mark = ",")`, situando-se marginalmente abaixo dessa referência. Os índices GLB superaram 0,70 em todos os quatro domínios [@cho2022; @trizano-hermosilla2016].
+The respecification changed the item composition of the Psychological, Physical, and Environment scores and retained all three Social Relationships items. In the validation subsample, omega exceeded 0.70 for Psychological, Social Relationships, and Environment. For Physical, the estimate was `r formatC(reliability_adjusted$omega[reliability_adjusted$factor == "physical"], format = "f", digits = 3, decimal.mark = ".")`, just below that benchmark. GLB estimates exceeded 0.70 in all four domains [@cho2022; @trizano-hermosilla2016].
 
-As estimativas de ômega oscilaram entre `r formatC(min(reliability_adjusted$omega), format = "f", digits = 3, decimal.mark = ",")` e `r formatC(max(reliability_adjusted$omega), format = "f", digits = 3, decimal.mark = ",")`, enquanto os valores de GLB situaram-se entre `r formatC(min(reliability_adjusted$glb), format = "f", digits = 3, decimal.mark = ",")` e `r formatC(max(reliability_adjusted$glb), format = "f", digits = 3, decimal.mark = ",")`. A interpretação desses números perante a estrutura original H~0~ deve considerar o estreitamento conceitual decorrente da exclusão de itens e a independência da amostra de teste.
+Omega ranged from `r formatC(min(reliability_adjusted$omega), format = "f", digits = 3, decimal.mark = ".")` to `r formatC(max(reliability_adjusted$omega), format = "f", digits = 3, decimal.mark = ".")`, and GLB ranged from `r formatC(min(reliability_adjusted$glb), format = "f", digits = 3, decimal.mark = ".")` to `r formatC(max(reliability_adjusted$glb), format = "f", digits = 3, decimal.mark = ".")`. Comparisons with the original H~0~ structure should account for the narrower content coverage after item removal and the use of an independent test subsample.
 
-## Avaliação por 3DFI {#sec-adjusted-dddfi}
+## Assessment using 3DFI {#sec-adjusted-dddfi}
 
-A avaliação confirmatória da especificação ajustada na subamostra de validação fundamenta-se na metodologia 3DFI exposta na @sec-theory-fit. A calibração de pontos de corte dinâmicos qualifica o grau de ajuste aproximado mediante a indução controlada de discrepâncias médias absolutas nas correlações, sem necessidade de arbitrar trajetórias específicas de má especificação. Ao passo que a simulação descrita na @sec-model-fit confrontou o modelo com uma alternativa estrutural pré-determinada, o objetivo da presente análise consiste em mensurar a magnitude tolerável do desajuste residual remanescente [@mcneish2024]. Trata-se de uma avaliação graduada da solução após o refinamento exploratório, respondendo a perguntas complementares: a distância em relação ao ajuste exato nas estruturas iniciais e o nível de concordância empírica aproximada no modelo modificado.
+The confirmatory assessment of the modified specification in the validation subsample uses the 3DFI method described in @sec-theory-fit. The dynamic cutoffs grade approximate fit by introducing controlled mean absolute discrepancies into the correlations. The method does not require choosing specific patterns of misspecification. The simulation in @sec-model-fit tested a predetermined structural alternative. Here, we assess how much residual misfit remains within tolerable limits [@mcneish2024]. The two analyses address complementary questions: how far the original structures depart from exact fit and how closely the modified model fits the data after exploratory refinement.
 
-O procedimento simula 1.000 amostras com base nos 21 indicadores, incorporando as assimetrias distributivas empíricas sob o estimador MLR. Fixaram-se três níveis médios de discrepância absoluta (MAD): 0,038, 0,050 e 0,060, representativos dos patamares de ajuste estreito (*close*), aceitável (*fair*) e medíocre (*mediocre*), segundo as diretrizes de @mcneish2024. A @tbl-adjusted-dfi-cutoffs consolida os pontos de corte dinâmicos para CFI, RMSEA e limite superior do intervalo de confiança de 90% do RMSEA.
+The procedure simulates 1,000 samples based on the 21 indicators and incorporates observed distributional asymmetry under MLR. We set mean absolute discrepancy (MAD) to 0.038, 0.050, and 0.060 for *close*, *fair*, and *mediocre* fit, following @mcneish2024. The @tbl-adjusted-dfi-cutoffs reports the dynamic cutoffs for CFI, RMSEA, and the upper bound of the 90% RMSEA confidence interval.
 
 ```{r}
 #| label: tbl-adjusted-dfi-cutoffs
-#| tbl-cap: "Limites 3DFI calibrados para o modelo modificado."
+#| tbl-cap: "3DFI cutoffs calibrated for the modified model."
 #| echo: false
 
 # Reuse the saved DDDFI calibration or compute it when unavailable.
@@ -501,7 +501,7 @@ dfi_adjusted <- readRDS(
 stopifnot(dfi_adjusted$n == nrow(validation_data))
 
 # Format the calibrated DDDFI reference table.
-dfi_table_adjusted <- table_3dfi(dfi_adjusted, lang = "pt")
+dfi_table_adjusted <- table_3dfi(dfi_adjusted, lang = "en")
 
 # Export exactly the content displayed in the table.
 dfi_table_data_adjusted <- attr(dfi_table_adjusted, "table_data")
@@ -517,27 +517,27 @@ dfi_table_adjusted
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-adjusted-dfi-cutoffs" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-adjusted-dfi-cutoffs" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Calibrar e apresentar limites de ajuste aproximado para o modelo modificado por discrepância direta.
+Calibrate and report approximate-fit cutoffs for the modified model by introducing discrepancies directly.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `validation_data` e `fit_adjustedzemodel`, obtidos na @tbl-adjusted-parameters para a validação (`sample_group == 1`), além de `SEED` e do mecanismo de cache da rotina geral. A calibração dos limites é armazenada em `Data/IntermediateData/dfi_adjusted.rds`.
+Use `validation_data` and `fit_adjustedzemodel` from @tbl-adjusted-parameters for validation (`sample_group == 1`), along with `SEED` and the cache mechanism in the general procedure. The cutoff calibration is stored in `Data/IntermediateData/dfi_adjusted.rds`.
 
-**Procedimento**
+**Procedure**
 
-A função `dynamic::DDDFI()` implementa o 3DFI e recebe o modelo ajustado em `model` e a amostra de validação diretamente em `data`. O procedimento seleciona internamente os indicadores presentes no modelo. A chamada utiliza `scale = "nonnormal"`, `estimator = "MLR"`, 1.000 replicações e discrepâncias médias absolutas de 0,038, 0,050 e 0,060. A semente é fixada antes da simulação, e `plot.dfi = FALSE` desativa a produção dos gráficos internos.
+The `dynamic::DDDFI()` function implements 3DFI and receives the modified model in `model` and the validation sample in `data`. It selects the indicators included in the model internally. The call uses `scale = "nonnormal"`, `estimator = "MLR"`, 1,000 replications, and mean absolute discrepancies of 0.038, 0.050, and 0.060. The chunk sets the seed before simulation, and `plot.dfi = FALSE` suppresses the built-in plots.
 
-`cache_or_run()` reutiliza o resultado disponível ou executa a calibração; antes de salvar um novo resultado, remove os dados simulados para reduzir seu tamanho. O arquivo compacto é então lido do disco e seu tamanho amostral é conferido contra `validation_data`.
+The `cache_or_run()` function reuses the stored result or runs the calibration. Before saving a new result, it removes the simulated datasets to reduce file size. The chunk then reads the compact file and checks its sample size against `validation_data`.
 
-A função `table_3dfi()` recebe essa calibração e retorna a tabela; sua auxiliar `tidy_3dfi()` organiza as referências próximo, razoável e medíocre. A apresentação reúne MAD solicitado e simulado, CFI, RMSEA e limite superior do IC de 90% do RMSEA, com três casas decimais e rótulos em português. A exportação utiliza `table_data`, preservando as células apresentadas.
+The `table_3dfi()` function takes the calibration results and returns the table. Its helper, `tidy_3dfi()`, organizes the close, fair, and mediocre references. The table gives the requested and simulated MAD, CFI, RMSEA, and the upper bound of the 90% RMSEA confidence interval, with three decimal places and English labels. The export uses `table_data` to preserve the displayed cells.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para obter ou reutilizar `dfi_adjusted`, apresentar os limites e salvar `tbl-adjusted-dfi-cutoffs.csv` em `Output/Results/Tables`. A calibração permanece disponível para a figura seguinte.
+Run the chunk to obtain or reuse `dfi_adjusted`, display the cutoffs, and save `tbl-adjusted-dfi-cutoffs.csv` in `Output/Results/Tables`. The next figure uses the same calibration.
 
 ```{r}
 #| eval: false
@@ -576,7 +576,7 @@ dfi_adjusted <- readRDS(
 stopifnot(dfi_adjusted$n == nrow(validation_data))
 
 # Format the calibrated DDDFI reference table.
-dfi_table_adjusted <- table_3dfi(dfi_adjusted, lang = "pt")
+dfi_table_adjusted <- table_3dfi(dfi_adjusted, lang = "en")
 
 # Export exactly the content displayed in the table.
 dfi_table_data_adjusted <- attr(dfi_table_adjusted, "table_data")
@@ -594,12 +594,12 @@ dfi_table_adjusted
 
 ::::
 
-A @fig-dfi-adjusted-fair ilustra a referência de ajuste aceitável (*fair*), confrontando as distribuições simuladas de CFI e RMSEA na condição nula e sob a perturbação programada. O contraste entre limites dinâmicos e referências convencionais demonstra a sensibilidade das métricas às propriedades empíricas da amostra.
+The @fig-dfi-adjusted-fair illustrates the *fair* fit reference by comparing simulated CFI and RMSEA distributions under the null condition and the specified perturbation. Comparing the dynamic and conventional cutoffs shows how the reference values depend on the empirical properties of the sample.
 
 ```{r}
 #| label: fig-dfi-adjusted-fair
-#| fig-cap: "Distribuições simuladas de CFI e RMSEA e limites dinâmicos da referência razoável (fair), com limites convencionais para comparação."
-#| fig-alt: "Histogramas de CFI e RMSEA nas condições simuladas, com linhas para os limites dinâmicos e convencionais."
+#| fig-cap: "Simulated CFI and RMSEA distributions with dynamic cutoffs for the fair fit reference and conventional cutoffs for comparison."
+#| fig-alt: "Histograms of CFI and RMSEA under the simulated conditions, with lines marking dynamic and conventional cutoffs."
 #| fig-width: 10
 #| fig-height: 5
 #| echo: false
@@ -625,25 +625,25 @@ ggplot2::ggsave(
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-dfi-adjusted-fair" collapse="true"}
+::: {.callout-note title="Rationale for @fig-dfi-adjusted-fair" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Comparar as distribuições simuladas de CFI e RMSEA sob referência e discrepância razoável, com limites calibrados e convencionais.
+Compare the simulated CFI and RMSEA distributions under the reference condition and the fair discrepancy level, using calibrated and conventional cutoffs.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se `dfi_adjusted`, obtido no bloco da @tbl-adjusted-dfi-cutoffs. A reconstrução requer os índices persistidos em `$indices`.
+Use `dfi_adjusted` from the chunk for @tbl-adjusted-dfi-cutoffs. Reconstructing the plot requires the indices stored in `$indices`.
 
-**Procedimento**
+**Procedure**
 
-A função `plot_3dfi()`, de [helpers.R](../Scripts/DataAppendixScripts/helpers.R), recebe a calibração salva e a referência desejada: `"Close"`, `"Fair"` ou `"Mediocre"`. Essas opções selecionam, respectivamente, as distribuições `CFI_L1`/`RMSEA_L1`, `CFI_L2`/`RMSEA_L2` ou `CFI_L3`/`RMSEA_L3`, sempre comparadas com `CFI_L0` e `RMSEA_L0`. Na presente figura, adota-se `reference = "Fair"`. As colunas `SRMR_L*` não são utilizadas: nessa implementação armazenam limites superiores do intervalo do RMSEA.
+The `plot_3dfi()` function in [helpers.R](../Scripts/DataAppendixScripts/helpers.R) takes the saved calibration and the reference level, `"Close"`, `"Fair"`, or `"Mediocre"`. These options select `CFI_L1`/`RMSEA_L1`, `CFI_L2`/`RMSEA_L2`, or `CFI_L3`/`RMSEA_L3`, respectively, always compared with `CFI_L0` and `RMSEA_L0`. This figure uses `reference = "Fair"`. The `SRMR_L*` columns store upper confidence bounds for RMSEA in this implementation and are omitted from the figure.
 
-A função recupera os limites dinâmicos da linha correspondente à referência escolhida e acrescenta os valores convencionais CFI = 0,95 e RMSEA = 0,06. A figura sobrepõe histogramas e apresenta as linhas de corte em painéis separados. Os atributos `plot_data` e `plot_cutoffs` preservam os dados utilizados. Para examinar outro nível, altere apenas `reference`; por exemplo, `plot_3dfi(dfi_adjusted, reference = "Mediocre")`.
+The function retrieves the dynamic cutoffs for the selected reference and adds the conventional values of CFI = 0.95 and RMSEA = 0.06. The figure overlays histograms and shows cutoff lines in separate panels. The `plot_data` and `plot_cutoffs` attributes retain the inputs. To examine another level, change only `reference`, as in `plot_3dfi(dfi_adjusted, reference = "Mediocre")`.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar `dfi_plot_fair` e salvar `fig-dfi-adjusted-fair.png` em `Output/Results/Figures`. O desenho utiliza a calibração salva, sem repetir a simulação.
+Run the chunk to display `dfi_plot_fair` and save `fig-dfi-adjusted-fair.png` in `Output/Results/Figures`. The plot uses the saved calibration without rerunning the simulation.
 
 ```{r}
 #| eval: false
@@ -672,19 +672,19 @@ ggplot2::ggsave(
 
 ::::
 
-Os coeficientes empíricos observados cumprem com folga os critérios da referência aceitável (*fair*): CFI de pelo menos `r formatC(as.numeric(dfi_adjusted$cutoffs["Fair", "CFI"]), format = "f", digits = 3, decimal.mark = ",")`, RMSEA de até `r formatC(as.numeric(dfi_adjusted$cutoffs["Fair", "RMSEA"]), format = "f", digits = 3, decimal.mark = ",")` e limite superior do intervalo de confiança de 90% do RMSEA de até `r formatC(as.numeric(dfi_adjusted$cutoffs["Fair", "90% CI"]), format = "f", digits = 3, decimal.mark = ",")`. A referência de ajuste estreito (*close*), mais rigorosa, não foi plenamente atingida. Desse modo, o procedimento 3DFI classifica o comportamento do modelo modificado como aceitável perante os dados de validação.
+The observed fit indices met the *fair* criteria with room to spare. The criteria required CFI of at least `r formatC(as.numeric(dfi_adjusted$cutoffs["Fair", "CFI"]), format = "f", digits = 3, decimal.mark = ".")`, RMSEA of at most `r formatC(as.numeric(dfi_adjusted$cutoffs["Fair", "RMSEA"]), format = "f", digits = 3, decimal.mark = ".")`, and an upper bound of the 90% RMSEA confidence interval of at most `r formatC(as.numeric(dfi_adjusted$cutoffs["Fair", "90% CI"]), format = "f", digits = 3, decimal.mark = ".")`. The model fell short of meeting all the more stringent *close* criteria. The 3DFI procedure therefore classified the modified model's fit to the validation data as fair.
 
-## Diagnóstico local
+## Local diagnostics
 
-O diagnóstico local mapeia os desajustes residuais remanescentes no modelo modificado sob a amostra de validação. A @tbl-adjusted-modification-indices-top20 elenca os vinte maiores MI acompanhados de seus respectivos EPC brutos e padronizados. Esses indicadores sinalizam o ganho potencial derivado da liberação isolada de parâmetros e devem ser cotejados com as cargas fatoriais e a matriz de resíduos [@nye2022; @crede2019].
+The local diagnostics identify remaining misfit in the modified model in the validation sample. The @tbl-adjusted-modification-indices-top20 lists the 20 largest MIs with their unstandardized and standardized EPCs. These measures indicate the potential improvement from freeing individual parameters and should be interpreted alongside the factor loadings and residual matrix [@nye2022; @crede2019].
 
 ```{r}
 #| label: tbl-adjusted-modification-indices-top20
-#| tbl-cap: "Vinte maiores índices de modificação do modelo modificado, com EPC bruto e padronizado."
+#| tbl-cap: "The 20 largest modification indices for the modified model, with unstandardized and standardized EPCs."
 #| echo: false
 
-# Prepare the twenty largest modification indices in Portuguese.
-mi_table_adjusted <- table_mi(fit_adjustedzemodel, lang = "pt")
+# Prepare the twenty largest modification indices with English labels.
+mi_table_adjusted <- table_mi(fit_adjustedzemodel, lang = "en")
 
 # Validate and export exactly the content displayed in the table.
 mi_table_data_adjusted <- attr(mi_table_adjusted, "table_data")
@@ -706,32 +706,32 @@ mi_table_adjusted
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-adjusted-modification-indices-top20" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-adjusted-modification-indices-top20" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Examinar as vinte maiores relações candidatas à liberação após as modificações do modelo.
+Examine the 20 leading candidates for freeing parameters after the model modifications.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se `fit_adjustedzemodel`, estimado na amostra de validação no bloco da @tbl-adjusted-parameters. Esse procedimento reaproveita o referido ajuste.
+Reuse `fit_adjustedzemodel`, estimated in the validation sample in the chunk for @tbl-adjusted-parameters.
 
-**Procedimento**
+**Procedure**
 
-O bloco aplica a função `table_mi()`, apresentada no racional da @tbl-modification-indices-top20, ao ajuste modificado. O lavaan calcula e ordena os MI, com EPC bruto e padronizado, e exclui parâmetros já livres e MI indisponíveis. A rotina apresenta as primeiras vinte relações e formata a tabela.
+The chunk applies `table_mi()`, described in the rationale for @tbl-modification-indices-top20, to the modified model. The lavaan routine computes and sorts the MIs, supplies unstandardized and standardized EPCs, and omits parameters that are already free and rows with unavailable MIs. The chunk shows the first 20 relationships in a formatted table.
 
-O atributo `mi_data` preserva a saída completa do lavaan com precisão completa para uso no texto. Após a verificação de `table_data`, as mesmas vinte relações exibidas são exportadas. Os operadores lavaan são preservados no documento e como texto comum no CSV.
+The `mi_data` attribute retains the full lavaan output at its original precision for reporting in the text. After checking `table_data`, the chunk exports the same 20 relationships. The lavaan operators appear in the document and are stored as plain text in the CSV.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar a tabela e salvar `tbl-adjusted-modification-indices-top20.csv` em `Output/Results/Tables`. A inspeção utiliza o ajuste fechado na validação e não libera novos parâmetros; suas sugestões não são aplicadas como novo refinamento nessa amostra.
+Run the chunk to display the table and save `tbl-adjusted-modification-indices-top20.csv` in `Output/Results/Tables`. The inspection uses the specification fixed before validation. All parameter constraints remain in place, and the diagnostics do not lead to further refinement in this subsample.
 
 ```{r}
 #| eval: false
 #| code-fold: true
 
-# Prepare the twenty largest modification indices in Portuguese.
-mi_table_adjusted <- table_mi(fit_adjustedzemodel, lang = "pt")
+# Prepare the twenty largest modification indices with English labels.
+mi_table_adjusted <- table_mi(fit_adjustedzemodel, lang = "en")
 
 # Validate and export exactly the content displayed in the table.
 mi_table_data_adjusted <- attr(mi_table_adjusted, "table_data")
@@ -755,12 +755,12 @@ mi_table_adjusted
 
 ::::
 
-A @fig-residual-correlations-adjusted exibe as divergências entre as correlações bivariadas observadas e aquelas reproduzidas pela estrutura de 21 itens. Cada par é representado uma única vez, associando-se a saturação de cor à magnitude absoluta do resíduo. O limiar prático de $|r_{res}| \geq 0,10$ serve de guia para identificação dos pontos residuais de desajuste.
+The @fig-residual-correlations-adjusted shows differences between observed bivariate correlations and those reproduced by the 21-item model. Each pair appears once, with color saturation indicating the absolute magnitude of its residual. The practical threshold of $|r_{res}| \geq 0.10$ guides identification of remaining local misfit.
 
 ```{r}
 #| label: fig-residual-correlations-adjusted
-#| fig-cap: "Resíduos de correlação do modelo modificado. As cores representam magnitudes absolutas; os rótulos preservam o sinal."
-#| fig-alt: "Mapa triangular das diferenças entre correlações observadas e reproduzidas para os 21 indicadores do modelo modificado."
+#| fig-cap: "Correlation residuals for the modified model. Color indicates absolute magnitude, and numerical labels show signed values."
+#| fig-alt: "Triangular heatmap of differences between observed and model-implied correlations for the 21 indicators of the modified model."
 #| fig-width: 8
 #| fig-height: 7
 #| fig-align: center
@@ -792,23 +792,23 @@ residual_heatmap_adjusted
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-residual-correlations-adjusted" collapse="true"}
+::: {.callout-note title="Rationale for @fig-residual-correlations-adjusted" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Examinar as diferenças entre correlações observadas e reproduzidas pelo modelo modificado.
+Examine differences between observed correlations and those reproduced by the modified model.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `fit_adjustedzemodel`, estimado na subamostra de validação no bloco da @tbl-adjusted-parameters, e os parâmetros gerais da rotina.
+Use `fit_adjustedzemodel`, estimated in the validation subsample in the chunk for @tbl-adjusted-parameters, and the general settings for the procedure.
 
-**Procedimento**
+**Procedure**
 
-A chamada aplica `plot_stdres()`, apresentada no racional da @fig-residual-correlations, ao ajuste modificado. O mapa mantém a ordem dos indicadores, a cor pela magnitude absoluta e os rótulos com sinal. Os atributos preservam a matriz e os pares com precisão original para exportação e valores no texto.
+The call applies `plot_stdres()`, described in the rationale for @fig-residual-correlations, to the modified model. The heatmap retains indicator order, uses color for absolute magnitude, and shows signed numerical labels. The attributes retain the matrix and item pairs at their original precision for export and reporting in the text.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar o mapa e salvar `residual-correlations-adjusted.csv` em `Output/Results/Tables` e `fig-residual-correlations-adjusted.png` em `Output/Results/Figures`.
+Run the chunk to display the heatmap and save `residual-correlations-adjusted.csv` in `Output/Results/Tables` and `fig-residual-correlations-adjusted.png` in `Output/Results/Figures`.
 
 ```{r}
 #| eval: false
@@ -842,39 +842,39 @@ residual_heatmap_adjusted
 
 ::::
 
-O resíduo absoluto de maior magnitude fixou-se em `r formatC(max(abs(residual_correlations_adjusted$residual)), format = "f", digits = 3, decimal.mark = ",")`, registrando-se que apenas `r sum(abs(residual_correlations_adjusted$residual) >= 0.10)` dos `r nrow(residual_correlations_adjusted)` pares avaliados ultrapassam o limiar prático de 0,10. A integração desse mapa com os parâmetros fatoriais e a tabela de MI/EPC delimita com clareza as discrepâncias remanescentes. O par Q8–Q9 lidera tanto o ranking de MI quanto a maior discrepância correlacional isolada, acompanhado de perto pela associação entre Q9 e Q23. A demanda de carga cruzada do item Q6 no fator Físico atinge EPC padronizado de `r formatC(with(attr(mi_table_adjusted, "mi_data"), sepc.all[lhs == "physical" & op == "=~" & rhs == "Q6"]), format = "f", digits = 3, decimal.mark = ",")`, figurando entre as ressalvas diagnósticas documentadas. Cumpre salientar que esses índices projetam estimativas pontuais sob liberação univariada, não representando parâmetros de um modelo reajustado.
+The largest absolute residual was `r formatC(max(abs(residual_correlations_adjusted$residual)), format = "f", digits = 3, decimal.mark = ".")`. Only `r sum(abs(residual_correlations_adjusted$residual) >= 0.10)` of the `r nrow(residual_correlations_adjusted)` item pairs met or exceeded the practical threshold of 0.10. The heatmap, factor estimates, and MI and EPC table jointly identify the remaining discrepancies. Q8–Q9 had both the highest MI and the largest individual correlation residual, followed closely in residual magnitude by Q9–Q23. The suggested cross-loading of Q6 on Physical had a standardized EPC of `r formatC(with(attr(mi_table_adjusted, "mi_data"), sepc.all[lhs == "physical" & op == "=~" & rhs == "Q6"]), format = "f", digits = 3, decimal.mark = ".")` and was among the remaining diagnostic concerns. These indices describe what to expect when freeing one parameter at a time. The model was not refitted with these changes.
 
-A reespecificação consolidou um modelo parcimonioso de quatro fatores com 21 indicadores, resguardando os três itens do domínio Social, mantendo a covariância de erro Q3–Q4 e incorporando a dependência entre Q17 e Q18. Na subamostra de validação, a solução satisfez os critérios de ajuste aceitável do 3DFI e não teve rejeitada a hipótese de ajuste próximo pelo teste do RMSEA. Os coeficientes ômega superaram 0,70 nos domínios Psicológico, Social e Meio Ambiente. No domínio Físico, o ômega ficou abaixo dessa referência, conforme reportado na análise de confiabilidade. Adota-se essa especificação, fundamentada na calibração e avaliada na validação, para orientar as conclusões metodológicas do estudo, recomendando-se cautela quanto à cobertura conceitual reduzida dos domínios.
+The respecification yielded a parsimonious four-factor model with 21 indicators. It retained the three Social Relationships items and the Q3–Q4 residual covariance and added residual dependence between Q17 and Q18. In the validation subsample, the solution met the 3DFI criteria for fair fit, and the RMSEA test did not reject the null hypothesis of close fit. Omega exceeded 0.70 for Psychological, Social Relationships, and Environment. For Physical, omega fell below this benchmark, as reported in the reliability analysis. We use this specification, developed in calibration and evaluated in validation, to draw the study's methodological conclusions. The remaining scores cover a narrower range of domain content and should be interpreted accordingly.
 
-## Invariância de medida {#sec-measurement-invariance}
+## Measurement invariance {#sec-measurement-invariance}
 
-A etapa conclusiva afere a estabilidade estrutural do modelo de 21 indicadores ao longo da partição amostral entre calibração e validação. A análise fatorial confirmatória multigrupo assegura a identificação simultânea de ambas as subamostras, examinando a comparabilidade dos parâmetros de mensuração. O nível configural afere se a configuração de fatores e indicadores mantém-se invariante entre os grupos, enquanto o nível métrico impõe restrições de igualdade sobre as cargas fatoriais não padronizadas [@fischer2019; @putnick2016].
+The final analysis assesses the structural stability of the 21-indicator model across the calibration and validation subsamples. Multigroup CFA fits both subsamples simultaneously and examines the comparability of their measurement parameters. Configural invariance assesses whether the same pattern of factors and indicators holds across groups. Metric invariance constrains the unstandardized factor loadings to equality [@fischer2019; @putnick2016].
 
-Embora a invariância métrica seja condição suficiente para a estabilidade estrutural das cargas fatoriais, os níveis escalar e estrito estendem a avaliação, impondo sucessivamente a equivalência dos interceptos e das variâncias residuais [@putnick2016]. Todas as especificações mantêm o estimador MLR/FIML e as covariâncias residuais Q3–Q4 e Q17–Q18 livres em cada subamostra.
+Metric invariance establishes stability of the factor loadings across groups. Scalar and strict invariance extend the assessment by successively imposing equal intercepts and equal residual variances [@putnick2016]. All specifications use MLR/FIML and estimate the Q3–Q4 and Q17–Q18 residual covariances freely in each subsample.
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Como a invariância de medida foi configurada" collapse="true"}
+::: {.callout-note title="How the measurement invariance models were specified" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Estimar os modelos configural, métrico, escalar e estrito para avaliar a invariância de medida entre calibração e validação.
+Fit the configural, metric, scalar, and strict models to assess measurement invariance across the calibration and validation subsamples.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `adjustedzemodel`, definido em [models.R](../Scripts/DataAppendixScripts/models.R), e a partição persistida em `Data/AnalysisData/whoqol_cv.csv`. A preparação geral da seção disponibiliza os pacotes e a especificação do modelo de 21 indicadores.
+Use `adjustedzemodel`, defined in [models.R](../Scripts/DataAppendixScripts/models.R), and the saved partition in `Data/AnalysisData/whoqol_cv.csv`. The general setup for this section loads the packages and the 21-indicator model specification.
 
-**Procedimento**
+**Procedure**
 
-O bloco recupera a base completa sem repetir a divisão. A variável `sample_group` identifica calibração (`0`) e validação (`1`), nessa ordem, com a calibração como referência. O argumento `group` solicita o ajuste multigrupo, mantendo as duas amostras identificadas.
+The chunk recovers the full dataset without repeating the split. The variable `sample_group` identifies calibration (`0`) and validation (`1`) in that order, with calibration as the reference group. The `group` argument fits the multigroup model and keeps the two subsamples identified.
 
-As quatro chamadas utilizam MLR, `missing = "fiml"` e `std.lv = TRUE`. No configural, a mesma estrutura é estimada nos dois grupos sem restrições de igualdade entre eles. No métrico, `group.equal = "loadings"` iguala as cargas não padronizadas. O escalar acrescenta a igualdade dos interceptos, e o estrito acrescenta a igualdade das variâncias residuais. As covariâncias residuais Q3–Q4 e Q17–Q18 permanecem livres por grupo em todos os níveis.
+All four calls use MLR, `missing = "fiml"`, and `std.lv = TRUE`. The configural model fits the same structure in both groups with no cross-group equality constraints. In the metric model, `group.equal = "loadings"` constrains unstandardized loadings to equality. The scalar model adds equal intercepts, and the strict model adds equal residual variances. The Q3–Q4 and Q17–Q18 residual covariances remain free in each group at every level.
 
-Com `std.lv = TRUE`, as variâncias fatoriais são fixadas em 1 nos dois grupos no configural. A partir do métrico, as variâncias do segundo grupo são estimadas livremente; a partir do escalar, suas médias fatoriais também são livres. Essas condições identificam os modelos sem acrescentar igualdade de variâncias ou médias fatoriais entre os grupos.
+With `std.lv = TRUE`, the configural model fixes factor variances to 1 in both groups. Starting at the metric level, factor variances are free in the second group. Starting at the scalar level, its factor means are also free. These settings identify the models without adding cross-group equality constraints on factor variances or means.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para criar `fit_configural`, `fit_metric`, `fit_scalar` e `fit_strict`. A estimação não apresenta os parâmetros individuais; os quatro objetos alimentam o bloco de comparação seguinte. Os ajustes configural e métrico também serão utilizados na permutação.
+Run the chunk to create `fit_configural`, `fit_metric`, `fit_scalar`, and `fit_strict`. The chunk keeps the individual parameter estimates in the fitted objects for the next comparison. The permutation test also uses the configural and metric fits.
 
 ```{r}
 #| label: setup-measurement-invariance
@@ -927,22 +927,22 @@ fit_strict <- lavaan::cfa(
 
 ::::
 
-A @tbl-invariance-tests apresenta os testes dos modelos e as diferenças robustas entre níveis hierárquicos. A avaliação considera o desajuste decorrente das restrições adicionais, distinguindo o teste de diferença da hipótese de ajuste exato de cada especificação sob correção robusta [@brown2015].
+The @tbl-invariance-tests reports the individual model tests and robust difference tests between successive invariance levels. The difference tests assess misfit attributable to the added constraints. Each individual model test assesses exact fit for that specification using the robust correction [@brown2015].
 
 ```{r}
 #| label: tbl-invariance-tests
-#| tbl-cap: "Testes dos modelos de invariância e diferenças robustas entre níveis hierárquicos."
+#| tbl-cap: "Measurement invariance model tests and robust difference tests between successive levels."
 #| echo: false
 
 
 # Collect the nested models in increasing restriction order.
 invariance_fits <- list(
-  "Configural" = fit_configural, "Métrico" = fit_metric,
-  "Escalar" = fit_scalar, "Estrito" = fit_strict
+  "Configural" = fit_configural, "Metric" = fit_metric,
+  "Scalar" = fit_scalar, "Strict" = fit_strict
 )
 
 # Prepare the model tests and robust consecutive difference tests.
-invariance_test_table <- table_lrt(invariance_fits, lang = "pt")
+invariance_test_table <- table_lrt(invariance_fits, lang = "en")
 
 # Export exactly the displayed labels and cells.
 readr::write_excel_csv2(
@@ -957,25 +957,25 @@ invariance_test_table
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-invariance-tests" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-invariance-tests" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Apresentar o teste de cada modelo e os testes robustos das restrições acrescentadas entre níveis consecutivos de invariância.
+Report the test for each model and the robust tests of constraints added between consecutive invariance levels.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `fit_configural`, `fit_metric`, `fit_scalar` e `fit_strict`, obtidos no bloco de estimação anterior. A função `table_lrt()` está definida em [helpers.R](../Scripts/DataAppendixScripts/helpers.R).
+Use `fit_configural`, `fit_metric`, `fit_scalar`, and `fit_strict` from the preceding estimation chunk. The `table_lrt()` function is defined in [helpers.R](../Scripts/DataAppendixScripts/helpers.R).
 
-**Procedimento**
+**Procedure**
 
-A lista `invariance_fits` reúne os ajustes na ordem configural, métrico, escalar e estrito. Seus nomes identificam as linhas. `table_lrt()` utiliza `tidy_lrt()` para extrair o qui-quadrado ajustado de cada modelo e obter de `lavaan::lavTestLRT()` os testes robustos de diferença, sem subtrair diretamente as estatísticas ajustadas. Cada linha compara o modelo com o anterior; a primeira não possui teste de diferença. O valor-p refere-se à diferença, não ao teste global de cada modelo.
+The `invariance_fits` list contains the configural, metric, scalar, and strict fits in that order. Its names label the rows. The `table_lrt()` function uses `tidy_lrt()` to extract the scaled chi-square for each model and obtains robust difference tests from `lavaan::lavTestLRT()` without directly subtracting the scaled statistics. Each row after the first compares the current model with its predecessor. The reported p-value belongs to the difference test.
 
-A apresentação inclui qui-quadrado, graus de liberdade, diferença de qui-quadrado, diferença de graus de liberdade e valor-p. AIC e BIC ficam omitidos por padrão; em outros usos, `information = TRUE` acrescenta essas colunas. As comparações pressupõem modelos aninhados sobre as mesmas variáveis e observações. O atributo `lrt_data` preserva os números completos e o resultado nativo do teste; `table_data` contém as células formatadas para exportação.
+The table gives chi-square, degrees of freedom, the chi-square difference, the difference in degrees of freedom, and the p-value. AIC and BIC are omitted by default. In other applications, `information = TRUE` adds those columns. The comparisons require nested models fitted to the same variables and observations. The `lrt_data` attribute retains the full-precision values and the original test result. The `table_data` attribute contains the formatted cells for export.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar a tabela e salvar `tbl-invariance-tests.csv` em `Output/Results/Tables`. A lista `invariance_fits` será reutilizada na tabela seguinte.
+Run the chunk to display the table and save `tbl-invariance-tests.csv` in `Output/Results/Tables`. The next table reuses `invariance_fits`.
 
 ```{r}
 #| eval: false
@@ -983,12 +983,12 @@ Execute o bloco para apresentar a tabela e salvar `tbl-invariance-tests.csv` em 
 
 # Collect the nested models in increasing restriction order.
 invariance_fits <- list(
-  "Configural" = fit_configural, "Métrico" = fit_metric,
-  "Escalar" = fit_scalar, "Estrito" = fit_strict
+  "Configural" = fit_configural, "Metric" = fit_metric,
+  "Scalar" = fit_scalar, "Strict" = fit_strict
 )
 
 # Prepare the model tests and robust consecutive difference tests.
-invariance_test_table <- table_lrt(invariance_fits, lang = "pt")
+invariance_test_table <- table_lrt(invariance_fits, lang = "en")
 
 # Export exactly the displayed labels and cells.
 readr::write_excel_csv2(
@@ -1005,17 +1005,17 @@ invariance_test_table
 
 ::::
 
-A restrição de igualdade sobre as cargas fatoriais foi sustentada pelos dados: o contraste entre os modelos métrico e configural exibiu $\Delta\chi^2$ robusto de `r formatC(attr(invariance_test_table, "lrt_data")$delta_chisq[2], format = "f", digits = 3, decimal.mark = ",")`, com `r formatC(attr(invariance_test_table, "lrt_data")$delta_df[2], format = "f", digits = 0, decimal.mark = ",")` graus de liberdade e $p = `r formatC(attr(invariance_test_table, "lrt_data")$p_difference[2], format = "f", digits = 3, decimal.mark = ",")`$. As etapas subsequentes mostraram-se igualmente consistentes: os contrastes escalar/métrico e estrito/escalar retornaram $p = `r formatC(attr(invariance_test_table, "lrt_data")$p_difference[3], format = "f", digits = 3, decimal.mark = ",")`$ e $p = `r formatC(attr(invariance_test_table, "lrt_data")$p_difference[4], format = "f", digits = 3, decimal.mark = ",")`$, respectivamente. Esse padrão empírico respalda a invariância métrica e estrita da versão reduzida do instrumento [@putnick2016].
+The data supported equality of the factor loadings. The metric versus configural comparison yielded a robust $\Delta\chi^2$ of `r formatC(attr(invariance_test_table, "lrt_data")$delta_chisq[2], format = "f", digits = 3, decimal.mark = ".")` with `r formatC(attr(invariance_test_table, "lrt_data")$delta_df[2], format = "f", digits = 0, decimal.mark = ".")` degrees of freedom and $p = `r formatC(attr(invariance_test_table, "lrt_data")$p_difference[2], format = "f", digits = 3, decimal.mark = ".")`$. The scalar versus metric and strict versus scalar comparisons yielded $p = `r formatC(attr(invariance_test_table, "lrt_data")$p_difference[3], format = "f", digits = 3, decimal.mark = ".")`$ and $p = `r formatC(attr(invariance_test_table, "lrt_data")$p_difference[4], format = "f", digits = 3, decimal.mark = ".")`$, respectively. This pattern supports metric and strict invariance of the reduced instrument [@putnick2016].
 
-A @tbl-invariance-fit-changes consolida a trajetória dos índices de ajuste e suas respectivas variações incrementais ($\Delta$).
+The @tbl-invariance-fit-changes reports the fit indices across models and their changes ($\Delta$) between consecutive levels.
 
 ```{r}
 #| label: tbl-invariance-fit-changes
-#| tbl-cap: "Índices de ajuste e suas mudanças entre níveis hierárquicos de invariância: CFI e RMSEA robustos e SRMR."
+#| tbl-cap: "Robust CFI and RMSEA, SRMR, and their changes between successive levels of measurement invariance."
 #| echo: false
 
 # Pair each fit index with its change relative to the preceding model.
-invariance_fit_table <- table_fit_changes(invariance_fits, lang = "pt")
+invariance_fit_table <- table_fit_changes(invariance_fits, lang = "en")
 
 # Export exactly the displayed labels and cells.
 readr::write_excel_csv2(
@@ -1030,32 +1030,32 @@ invariance_fit_table
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-invariance-fit-changes" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-invariance-fit-changes" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Apresentar CFI e RMSEA robustos e SRMR, intercalados com suas mudanças entre níveis hierárquicos de invariância.
+Report robust CFI and RMSEA and SRMR, with each index followed by its change between successive invariance levels.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `invariance_fits`, organizado no bloco da @tbl-invariance-tests, e `table_fit_changes()`, definida em [helpers.R](../Scripts/DataAppendixScripts/helpers.R).
+Use `invariance_fits` from the chunk for @tbl-invariance-tests and `table_fit_changes()`, defined in [helpers.R](../Scripts/DataAppendixScripts/helpers.R).
 
-**Procedimento**
+**Procedure**
 
-`table_fit_changes()` utiliza `tidy_fit_changes()` para extrair os índices dos ajustes e calcular as diferenças antes do arredondamento. As colunas alternam CFI/ΔCFI, RMSEA/ΔRMSEA e SRMR/ΔSRMR. Cada diferença corresponde ao modelo da linha menos o anterior: valores negativos de ΔCFI indicam queda, enquanto valores positivos de ΔRMSEA e ΔSRMR indicam aumento.
+The `table_fit_changes()` function uses `tidy_fit_changes()` to extract the indices and calculate differences before rounding. Each index is followed by its change: CFI/ΔCFI, RMSEA/ΔRMSEA, and SRMR/ΔSRMR. Each change is the value for the current model minus that for the preceding model. Negative ΔCFI indicates a decrease, and positive ΔRMSEA or ΔSRMR indicates an increase.
 
-A família robusta de CFI/RMSEA acompanha a estimação MLR. O atributo `fit_data` preserva os valores completos e a família dos índices; `table_data` fornece as células exibidas.
+The table uses the robust CFI and RMSEA appropriate to MLR. The `fit_data` attribute retains the full-precision values and the index family. The `table_data` attribute supplies the displayed cells.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar a tabela e salvar `tbl-invariance-fit-changes.csv` em `Output/Results/Tables`. A função utiliza os ajustes existentes, sem reestimar modelos ou executar permutações.
+Run the chunk to display the table and save `tbl-invariance-fit-changes.csv` in `Output/Results/Tables`. The function uses the existing fits without re-estimating the models or running permutations.
 
 ```{r}
 #| eval: false
 #| code-fold: true
 
 # Pair each fit index with its change relative to the preceding model.
-invariance_fit_table <- table_fit_changes(invariance_fits, lang = "pt")
+invariance_fit_table <- table_fit_changes(invariance_fits, lang = "en")
 
 # Export exactly the displayed labels and cells.
 readr::write_excel_csv2(
@@ -1072,37 +1072,37 @@ invariance_fit_table
 
 ::::
 
-A especificação configural registrou CFI robusto de `r formatC(attr(invariance_fit_table, "fit_data")$cfi[1], format = "f", digits = 3, decimal.mark = ",")`, RMSEA robusto de `r formatC(attr(invariance_fit_table, "fit_data")$rmsea[1], format = "f", digits = 3, decimal.mark = ",")` e SRMR de `r formatC(attr(invariance_fit_table, "fit_data")$srmr[1], format = "f", digits = 3, decimal.mark = ",")`. A fixação de igualdade sobre as cargas fatoriais aumentou o CFI em `r formatC(attr(invariance_fit_table, "fit_data")$delta_cfi[2], format = "f", digits = 4, decimal.mark = ",")` e atenuou o RMSEA em `r formatC(abs(attr(invariance_fit_table, "fit_data")$delta_rmsea[2]), format = "f", digits = 4, decimal.mark = ",")`, observando-se variação mínima no SRMR (`r formatC(attr(invariance_fit_table, "fit_data")$delta_srmr[2], format = "f", digits = 4, decimal.mark = ",")`). Esse comportamento indica que a imposição de invariância métrica não degradou a qualidade do ajuste.
+The configural model yielded robust CFI of `r formatC(attr(invariance_fit_table, "fit_data")$cfi[1], format = "f", digits = 3, decimal.mark = ".")`, robust RMSEA of `r formatC(attr(invariance_fit_table, "fit_data")$rmsea[1], format = "f", digits = 3, decimal.mark = ".")`, and SRMR of `r formatC(attr(invariance_fit_table, "fit_data")$srmr[1], format = "f", digits = 3, decimal.mark = ".")`. Constraining the loadings to equality increased CFI by `r formatC(attr(invariance_fit_table, "fit_data")$delta_cfi[2], format = "f", digits = 4, decimal.mark = ".")` and decreased RMSEA by `r formatC(abs(attr(invariance_fit_table, "fit_data")$delta_rmsea[2]), format = "f", digits = 4, decimal.mark = ".")`, with a small change in SRMR (`r formatC(attr(invariance_fit_table, "fit_data")$delta_srmr[2], format = "f", digits = 4, decimal.mark = ".")`). The metric constraints therefore did not degrade fit.
 
-Nos níveis escalar e estrito, os recuos observados no CFI fixaram-se em `r formatC(abs(attr(invariance_fit_table, "fit_data")$delta_cfi[3]), format = "f", digits = 4, decimal.mark = ",")` e `r formatC(abs(attr(invariance_fit_table, "fit_data")$delta_cfi[4]), format = "f", digits = 4, decimal.mark = ",")`, valores inferiores ao limiar convencional de alerta de 0,010 [@cheung2002; @chen2007]. O alinhamento entre os testes formais de diferença e a pequena magnitude das variações descritivas sustenta evidências de invariância de mensuração entre as amostras de calibração e validação [@putnick2016].
+CFI decreased by `r formatC(abs(attr(invariance_fit_table, "fit_data")$delta_cfi[3]), format = "f", digits = 4, decimal.mark = ".")` at the scalar level and by `r formatC(abs(attr(invariance_fit_table, "fit_data")$delta_cfi[4]), format = "f", digits = 4, decimal.mark = ".")` at the strict level. Both decreases were below the conventional warning threshold of 0.010 [@cheung2002; @chen2007]. The formal difference tests and the small descriptive changes support measurement invariance between the calibration and validation subsamples [@putnick2016].
 
-A equivalência métrica foi igualmente corroborada por teste de permutação estratificada para as variações de CFI, RMSEA e SRMR [@jorgensen2018]. Para tanto, redistribuíram-se aleatoriamente os rótulos de calibração e validação dentro de cada estrato de integridade de dados (completos vs. omissos), reestimando-se os modelos configural e métrico para averiguar a probabilidade empírica de observar alterações adversas nos índices.
+The stratified permutation test of changes in CFI, RMSEA, and SRMR also supported metric invariance [@jorgensen2018]. We randomly reassigned calibration and validation labels within each missingness stratum, defined by complete or incomplete responses, and refitted the configural and metric models to estimate the empirical probability of observing adverse changes in the indices.
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Como a permutação da invariância métrica foi realizada" collapse="true"}
+::: {.callout-note title="How the metric invariance permutation test was run" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Obter uma referência empírica para as mudanças de CFI robusto, RMSEA robusto e SRMR ao impor igualdade das cargas entre calibração e validação.
+Obtain empirical reference distributions for changes in robust CFI, robust RMSEA, and SRMR when constraining loadings to equality across the calibration and validation subsamples.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `fit_metric`, `fit_configural` e `cv_data`, obtidos no bloco de estimação da invariância, além de `SIM`, `SEED` e `cache_or_run()` da preparação geral. O estrato original de ausência está registrado em `missing_flag` e foi definido pelos 24 indicadores antes da divisão amostral.
+Use `fit_metric`, `fit_configural`, and `cv_data` from the invariance estimation chunk and `SIM`, `SEED`, and `cache_or_run()` from the general setup. The original missingness stratum is recorded in `missing_flag` and was defined using all 24 indicators before the sample split.
 
-**Procedimento**
+**Procedure**
 
-A função `permute_within_strata` alinha os grupos e os estratos à ordem dos participantes recuperada pelo ajuste, utilizando `lavInspect(..., "case.idx")`. Em cada repetição, os rótulos de calibração e validação são sorteados separadamente entre participantes completos e incompletos. Esse procedimento preserva as contagens originais de cada estrato por grupo, sem alterar respostas ou padrões de ausência. O argumento `datafun` substitui o embaralhamento irrestrito do pacote por essa redistribuição estratificada. `local()` mantém as informações necessárias junto da função.
+The `permute_within_strata` function aligns groups and strata with the case order returned by the fitted model using `lavInspect(..., "case.idx")`. In each iteration, it shuffles calibration and validation labels separately among respondents with complete or incomplete data. This preserves the original numbers in each stratum within each group and leaves the responses and missingness patterns intact. The `datafun` argument substitutes stratified reassignment for the package's unrestricted shuffle. The `local()` call keeps the information the function needs in its environment.
 
-As três chamadas a `getFromNamespace()` disponibilizam funções internas já existentes no `semTools`. Elas contornam uma falha de exportação do processamento por sockets na versão 0.5-7, sem modificar o pacote ou acrescentar análises.
+The three `getFromNamespace()` calls make existing `semTools` internal functions available. They address a socket export problem in version 0.5-7 without modifying the package or adding analyses.
 
-`semTools::permuteMeasEq()` recebe o modelo métrico em `con` e o configural em `uncon`. A chamada solicita `SIM` permutações e compara as mudanças dos três índices. O processamento utiliza `parallelType = "snow"`, 28 processos em `ncpus` e `showProgress = FALSE`. Esse modo utiliza sockets do pacote `parallel`; o número de processos pode ser ajustado à máquina. `SEED` define a semente utilizada no procedimento.
+The `semTools::permuteMeasEq()` function takes the metric model in `con` and the configural model in `uncon`. The call requests `SIM` permutations and compares changes in the three indices. It uses `parallelType = "snow"`, 28 processes in `ncpus`, and `showProgress = FALSE`. This mode uses sockets from the `parallel` package. Adjust the number of processes to suit the machine. `SEED` sets the seed.
 
-`cache_or_run("perm_metric", ...)` reutiliza primeiro o objeto disponível na sessão ou o arquivo `Data/IntermediateData/perm_metric.rds`. Na ausência de ambos, executa as permutações e salva o resultado. Alterar `SIM`, os modelos ou as condições da permutação não invalida automaticamente um resultado existente; a reutilização pressupõe correspondência com a análise atual.
+The `cache_or_run("perm_metric", ...)` call first reuses the object in the session or the file `Data/IntermediateData/perm_metric.rds`. If neither exists, it runs the permutations and saves the result. Changes to `SIM`, the models, or the permutation settings do not automatically invalidate an existing result. Reuse requires a result that matches the current analysis.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para obter `perm_metric`, que reúne as diferenças observadas, as distribuições de permutação, os valores-p empíricos e os registros de convergência. O resumo e os gráficos são apresentados no bloco seguinte. O código aparece uma única vez e é executável, com apresentação recolhível.
+Run the chunk to obtain `perm_metric`, which contains the observed differences, permutation distributions, empirical p-values, and convergence records. The following blocks present the summary and plots. The executable code appears once and can be collapsed.
 
 ```{r}
 #| label: permute-invariance-metric
@@ -1152,15 +1152,15 @@ perm_metric <- cache_or_run("perm_metric", {
 
 ::::
 
-A @tbl-invariance-permutation resume as variações observadas e os valores-$p$ derivados das `r perm_metric@n.Permutations` permutações empíricas, das quais `r perm_metric@n.Converged` alcançaram plena convergência numérica.
+The @tbl-invariance-permutation summarizes the observed changes and empirical $p$-values based on `r perm_metric@n.Permutations` permutations, of which `r perm_metric@n.Converged` converged.
 
 ```{r}
 #| label: tbl-invariance-permutation
-#| tbl-cap: "Diferenças observadas e valores-p da permutação para a invariância métrica."
+#| tbl-cap: "Observed differences and permutation p-values for metric invariance."
 #| echo: false
 
 # Format the observed differences and empirical permutation p values.
-permutation_table <- table_permutation(perm_metric, lang = "pt")
+permutation_table <- table_permutation(perm_metric, lang = "en")
 
 # Export exactly the cells displayed in the table.
 readr::write_excel_csv2(
@@ -1175,31 +1175,31 @@ permutation_table
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-invariance-permutation" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-invariance-permutation" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Apresentar as diferenças observadas dos índices e os valores-p empíricos do teste de invariância métrica por permutação.
+Report observed changes in the indices and empirical p-values from the permutation test of metric invariance.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `perm_metric`, obtido no bloco de permutação anterior, e `table_permutation()`, definida em [helpers.R](../Scripts/DataAppendixScripts/helpers.R).
+Use `perm_metric` from the preceding permutation chunk and `table_permutation()`, defined in [helpers.R](../Scripts/DataAppendixScripts/helpers.R).
 
-**Procedimento**
+**Procedure**
 
-`table_permutation()` utiliza `tidy_permutation()` para extrair as diferenças observadas e os valores-p já calculados. As linhas apresentam CFI robusto, RMSEA robusto e SRMR. As diferenças correspondem ao modelo métrico menos o configural e são exibidas com quatro casas decimais e sinal; os valores-p são apresentados com três casas. A função não recalcula os testes nem executa novas permutações.
+The `table_permutation()` function uses `tidy_permutation()` to extract the observed differences and previously calculated p-values. The rows give robust CFI, robust RMSEA, and SRMR. Differences are computed as the metric model minus the configural model and shown with signs and four decimal places. The p-values are shown to three decimal places. The function uses the stored results without recalculating the tests or running new permutations.
 
-O atributo `permutation_data` preserva os valores completos, os nomes originais dos índices e as contagens de permutações solicitadas e convergentes. O atributo `table_data` contém as células formatadas utilizadas na exportação. Os valores-p referem-se à cauda de deterioração de cada índice: queda do CFI e aumento do RMSEA ou do SRMR.
+The `permutation_data` attribute retains the full-precision values, original index names, and counts of requested and converged permutations. The `table_data` attribute contains the formatted cells for export. The p-values refer to the tail associated with worse fit: decreasing CFI or increasing RMSEA or SRMR.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar `permutation_table` e salvar `tbl-invariance-permutation.csv` em `Output/Results/Tables`, com o mesmo conteúdo exibido.
+Run the chunk to display `permutation_table` and save the same content in `tbl-invariance-permutation.csv` in `Output/Results/Tables`.
 
 ```{r}
 #| eval: false
 #| code-fold: true
 # Format the observed differences and empirical permutation p values.
-permutation_table <- table_permutation(perm_metric, lang = "pt")
+permutation_table <- table_permutation(perm_metric, lang = "en")
 
 # Export exactly the cells displayed in the table.
 readr::write_excel_csv2(
@@ -1216,15 +1216,15 @@ permutation_table
 
 ::::
 
-Os valores-$p$ empíricos resultaram em `r formatC(perm_metric@AFI.pval["cfi.robust"], format = "f", digits = 3, decimal.mark = ",")` para o CFI robusto, `r formatC(perm_metric@AFI.pval["rmsea.robust"], format = "f", digits = 3, decimal.mark = ",")` para o RMSEA robusto e `r formatC(perm_metric@AFI.pval["srmr"], format = "f", digits = 3, decimal.mark = ",")` para o SRMR. As alterações observadas situaram-se bem distantes das regiões de cauda associadas à degradação do ajuste, em concordância com os resultados dos testes de razão de verossimilhanças [@jorgensen2018].
+The empirical $p$-values were `r formatC(perm_metric@AFI.pval["cfi.robust"], format = "f", digits = 3, decimal.mark = ".")` for robust CFI, `r formatC(perm_metric@AFI.pval["rmsea.robust"], format = "f", digits = 3, decimal.mark = ".")` for robust RMSEA, and `r formatC(perm_metric@AFI.pval["srmr"], format = "f", digits = 3, decimal.mark = ".")` for SRMR. The observed changes were well outside the tails associated with worse fit, consistent with the likelihood ratio tests [@jorgensen2018].
 
-A @fig-invariance-permutation ilustra as distribuições empíricas de $\Delta$CFI e $\Delta$RMSEA. As linhas tracejadas vermelhas demarcam os valores observados na amostra, ao passo que as linhas pretas sinalizam os pontos de corte críticos a 5%. Em ambos os casos, as estimativas empíricas permanecem afastadas da zona de rejeição.
+The @fig-invariance-permutation shows the empirical distributions of $\Delta$CFI and $\Delta$RMSEA. Dashed red lines mark the observed values, and black lines mark the 5% critical cutoffs. The observed values for both indices were well outside their rejection regions.
 
 ```{r}
 #| label: fig-invariance-permutation
-#| fig-cap: "Distribuições de permutação das mudanças de CFI e RMSEA robustos na avaliação da invariância métrica."
-#| fig-subcap: ["CFI robusto", "RMSEA robusto"]
-#| fig-alt: "Histogramas das diferenças de CFI e RMSEA robustos, com os limites críticos, as diferenças observadas e os valores-p empíricos."
+#| fig-cap: "Permutation distributions of changes in robust CFI and RMSEA in the assessment of metric invariance."
+#| fig-subcap: ["Robust CFI", "Robust RMSEA"]
+#| fig-alt: "Histograms of differences in robust CFI and RMSEA, with critical cutoffs, observed differences, and empirical p-values."
 #| layout-ncol: 2
 #| fig-width: 7
 #| fig-height: 5
@@ -1237,30 +1237,30 @@ hist(perm_metric, AFI = "rmsea.robust")
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-invariance-permutation" collapse="true"}
+::: {.callout-note title="Rationale for @fig-invariance-permutation" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Visualizar as distribuições de referência das mudanças de CFI e RMSEA robustos e localizar as diferenças observadas no teste de invariância métrica.
+Plot the reference distributions for changes in robust CFI and RMSEA and locate the observed differences in the metric invariance test.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se `perm_metric`, obtido no bloco de permutação. Os histogramas acessam os resultados armazenados no objeto e não dependem da execução da tabela anterior.
+Use `perm_metric` from the permutation chunk. The histograms use results stored in that object and can be produced independently of the preceding table.
 
-**Procedimento**
+**Procedure**
 
-As duas chamadas a `hist()` utilizam o método de `semTools` para o objeto de permutação. O argumento `AFI` seleciona `cfi.robust` ou `rmsea.robust`. Cada histograma mantém a apresentação nativa: frequências das diferenças permutadas, limite crítico empírico para α = 0,05, diferença observada e valor-p da permutação. Os valores nas legendas seguem o arredondamento padrão do método.
+Both `hist()` calls use the `semTools` method for permutation results. The `AFI` argument selects `cfi.robust` or `rmsea.robust`. Each histogram retains the method's display of the frequencies of permuted differences, the empirical critical cutoff at α = 0.05, the observed difference, and the permutation p-value. Values in the legends follow the method's default rounding.
 
-A linha vermelha identifica a diferença observada e a preta o limite crítico. Para o CFI, a deterioração corresponde à cauda inferior; para o RMSEA, à superior. O eixo horizontal representa a diferença entre modelos, embora o título nativo possa apresentar somente o nome do índice.
+The red line marks the observed difference, and the black line marks the critical cutoff. Worse fit corresponds to the lower tail for CFI and the upper tail for RMSEA. The horizontal axis represents the difference between models, although the default title may name only the index.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para gerar os dois histogramas a partir das distribuições salvas. Renderize a seção para visualizar a figura composta com os painéis de CFI e RMSEA. Não são executadas novas permutações.
+Run the chunk to produce both histograms from the saved distributions. Render the section to see the combined figure with the CFI and RMSEA panels. The figure uses the existing permutations.
 
 ```{r}
 #| eval: false
 #| code-fold: true
-#| fig-subcap: ["CFI robusto", "RMSEA robusto"]
+#| fig-subcap: ["Robust CFI", "Robust RMSEA"]
 #| layout-ncol: 2
 #| fig-width: 7
 #| fig-height: 5
@@ -1274,4 +1274,4 @@ hist(perm_metric, AFI = "rmsea.robust")
 
 ::::
 
-A análise multigrupo conduzida entre as subamostras de calibração e validação sustentou evidências de invariância métrica da estrutura de 21 indicadores, com resultados igualmente favoráveis às restrições escalares e estritas. Esses resultados complementam as evidências de ajuste global, confiabilidade e diagnóstico local e indicam estabilidade interna entre parcelas da mesma base de dados. Seu alcance considera o histórico de seleção do modelo na amostra completa [@fischer2019; @putnick2016].
+Multigroup analysis across the calibration and validation subsamples supported metric invariance of the 21-indicator structure, and the results also supported the scalar and strict constraints. This evidence complements the global fit, reliability, and local diagnostics and indicates internal stability across two subsamples from the same dataset. Interpretation should account for the history of model selection in the full sample [@fischer2019; @putnick2016].

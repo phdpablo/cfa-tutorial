@@ -1,4 +1,4 @@
-# Análise de poder {#sec-pa}
+# Power analysis {#sec-pa}
 
 ```{r}
 #| label: setup-pa
@@ -13,68 +13,68 @@ dir.create(here::here("Output", "Results", "Tables"),
            recursive = TRUE, showWarnings = FALSE)
 ```
 
-Em pesquisas empíricas, a escala psicométrica atua frequentemente como modelo de mensuração de construtos latentes a serem integrados em um modelo estrutural posterior. O planejamento amostral deve fundamentar-se no instrumento específico e na estrutura fatorial a ser estimada, superando regras heurísticas genéricas sobre o número de itens ou parâmetros livres [@kline2023]. Nessa seção, define-se o poder estatístico como a probabilidade de detectar uma omissão estrutural formalmente delimitada antes da coleta de dados.
+In empirical research, psychometric scales often provide the measurement models for latent constructs that researchers later incorporate into a structural model. Sample size planning should account for the specific instrument and the factor structure to be estimated. Generic rules based on the number of items or free parameters cannot account for these features [@kline2023]. Here, statistical power is the probability of detecting a structural omission specified before data collection.
 
-## Pressupostos a priori
+## A priori assumptions
 
-O planejamento da AP ancora-se nas duas especificações do modelo de medida fundamentadas na @sec-model-selection. Nessa análise, o segundo modelo representa a condição populacional alternativa na qual a adoção da estrutura parcimoniosa implica a omissão deliberada de três cargas cruzadas.
+The power analysis starts from the two measurement model specifications described in @sec-model-selection. The second model defines the alternative population condition. Fitting the more parsimonious structure to data from that population deliberately omits three cross-loadings.
 
-As cargas fatoriais principais, as correlações inter-fatores e as variâncias residuais foram parametrizadas com base nas evidências meta-analíticas e revisões sistemáticas prévias [@lin2022; @mosqueirataipe2026; @skevington2018]. Dessa forma, a AP é conduzida estritamente *a priori*: as características populacionais e a magnitude da má especificação são estabelecidas antes do acesso aos dados empíricos examinados nas seções posteriores.
+We specified the primary factor loadings, interfactor correlations, and residual variances using prior meta-analytic evidence and systematic reviews [@lin2022; @mosqueirataipe2026; @skevington2018]. The power analysis is strictly *a priori*. We set the population characteristics and the magnitude of misspecification before accessing the empirical data analyzed in later sections.
 
-Além da configuração fatorial, as simulações incorporam duas condições metodológicas frequentes na aplicação da AFC: desvios de normalidade e dados omissos. A distribuição dos indicadores contempla assimetrias entre $-1$ e $+1$ e curtose entre 1,7 e 2,0, refletindo desvios moderados de normalidade compatíveis com dados empíricos da escala WHOQOL-Bref [@yoshitake2015].
+The simulations also incorporate two conditions common in CFA applications: departures from normality and missing data. Indicator distributions have skewness between $-1$ and $+1$ and kurtosis between 1.7 and 2.0. These moderate departures from normality are consistent with empirical data from the WHOQOL-Bref [@yoshitake2015].
 
-Admite-se, igualmente, que 10% das respostas estejam ausentes sob o mecanismo completamente ao acaso (*Missing Completely at Random*, MCAR). A adoção desse padrão modela a perda informacional sem demandar hipóteses condicionais complexas sobre variáveis auxiliares. Em todas as condições experimentais, os parâmetros são estimados por MLR, associada ao tratamento de dados omissos por FIML. A @tbl-power-assumptions sintetiza as especificações adotadas.
+We assume that 10% of responses are missing completely at random (MCAR). This mechanism models information loss without requiring assumptions about how missingness depends on auxiliary variables. In all simulation conditions, we estimate the parameters with MLR and handle missing data with FIML. @tbl-power-assumptions summarizes the specifications.
 
 ```{r}
 #| label: tbl-power-assumptions
-#| tbl-cap: "Pressupostos da análise de poder a priori."
+#| tbl-cap: "Assumptions for the a priori power analysis."
 #| echo: false
 
 # Summarize the assumptions used for power analysis.
 power_assumptions <- tribble(
   ~component, ~specification, ~basis,
-  "Modelo de referência",
-  "Quatro fatores correlacionados e covariância residual Q3--Q4",
-  "Lin e Yao (2022)",
-  "Misspecificação",
-  "Omissão de três cargas cruzadas",
+  "Reference model",
+  "Four correlated factors and a residual covariance between Q3 and Q4",
+  "Lin and Yao (2022)",
+  "Misspecification",
+  "Omission of three cross-loadings",
   "Mosqueira-Taipe et al. (2026)",
-  "Não normalidade",
-  "Assimetria de -1 a +1; curtose entre 1,7 e 2,0",
+  "Nonnormality",
+  "Skewness from -1 to +1, kurtosis from 1.7 to 2.0",
   "Yoshitake et al. (2015)",
-  "Dados ausentes", "10% MCAR", "Mosqueira-Taipe et al. (2026)",
-  "Estimação", "MLR + FIML", "Cenário realístico",
-  "Erro tipo I", format(ALPHA, nsmall = 2), "Definido a priori",
-  "Poder-alvo", format(POWER, nsmall = 2), "Definido a priori"
+  "Missing data", "10% MCAR", "Mosqueira-Taipe et al. (2026)",
+  "Estimation", "MLR + FIML", "Realistic scenario",
+  "Type I error", format(ALPHA, nsmall = 2), "Set a priori",
+  "Target power", format(POWER, nsmall = 2), "Set a priori"
 )
 
 # Present the summary table.
 kable(
   power_assumptions,
-  col.names = c("Componente", "Especificação", "Base"),
+  col.names = c("Component", "Specification", "Basis"),
   align = c("l", "l", "l")
 )
 ```
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-power-assumptions" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-power-assumptions" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Sintetizar as decisões metodológicas que delimitam o cenário da AP, relacionando cada especificação paramétrica ao seu respectivo embasamento na literatura.
+Summarize the methodological decisions that define the power analysis and identify the basis for each parameter setting.
 
-**Preparação**
+**Preparation**
 
-Utilize as constantes `ALPHA` e `POWER` de [helpers.R](../Scripts/DataAppendixScripts/helpers.R), conforme a rotina preparatória descrita na @sec-model-selection.
+Use the constants `ALPHA` and `POWER` from [helpers.R](../Scripts/DataAppendixScripts/helpers.R), as described in the setup in @sec-model-selection.
 
-**Procedimento**
+**Procedure**
 
-O bloco organiza as premissas em `power_assumptions`, estruturando três colunas: componente, especificação e fundamentação. As constantes globais mantêm o nível de significância nominal e o poder estatístico desejado perfeitamente sincronizados com as análises posteriores. A instrução final compila a tabela formatada.
+The block organizes the assumptions in `power_assumptions` under three columns: component, specification, and basis. The shared constants keep the nominal significance level and target power consistent with the subsequent analyses. The final call formats the table.
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para gerar a estrutura `power_assumptions` e renderizar a síntese dos pressupostos.
+Run the block to create `power_assumptions` and render the table of assumptions.
 
 ```{r}
 #| eval: false
@@ -83,25 +83,25 @@ Execute o bloco para gerar a estrutura `power_assumptions` e renderizar a sínte
 # Summarize the assumptions used for power analysis.
 power_assumptions <- tribble(
   ~component, ~specification, ~basis,
-  "Modelo de referência",
-  "Quatro fatores correlacionados e covariância residual Q3--Q4",
-  "Lin e Yao (2022)",
-  "Misspecificação",
-  "Omissão de três cargas cruzadas",
+  "Reference model",
+  "Four correlated factors and a residual covariance between Q3 and Q4",
+  "Lin and Yao (2022)",
+  "Misspecification",
+  "Omission of three cross-loadings",
   "Mosqueira-Taipe et al. (2026)",
-  "Não normalidade",
-  "Assimetria de -1 a +1; curtose entre 1,7 e 2,0",
+  "Nonnormality",
+  "Skewness from -1 to +1, kurtosis from 1.7 to 2.0",
   "Yoshitake et al. (2015)",
-  "Dados ausentes", "10% MCAR", "Mosqueira-Taipe et al. (2026)",
-  "Estimação", "MLR + FIML", "Cenário realístico",
-  "Erro tipo I", format(ALPHA, nsmall = 2), "Definido a priori",
-  "Poder-alvo", format(POWER, nsmall = 2), "Definido a priori"
+  "Missing data", "10% MCAR", "Mosqueira-Taipe et al. (2026)",
+  "Estimation", "MLR + FIML", "Realistic scenario",
+  "Type I error", format(ALPHA, nsmall = 2), "Set a priori",
+  "Target power", format(POWER, nsmall = 2), "Set a priori"
 )
 
 # Present the summary table.
 kable(
   power_assumptions,
-  col.names = c("Componente", "Especificação", "Base"),
+  col.names = c("Component", "Specification", "Basis"),
   align = c("l", "l", "l")
 )
 ```
@@ -110,11 +110,11 @@ kable(
 
 ::::
 
-## Abordagem analítica de poder
+## Analytical power analysis
 
-A primeira estimativa do tamanho amostral mínimo decorre da derivação analítica baseada em modelos. Nessa abordagem, a população geradora incorpora as três cargas cruzadas teóricas, ao passo que o modelo estimado restringe a análise às cargas principais e à covariância residual entre Q3 e Q4. A magnitude do efeito decorre da discrepância populacional entre a matriz implicada e as restrições estruturais impostas pelo modelo de análise [@moshagen2024].
+The first estimate of the minimum sample size comes from an analytical, model-based calculation. The data-generating population includes the three theoretically specified cross-loadings. The fitted model includes the primary loadings and the residual covariance between Q3 and Q4. The effect size comes from the population discrepancy between the implied matrix and the structural restrictions of the analysis model [@moshagen2024].
 
-Sem a especificação de um modelo alternativo aninhado estimado livremente, o teste avalia o ajuste global do modelo de análise frente ao modelo saturado. Dessa forma, a hipótese estatística quantifica a probabilidade de rejeitar formalmente a estrutura parcimoniosa diante da presença real das cargas cruzadas na população.
+With no freely estimated nested alternative specified, the test compares the global fit of the analysis model with that of the saturated model. Power is the probability that this test rejects the parsimonious structure when the cross-loadings are present in the population.
 
 ```{r}
 #| label: analytical-power
@@ -132,46 +132,46 @@ ap_h1model <- semPower.powerLav(
 )
 ```
 
-Adotando-se nível de significância de 5% e poder estatístico-alvo de 80%, o procedimento analítico indicou a necessidade de um tamanho amostral mínimo de `r ap_h1model$requiredN` participantes. Esse valor opera como baliza inicial para os estudos de simulação, e não como determinação amostral definitiva.
+At a significance level of 5% and a target power of 80%, the analytical calculation gave a minimum sample size of `r ap_h1model$requiredN` participants. This estimate provides a starting point for the simulation studies. The final sample size decision also draws on those studies.
 
-A @tbl-analytical-power apresenta as métricas resultantes da derivação analítica e o tamanho de amostra necessário para alcançar o poder estabelecido.
+@tbl-analytical-power reports the results of the analytical calculation and the sample size needed to attain the target power.
 
 ```{r}
 #| label: tbl-analytical-power
-#| tbl-cap: "Resultados da abordagem analítica de poder baseada em modelos."
+#| tbl-cap: "Results of the model-based analytical power analysis."
 #| echo: false
 
 # Present the analytical power results separately from the plot.
 readr::write_excel_csv2(
-  tidy_sempower(ap_h1model, lang = "pt"),
+  tidy_sempower(ap_h1model, lang = "en"),
   here::here("Output", "Results", "Tables", "tbl-analytical-power.csv")
 )
-table_sempower(ap_h1model, lang = "pt")
+table_sempower(ap_h1model, lang = "en")
 ```
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-analytical-power" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-analytical-power" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Calcular o tamanho amostral necessário para detectar as relações estruturais omitidas pelo modelo de análise e apresentar as métricas da abordagem analítica de AP.
+Calculate the sample size needed to detect the structural relations omitted from the analysis model and report the results of the analytical power calculation.
 
-**Preparação**
+**Preparation**
 
-Utilize os objetos `h1model` e `analyzemodel`, definidos em [models.R](../Scripts/DataAppendixScripts/models.R), e as constantes globais `ALPHA`, `POWER` e `P` de `helpers.R`.
+Use `h1model` and `analyzemodel`, defined in [models.R](../Scripts/DataAppendixScripts/models.R), and the shared constants `ALPHA`, `POWER`, and `P` from `helpers.R`.
 
-**Procedimento**
+**Procedure**
 
-A função `semPower.powerLav()` compara a população com três cargas cruzadas ao modelo de análise que as restringe a zero. O argumento `type = "a-priori"` especifica a derivação prospectiva de tamanho amostral, enquanto `lavOptions = list(std.lv = TRUE)` estabelece a identificação por variâncias latentes unitárias. O resultado é atribuído ao objeto `ap_h1model`.
+`semPower.powerLav()` compares the population with three cross-loadings against the analysis model that fixes them to zero. The argument `type = "a-priori"` requests a prospective sample size calculation, and `lavOptions = list(std.lv = TRUE)` identifies the latent scales by fixing their variances to one. The result is stored in `ap_h1model`.
 
-A rotina autoral `table_sempower()` estrutura esse resultado em tabela padronizada em português. Internamente, `tidy_sempower()` extrai as métricas e `format_metric_val()` ajusta a notação numérica. O tamanho amostral e o poder exibidos correspondem às soluções diretas do cálculo analítico.
+The project helper `table_sempower()` formats the result as a standardized table in English. Internally, `tidy_sempower()` extracts the measures and `format_metric_val()` formats the numbers. The reported sample size and power come directly from the analytical calculation.
 
-`readr::write_excel_csv2()` salva os mesmos dados formatados em `Output/Results/Tables/tbl-analytical-power.csv`, com separador ponto e vírgula e codificação compatível com Excel.
+`readr::write_excel_csv2()` saves the same formatted data in `Output/Results/Tables/tbl-analytical-power.csv`, using semicolon delimiters and Excel-compatible encoding.
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para calcular `ap_h1model` e compilar a tabela de indices. O objeto gerado é reaproveitado no gráfico subsequente.
+Run the block to calculate `ap_h1model` and produce the table. The next figure reuses the resulting object.
 
 ```{r}
 #| eval: false
@@ -190,28 +190,26 @@ ap_h1model <- semPower.powerLav(
 
 # Save the table data as CSV.
 readr::write_excel_csv2(
-  tidy_sempower(ap_h1model, lang = "pt"),
+  tidy_sempower(ap_h1model, lang = "en"),
   here::here("Output", "Results", "Tables", "tbl-analytical-power.csv")
 )
 
 # Present the analytical power results separately from the plot.
-table_sempower(ap_h1model, lang = "pt")
+table_sempower(ap_h1model, lang = "en")
 ```
 
 :::
 
 ::::
 
-A @fig-analytical-power ilustra as distribuições central e não central do qui-quadrado. A distribuição sob a hipótese nula representa o comportamento esperado da estatística sob correta especificação estrutural, ao passo que a distribuição não central projeta a dispersão diante da discrepância populacional estipulada. A área de rejeição e a sobreposição das curvas expressam graficamente a relação entre o erro Tipo I e o poder estatístico do teste.
+@fig-analytical-power shows the central and noncentral chi-square distributions. The null distribution describes the expected behavior of the test statistic under correct structural specification. The noncentral distribution describes its spread under the specified population discrepancy. The rejection region and the overlap between the curves show the relationship between the Type I error rate and statistical power.
 
 ```{r}
 #| label: fig-analytical-power
 #| fig-cap: >-
-#|   Distribuições central e não central do qui-quadrado da abordagem analítica
-#|   de poder baseada em modelos.
+#|   Central and noncentral chi-square distributions for the model-based analytical power analysis.
 #| fig-alt: >-
-#|   Duas curvas em sino representam as distribuições do qui-quadrado sob a
-#|   hipótese nula e sob a discrepância populacional especificada.
+#|   Two bell-shaped curves show the chi-square distributions under the null hypothesis and under the specified population discrepancy.
 #| fig-width: 8
 #| fig-height: 5
 #| fig-align: center
@@ -223,23 +221,23 @@ plot_sempower(ap_h1model)
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-analytical-power" collapse="true"}
+::: {.callout-note title="Rationale for @fig-analytical-power" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Representar visualmente as distribuições teóricas da estatística de teste e as regiões de decisão subjacentes ao cálculo analítico de poder.
+Show the theoretical distributions of the test statistic and the decision regions used in the analytical power calculation.
 
-**Preparação**
+**Preparation**
 
-Utilize o objeto `ap_h1model`, calculado na etapa da @tbl-analytical-power.
+Use `ap_h1model`, calculated in the step reported in @tbl-analytical-power.
 
-**Procedimento**
+**Procedure**
 
-A rotina autoral `plot_sempower()` processa os parâmetros do teste (valor crítico, graus de liberdade e parâmetro de não centralidade) e desenha as curvas por meio de `semPower::semPower.showPlot()`. A instrução preserva a rotulagem gráfica e exibe apenas o diagrama.
+The project helper `plot_sempower()` takes the test parameters (critical value, degrees of freedom, and noncentrality parameter) and draws the curves with `semPower::semPower.showPlot()`. The call retains the plot labels and displays only the diagram.
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para renderizar o gráfico a partir do objeto `ap_h1model`.
+Run the block to render the plot from `ap_h1model`.
 
 ```{r}
 #| eval: false
@@ -253,31 +251,31 @@ plot_sempower(ap_h1model)
 
 ::::
 
-## SMC com tamanho amostral variável
+## Monte Carlo simulation with varying sample sizes
 
-Embora a derivação assintótica forneça uma estimativa inicial objetiva, não reproduz integralmente as condições empíricas observadas na prática da pesquisa. Dessa forma, a fase subsequente implementa uma SMC combinando desvios moderados de normalidade e 10% de dados omissos MCAR, preservando-se a estimação por MLR com tratamento via FIML.
+The asymptotic calculation provides an initial estimate. The next stage uses Monte Carlo simulation (MCS) to represent empirical conditions that the analytical calculation does not reproduce fully. It combines moderate departures from normality with 10% MCAR data and retains MLR estimation with FIML.
 
-Os tamanhos amostrais variam de 101 a 400 participantes. Para cada tamanho de amostra, geram-se dez replicações sob duas condições populacionais: na condição de referência, os dados reproduzem o modelo de quatro fatores sem cargas cruzadas; na condição alternativa, os dados incorporam as três cargas secundárias, mas são estimados pelo modelo parcimonioso. O confronto dessas condições permite estimar o poder empírico dos índices RMSEA, SRMR, CFI e TLI na identificação da má especificação planejada.
+Sample sizes range from 101 to 400 participants. At each sample size, we generated ten replications under each of two population conditions. The reference data reproduce the four-factor model without cross-loadings. The alternative data include the three secondary loadings, and we fit the parsimonious model. Comparing these conditions yields empirical estimates of the power of RMSEA, SRMR, CFI, and TLI to detect the planned misspecification.
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Como as simulações com N variável foram realizadas" collapse="true"}
+::: {.callout-note title="How the simulations with varying sample sizes were run" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Gerar as condições populacionais de referência e alternativa para avaliar o poder dos índices de ajuste entre 101 e 400 participantes.
+Generate data under the reference and alternative population conditions to assess the power of the fit indices for sample sizes from 101 to 400.
 
-**Preparação**
+**Preparation**
 
-Utilize `popmodel`, `h1model` e `analyzemodel`, definidos em `models.R`, e as constantes `SEQ`, `P_MCAR`, `DIST` e `SEED`, de `helpers.R`, conforme a preparação geral da @sec-model-selection.
+Use `popmodel`, `h1model`, and `analyzemodel` from `models.R`, along with `SEQ`, `P_MCAR`, `DIST`, and `SEED` from `helpers.R`, as described in the general setup in @sec-model-selection.
 
-**Procedimento**
+**Procedure**
 
-As chamadas a `sim()` ajustam `analyzemodel` nas duas condições. O argumento `generate` seleciona a população de origem: `popmodel` representa a referência e `h1model` acrescenta as três cargas cruzadas omitidas na estimação. O vetor `SEQ = rep(101:400, each = REP)`, com `REP = 10`, determina dez replicações por tamanho amostral, totalizando 3.000 por condição. `DIST` define os momentos marginais não normais, e `P_MCAR = 0.10` introduz 10% de respostas ausentes MCAR. A estimação utiliza MLR, FIML e variâncias latentes unitárias (`std.lv = TRUE`), com semente `SEED` e processamento paralelo (`multicore = TRUE`).
+The calls to `sim()` fit `analyzemodel` under both conditions. The `generate` argument selects the data-generating population. `popmodel` specifies the reference condition, and `h1model` adds the three cross-loadings omitted from the fitted model. The vector `SEQ = rep(101:400, each = REP)`, with `REP = 10`, specifies ten replications per sample size, for a total of 3,000 per condition. `DIST` sets the nonnormal marginal moments, and `P_MCAR = 0.10` makes 10% of responses missing completely at random. Estimation uses MLR, FIML, and unit latent variances (`std.lv = TRUE`), with seed `SEED` and parallel processing (`multicore = TRUE`).
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para obter `popmodel_varying` e `h1model_varying`, utilizados nas duas curvas de poder e na tabela para N = 150. `cache_or_run()` reaproveita os objetos em memória ou os arquivos `popmodel_101to400.rds` e `h1model_101to400.rds`, em `Data/IntermediateData`; na ausência deles, executa e salva as simulações. Orientações para recálculo constam no [README](../README.md).
+Run the block to obtain `popmodel_varying` and `h1model_varying`, which are used in the two power plots and the table for N = 150. `cache_or_run()` reuses objects in memory or the files `popmodel_101to400.rds` and `h1model_101to400.rds` in `Data/IntermediateData`. If neither form is available, it runs and saves the simulations. See the [README](../README.md) for instructions on recomputing the results.
 
 ```{r}
 #| label: sim-n-varying
@@ -324,16 +322,14 @@ h1model_varying <- cache_or_run("h1model_101to400", {
 
 ::::
 
-Apresentam-se duas configurações gráficas da relação entre tamanho amostral e poder estatístico. A primeira adota suavização logística para destacar a trajetória de evolução do poder ao longo do gradiente amostral (@fig-realistic-power). A segunda exibe diretamente as taxas empíricas de rejeição observadas nas replicações realizadas em cada patamar (@fig-realistic-curve).
+Two plots show the relationship between sample size and statistical power. The first uses logistic smoothing to show how power changes with sample size (@fig-realistic-power). The second shows the empirical rejection rates from the replications at each sample size directly (@fig-realistic-curve).
 
 ```{r}
 #| label: fig-realistic-power
 #| fig-cap: >-
-#|   Curvas de poder com suavização logística sob não normalidade leve e 10%
-#|   de dados ausentes MCAR.
+#|   Logistically smoothed power curves under mild nonnormality and 10% MCAR data.
 #| fig-alt: >-
-#|   Curvas logísticas de poder de RMSEA, SRMR, CFI e TLI entre 101 e 400
-#|   participantes.
+#|   Logistically smoothed power curves for RMSEA, SRMR, CFI, and TLI from 101 to 400 participants.
 #| fig-width: 8
 #| fig-height: 5
 #| fig-align: center
@@ -350,23 +346,23 @@ plotPowerFit(
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-realistic-power" collapse="true"}
+::: {.callout-note title="Rationale for @fig-realistic-power" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Contrastar a trajetória do poder estatístico ao longo de diferentes tamanhos amostrais sob correta especificação e sob omissão das cargas cruzadas.
+Compare statistical power across sample sizes under correct specification and under omission of the cross-loadings.
 
-**Preparação**
+**Preparation**
 
-Utilize `popmodel_varying` e `h1model_varying`, obtidos no callout “Como as simulações com N variável foram realizadas”, além de `ALPHA` e `FITS`.
+Use `popmodel_varying` and `h1model_varying` from the panel “How the simulations with varying sample sizes were run,” along with `ALPHA` and `FITS`.
 
-**Procedimento**
+**Procedure**
 
-`plotPowerFit()` utiliza a distribuição simulada sob a condição de referência para definir os limites de rejeição e estima o poder na condição alternativa. O argumento `usedFit = FITS` seleciona RMSEA, SRMR, CFI e TLI. A suavização logística padrão resume a trajetória do poder ao longo dos tamanhos amostrais.
+`plotPowerFit()` uses the simulated reference distribution to set the rejection cutoffs and estimates power under the alternative condition. The argument `usedFit = FITS` selects RMSEA, SRMR, CFI, and TLI. The default logistic smoothing summarizes how power changes with sample size.
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para apresentar as curvas suavizadas a partir dos resultados das simulações já disponíveis.
+Run the block to plot the smoothed curves from the available simulation results.
 
 ```{r}
 #| eval: false
@@ -388,11 +384,9 @@ plotPowerFit(
 ```{r}
 #| label: fig-realistic-curve
 #| fig-cap: >-
-#|   Poder empírico sem suavização logística sob não normalidade leve e 10%
-#|   de dados ausentes MCAR.
+#|   Empirical power without logistic smoothing under mild nonnormality and 10% MCAR data.
 #| fig-alt: >-
-#|   Valores de poder não suavizados de RMSEA, SRMR, CFI e TLI entre 101 e
-#|   400 participantes.
+#|   Unsmoothed power estimates for RMSEA, SRMR, CFI, and TLI from 101 to 400 participants.
 #| fig-width: 8
 #| fig-height: 5
 #| fig-align: center
@@ -410,23 +404,23 @@ plotPowerFit(
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-realistic-curve" collapse="true"}
+::: {.callout-note title="Rationale for @fig-realistic-curve" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Inspecionar as taxas de poder estatístico observadas em cada tamanho amostral sem a interpolação das curvas logísticas.
+Inspect the power estimates at each sample size without logistic smoothing.
 
-**Preparação**
+**Preparation**
 
-Utilize os objetos `popmodel_varying` e `h1model_varying`, obtidos no callout “Como as simulações com N variável foram realizadas”.
+Use `popmodel_varying` and `h1model_varying` from the panel “How the simulations with varying sample sizes were run.”
 
-**Procedimento**
+**Procedure**
 
-A instrução reaproveita os resultados das simulações, alterando apenas o parâmetro para `logistic = FALSE`. Esse ajuste vincula as estimativas pontuais de poder em cada patamar amostral, revelando a variabilidade amostral resumida pelo modelo logístico. Mantêm-se os índices e as condições especificadas.
+The call reuses the simulation results and changes only the setting to `logistic = FALSE`. It connects the point estimates of power at each sample size and shows the variation that the logistic model smooths over. The indices and simulation conditions remain the same.
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para renderizar as curvas empíricas sem suavização.
+Run the block to render the unsmoothed empirical curves.
 
 ```{r}
 #| eval: false
@@ -446,12 +440,12 @@ plotPowerFit(
 
 ::::
 
-As curvas apresentadas na @fig-realistic-power e na @fig-realistic-curve indicam que uma amostra próxima a 150 respondentes atinge sensibilidade suficiente para que os índices globais identifiquem a omissão das cargas cruzadas. Calculam-se, então, o poder e os pontos de corte empíricos especificamente para $N = 150$. Essa verificação permite aferir se o patamar indicado visualmente pelas curvas mantém estabilidade entre os quatro índices globais ou se opera excessivamente próximo do limiar crítico.
+The curves in @fig-realistic-power and @fig-realistic-curve indicate that a sample of about 150 respondents gives the global fit indices enough power to detect the omitted cross-loadings. We then calculated power and empirical cutoffs specifically for $N = 150$. This check shows whether the sample size suggested by the plots yields consistent power across the four global fit indices or puts power too close to the target threshold.
 
 ```{r}
 #| label: tbl-power-cutoff-realistic
 #| tbl-cap: >-
-#|   Poder e pontos de corte calibrados pelo modelo para N = 150.
+#|   Power and model-calibrated cutoffs for N = 150.
 #| echo: false
 
 # Estimate power at N = 150 using model-calibrated cutoffs.
@@ -473,8 +467,8 @@ cutoff_varying <- getCutoff(
 
 # Combine power and cutoffs in one table.
 power_cutoff_varying <- rbind(
-  "Poder" = as.numeric(power_varying),
-  "Ponto de corte" = as.numeric(cutoff_varying[1, ])
+  "Power" = as.numeric(power_varying),
+  "Cutoff" = as.numeric(cutoff_varying[1, ])
 )
 
 # Format the fit-index column labels.
@@ -482,7 +476,7 @@ colnames(power_cutoff_varying) <- toupper(names(power_varying))
 
 # Present the summary table.
 readr::write_csv2(
-  tibble::rownames_to_column(as.data.frame(power_cutoff_varying), "Medida"),
+  tibble::rownames_to_column(as.data.frame(power_cutoff_varying), "Measure"),
   here::here("Output", "Results", "Tables", "tbl-power-cutoff-realistic.csv")
 )
 kable(power_cutoff_varying, digits = 3, align = "c")
@@ -490,25 +484,25 @@ kable(power_cutoff_varying, digits = 3, align = "c")
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-power-cutoff-realistic" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-power-cutoff-realistic" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Consolidar o poder empírico e os pontos de corte calibrados pelo modelo para o tamanho amostral de 150 participantes.
+Report empirical power and model-calibrated cutoffs for a sample of 150 participants.
 
-**Preparação**
+**Preparation**
 
-Utilize os objetos `popmodel_varying` e `h1model_varying`, obtidos no callout “Como as simulações com N variável foram realizadas”, e as constantes `ALPHA` e `FITS`.
+Use `popmodel_varying` and `h1model_varying` from the panel “How the simulations with varying sample sizes were run,” along with `ALPHA` and `FITS`.
 
-**Procedimento**
+**Procedure**
 
-O poder é estimado na condição alternativa, adotando a distribuição sob correta especificação para definir as zonas de rejeição. As rotinas são parametrizadas com `nVal = 150` sob o mesmo nível de significância: `getPowerFit()` quantifica o poder e `getCutoff()` recupera os limiares correspondentes. O bloco consolida ambas as informações em `power_cutoff_varying`, organizando as colunas pelos índices analisados.
+Power is estimated under the alternative condition, with rejection regions defined from the distribution under correct specification. Both routines use `nVal = 150` and the same significance level. `getPowerFit()` calculates power, and `getCutoff()` retrieves the corresponding cutoffs. The block combines both results in `power_cutoff_varying`, with one column for each index.
 
-`readr::write_csv2()` salva os valores sem arredondamento em `Output/Results/Tables/tbl-power-cutoff-realistic.csv`. A coluna `Medida` preserva os nomes das linhas “Poder” e “Ponto de corte”.
+`readr::write_csv2()` saves the unrounded values in `Output/Results/Tables/tbl-power-cutoff-realistic.csv`. The `Measure` column retains the row labels “Power” and “Cutoff.”
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para renderizar a tabela contendo o poder e os pontos de corte calculados para a amostra de 150 indivíduos.
+Run the block to render the table of power estimates and cutoffs for the sample of 150 participants.
 
 ```{r}
 #| eval: false
@@ -533,8 +527,8 @@ cutoff_varying <- getCutoff(
 
 # Combine power and cutoffs in one table.
 power_cutoff_varying <- rbind(
-  "Poder" = as.numeric(power_varying),
-  "Ponto de corte" = as.numeric(cutoff_varying[1, ])
+  "Power" = as.numeric(power_varying),
+  "Cutoff" = as.numeric(cutoff_varying[1, ])
 )
 
 # Format the fit-index column labels.
@@ -542,7 +536,7 @@ colnames(power_cutoff_varying) <- toupper(names(power_varying))
 
 # Save the table data as CSV.
 readr::write_csv2(
-  tibble::rownames_to_column(as.data.frame(power_cutoff_varying), "Medida"),
+  tibble::rownames_to_column(as.data.frame(power_cutoff_varying), "Measure"),
   here::here("Output", "Results", "Tables", "tbl-power-cutoff-realistic.csv")
 )
 
@@ -554,39 +548,39 @@ kable(power_cutoff_varying, digits = 3, align = "c")
 
 ::::
 
-Em $N=150$, o poder estimado atingiu
-`r sprintf("%.3f", power_varying[["rmsea"]])` para o RMSEA,
-`r sprintf("%.3f", power_varying[["srmr"]])` para o SRMR,
-`r sprintf("%.3f", power_varying[["cfi"]])` para o CFI e
-`r sprintf("%.3f", power_varying[["tli"]])` para o TLI.
+At $N=150$, estimated power was
+`r sprintf("%.3f", power_varying[["rmsea"]])` for RMSEA,
+`r sprintf("%.3f", power_varying[["srmr"]])` for SRMR,
+`r sprintf("%.3f", power_varying[["cfi"]])` for CFI, and
+`r sprintf("%.3f", power_varying[["tli"]])` for TLI.
 
-Essa etapa inicial avalia especificamente a sensibilidade dos índices globais de ajuste à má especificação estrutural. Cumpre ressalvar que a adequação amostral para o teste de ajuste global não assegura, isoladamente, a precisão assintótica na recuperação pontual de parâmetros ou na cobertura de intervalos de confiança [@feng2023; @pornprasertmanit2022], justificando cautela na fixação do tamanho amostral definitivo.
+This initial stage assesses the sensitivity of global fit indices to structural misspecification. A sample size adequate for the global fit test may still be insufficient for precise point estimation or for adequate confidence interval coverage [@feng2023; @pornprasertmanit2022]. Both considerations matter when choosing the final sample size.
 
-## SMC com tamanho amostral fixo
+## Monte Carlo simulation with a fixed sample size
 
-Considerando os resultados das curvas de poder e a necessidade de resguardar a precisão das estimativas sob desvios de normalidade e dados omissos, adota-se $N=200$ como tamanho amostral prudencial de planejamento no presente tutorial.
+Based on the power curves and the need for precise estimation under nonnormality and missing data, we chose $N=200$ as a conservative planning sample size for the tutorial.
 
-A análise com tamanho amostral fixo emprega 1.000 replicações para cada condição populacional. Na primeira, simulam-se dados consistentes com o modelo de referência; na segunda, os dados incorporam as três cargas cruzadas, mantendo-se a estimação pelo modelo parcimonioso. Diferentemente da fase anterior, na qual dez replicações foram distribuídas em múltiplos tamanhos amostrais, essa etapa concentra todas as 1.000 replicações em $N=200$. Essa concentração assegura estimativas mais estáveis do poder estatístico e das distribuições empíricas dos índices de ajuste para esse patamar específico.
+The fixed-sample analysis used 1,000 replications per population condition. We generated data consistent with the reference model in the first condition and added the three cross-loadings in the second. We continued to fit the parsimonious model. The earlier stage allocated ten replications to each of several sample sizes. This stage concentrated all 1,000 replications per condition at $N=200$, yielding more stable estimates of power and of the empirical distributions of the fit indices at that sample size.
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Como as simulações com N fixo foram realizadas" collapse="true"}
+::: {.callout-note title="How the simulations with a fixed sample size were run" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Gerar as distribuições dos índices de ajuste nas condições de referência e alternativa com 200 participantes por replicação.
+Generate the fit index distributions under the reference and alternative conditions with 200 participants per replication.
 
-**Preparação**
+**Preparation**
 
-Utilize as mesmas especificações `popmodel`, `h1model` e `analyzemodel` e os parâmetros `P_MCAR`, `DIST` e `SEED` do planejamento anterior. As constantes `SIM = 1000` e `N_TARGET = 200`, definidas em `helpers.R`, estabelecem o número de replicações e o tamanho amostral fixo.
+Use the same specifications `popmodel`, `h1model`, and `analyzemodel` and the same settings `P_MCAR`, `DIST`, and `SEED` as before. The constants `SIM = 1000` and `N_TARGET = 200` in `helpers.R` set the number of replications and the fixed sample size.
 
-**Procedimento**
+**Procedure**
 
-As duas chamadas a `sim()` mantêm a estimação de `analyzemodel`, variando a população de origem pelo argumento `generate`. Cada condição concentra 1.000 replicações em N = 200, com os mesmos momentos marginais não normais, 10% de respostas ausentes MCAR, MLR, FIML e identificação por variâncias latentes unitárias. A semente e o processamento paralelo seguem a etapa com N variável.
+Both calls to `sim()` fit `analyzemodel` and select the population through `generate`. Each condition has 1,000 replications at N = 200, with the same nonnormal marginal moments, 10% MCAR responses, MLR, FIML, and identification through unit latent variances. The seed and parallel processing settings follow the stage with varying sample sizes.
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para obter `popmodel_fixed` e `h1model_fixed`, utilizados nas distribuições dos índices, no cálculo do poder e dos limites calibrados e na comparação com limites tradicionais. `cache_or_run()` reaproveita os objetos em memória ou os arquivos `popmodel_200.rds` e `h1model_200.rds`, em `Data/IntermediateData`; na ausência deles, executa e salva as simulações. Orientações para recálculo constam no [README](../README.md).
+Run the block to obtain `popmodel_fixed` and `h1model_fixed`. Later blocks use these objects to plot the fit index distributions, calculate power and calibrated cutoffs, and compare them with conventional cutoffs. `cache_or_run()` reuses objects in memory or the files `popmodel_200.rds` and `h1model_200.rds` in `Data/IntermediateData`. If neither form is available, it runs and saves the simulations. See the [README](../README.md) for instructions on recomputing the results.
 
 ```{r}
 #| label: sim-n-fixed
@@ -633,16 +627,14 @@ h1model_fixed <- cache_or_run("h1model_200", {
 
 ::::
 
-Com o tamanho amostral constante, dispensa-se a interpolação logística. A @fig-power-fixed retrata diretamente o comportamento empírico dos índices nas duas condições populacionais. A separação entre as curvas ilustra a capacidade do teste em evidenciar a má especificação estrutural.
+With a fixed sample size, logistic smoothing is unnecessary. @fig-power-fixed shows the empirical distributions of the fit indices under both population conditions. The separation between the curves illustrates how well the test detects structural misspecification.
 
 ```{r}
 #| label: fig-power-fixed
 #| fig-cap: >-
-#|   Distribuições empíricas dos índices de ajuste em 1.000 replicações com
-#|   N = 200.
+#|   Empirical distributions of the fit indices across 1,000 replications at N = 200.
 #| fig-alt: >-
-#|   Distribuições de RMSEA, SRMR, CFI e TLI nas populações de referência e
-#|   com cargas cruzadas, mantendo N igual a 200.
+#|   Distributions of RMSEA, SRMR, CFI, and TLI under the reference population and the population with cross-loadings at N = 200.
 #| fig-width: 8
 #| fig-height: 5
 #| fig-align: center
@@ -659,23 +651,23 @@ plotPowerFit(
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-power-fixed" collapse="true"}
+::: {.callout-note title="Rationale for @fig-power-fixed" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Contrastar as distribuições empíricas dos índices de ajuste nas duas condições populacionais sob tamanho amostral fixado.
+Compare the empirical distributions of the fit indices across the two population conditions at a fixed sample size.
 
-**Preparação**
+**Preparation**
 
-Utilize `popmodel_fixed` e `h1model_fixed`, obtidos no callout “Como as simulações com N fixo foram realizadas”, além de `ALPHA` e `FITS`.
+Use `popmodel_fixed` and `h1model_fixed` from the panel “How the simulations with a fixed sample size were run,” along with `ALPHA` and `FITS`.
 
-**Procedimento**
+**Procedure**
 
-`plotPowerFit()` compara as distribuições empíricas dos índices selecionados em `FITS` nas duas condições populacionais. Como todas as replicações utilizam N = 200, a apresentação mostra as distribuições dos índices e seus limites calibrados, sem interpolação ao longo de diferentes tamanhos amostrais.
+`plotPowerFit()` compares the empirical distributions of the indices selected in `FITS` under both population conditions. All replications use N = 200, so the plot shows the distributions and their calibrated cutoffs without interpolation across sample sizes.
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para apresentar as distribuições dos índices a partir das simulações já disponíveis.
+Run the block to plot the distributions from the available simulation results.
 
 ```{r}
 #| eval: false
@@ -694,13 +686,12 @@ plotPowerFit(
 
 ::::
 
-Calculam-se, em seguida, o poder de detecção da má especificação e os pontos de corte correspondentes a RMSEA, SRMR, CFI e TLI. Esses limiares são calibrados a partir da distribuição empírica sob correta especificação, integrando simultaneamente tamanho amostral, desvios de normalidade, taxa de omissão e método de estimação. A @tbl-power-cutoff-fixed reúne os resultados para $N=200$.
+We then calculated the power to detect misspecification and the corresponding cutoffs for RMSEA, SRMR, CFI, and TLI. Calibration uses the empirical distribution under correct specification and accounts for the sample size, departures from normality, the proportion of missing responses, and the estimation method. @tbl-power-cutoff-fixed reports the results for $N=200$.
 
 ```{r}
 #| label: tbl-power-cutoff-fixed
 #| tbl-cap: >-
-#|   Poder e pontos de corte calibrados pelo modelo em 1.000 replicações com
-#|   N = 200.
+#|   Power and model-calibrated cutoffs across 1,000 replications at N = 200.
 #| echo: false
 
 # Estimate power using the calibrated cutoffs.
@@ -720,8 +711,8 @@ cutoff_fixed <- getCutoff(
 
 # Combine power and cutoffs in one table.
 power_cutoff_fixed <- rbind(
-  "Poder" = as.numeric(power_fixed),
-  "Ponto de corte" = as.numeric(cutoff_fixed[1, ])
+  "Power" = as.numeric(power_fixed),
+  "Cutoff" = as.numeric(cutoff_fixed[1, ])
 )
 
 # Format the fit-index column labels.
@@ -729,7 +720,7 @@ colnames(power_cutoff_fixed) <- toupper(names(power_fixed))
 
 # Present the summary table.
 readr::write_csv2(
-  tibble::rownames_to_column(as.data.frame(power_cutoff_fixed), "Medida"),
+  tibble::rownames_to_column(as.data.frame(power_cutoff_fixed), "Measure"),
   here::here("Output", "Results", "Tables", "tbl-power-cutoff-fixed.csv")
 )
 kable(power_cutoff_fixed, digits = 3, align = "c")
@@ -737,25 +728,25 @@ kable(power_cutoff_fixed, digits = 3, align = "c")
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-power-cutoff-fixed" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-power-cutoff-fixed" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Apresentar o poder empírico e os limiares de corte calibrados para a simulação com 200 participantes.
+Report empirical power and calibrated cutoffs for the simulation with 200 participants.
 
-**Preparação**
+**Preparation**
 
-Utilize os objetos `popmodel_fixed` e `h1model_fixed`, obtidos no callout “Como as simulações com N fixo foram realizadas”.
+Use `popmodel_fixed` and `h1model_fixed` from the panel “How the simulations with a fixed sample size were run.”
 
-**Procedimento**
+**Procedure**
 
-O bloco estima o poder na condição alternativa e recupera os limiares na condição de referência, em consonância com a lógica da @tbl-power-cutoff-realistic. Com tamanho amostral constante, dispensa-se o argumento `nVal`. A indexação por `FITS` ordena uniformemente os índices RMSEA, SRMR, CFI e TLI, assegurando alinhamento entre poder e pontos de corte.
+The block estimates power under the alternative condition and obtains cutoffs under the reference condition, following the method used in @tbl-power-cutoff-realistic. A fixed sample size requires no `nVal` argument. Indexing by `FITS` puts RMSEA, SRMR, CFI, and TLI in the same order for the power estimates and the cutoffs.
 
-`readr::write_csv2()` salva os valores sem arredondamento em `Output/Results/Tables/tbl-power-cutoff-fixed.csv`, com as linhas “Poder” e “Ponto de corte” identificadas na coluna `Medida`.
+`readr::write_csv2()` saves the unrounded values in `Output/Results/Tables/tbl-power-cutoff-fixed.csv`. The `Measure` column identifies the “Power” and “Cutoff” rows.
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para gerar a estrutura `power_cutoff_fixed` e compilar a tabela correspondente.
+Run the block to create `power_cutoff_fixed` and produce the corresponding table.
 
 ```{r}
 #| eval: false
@@ -778,8 +769,8 @@ cutoff_fixed <- getCutoff(
 
 # Combine power and cutoffs in one table.
 power_cutoff_fixed <- rbind(
-  "Poder" = as.numeric(power_fixed),
-  "Ponto de corte" = as.numeric(cutoff_fixed[1, ])
+  "Power" = as.numeric(power_fixed),
+  "Cutoff" = as.numeric(cutoff_fixed[1, ])
 )
 
 # Format the fit-index column labels.
@@ -787,7 +778,7 @@ colnames(power_cutoff_fixed) <- toupper(names(power_fixed))
 
 # Save the table data as CSV.
 readr::write_csv2(
-  tibble::rownames_to_column(as.data.frame(power_cutoff_fixed), "Medida"),
+  tibble::rownames_to_column(as.data.frame(power_cutoff_fixed), "Measure"),
   here::here("Output", "Results", "Tables", "tbl-power-cutoff-fixed.csv")
 )
 
@@ -799,20 +790,18 @@ kable(power_cutoff_fixed, digits = 3, align = "c")
 
 ::::
 
-## Comparação com pontos de corte tradicionais
+## Comparison with conventional cutoffs
 
-Por fim, compara-se o desempenho dos pontos de corte calibrados empiricamente com os limiares heurísticos tradicionais de ajuste global. Para RMSEA e SRMR, a rejeição ocorre quando as estimativas ultrapassam os limites teóricos estabelecidos; para CFI e TLI, verifica-se a rejeição quando os valores situam-se abaixo dos respectivos cortes.
+We compared the performance of the empirically calibrated cutoffs with conventional rules of thumb for global fit. For RMSEA and SRMR, rejection occurs when estimates exceed the specified cutoffs. For CFI and TLI, rejection occurs when estimates fall below their respective cutoffs.
 
-A simulação com tamanho amostral fixo é reavaliada mantendo-se inalterados o tamanho amostral, as matrizes populacionais e as propriedades empíricas dos dados, modificando-se estritamente o critério de decisão. A @fig-power-fixed-traditional exibe a classificação decorrente dos pontos de corte convencionais, e a @tbl-power-traditional resume o poder resultante.
+We reassessed the fixed-sample simulation using the same sample size, population matrices, and data properties. Only the decision rule changed. @fig-power-fixed-traditional shows the classifications under the conventional cutoffs, and @tbl-power-traditional summarizes the resulting power.
 
 ```{r}
 #| label: fig-power-fixed-traditional
 #| fig-cap: >-
-#|   Distribuições dos índices de ajuste avaliadas por pontos de corte
-#|   tradicionais em 1.000 replicações com N = 200.
+#|   Fit index distributions assessed against conventional cutoffs across 1,000 replications at N = 200.
 #| fig-alt: >-
-#|   Distribuições de RMSEA, SRMR, CFI e TLI comparadas aos respectivos pontos
-#|   de corte tradicionais.
+#|   Distributions of RMSEA, SRMR, CFI, and TLI compared with their respective conventional cutoffs.
 #| fig-width: 8
 #| fig-height: 5
 #| fig-align: center
@@ -830,23 +819,23 @@ plotPowerFit(
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-power-fixed-traditional" collapse="true"}
+::: {.callout-note title="Rationale for @fig-power-fixed-traditional" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Contrastar o poder resultante dos limiares tradicionais com os resultados fundamentados em cortes calibrados pelo modelo.
+Compare power under conventional cutoffs with power under the model-calibrated cutoffs.
 
-**Preparação**
+**Preparation**
 
-Utilize os objetos `popmodel_fixed`, `h1model_fixed` e o vetor `RULE_OF_THUMB`, definido em `helpers.R`.
+Use `popmodel_fixed`, `h1model_fixed`, and the vector `RULE_OF_THUMB` defined in `helpers.R`.
 
-**Procedimento**
+**Procedure**
 
-O gráfico reaproveita os objetos descritos no callout “Como as simulações com N fixo foram realizadas”, inserindo os limites convencionais pelo argumento `cutoff = RULE_OF_THUMB`. Os modelos, o tamanho amostral e as demais condições permanecem idênticos, alterando-se exclusivamente os limiares de avaliação.
+The plot reuses the objects described in the panel “How the simulations with a fixed sample size were run” and supplies the conventional thresholds through `cutoff = RULE_OF_THUMB`. The models, sample size, and other simulation conditions remain the same. Only the cutoffs change.
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para renderizar o diagrama com as referências tradicionais, dispensando a geração de novas réplicas.
+Run the block to draw the plot with the conventional cutoffs using the existing replications.
 
 ```{r}
 #| eval: false
@@ -869,8 +858,7 @@ plotPowerFit(
 ```{r}
 #| label: tbl-power-traditional
 #| tbl-cap: >-
-#|   Poder obtido com pontos de corte tradicionais em 1.000 replicações com
-#|   N = 200.
+#|   Power under conventional cutoffs across 1,000 replications at N = 200.
 #| echo: false
 
 # Estimate power using conventional cutoffs.
@@ -886,11 +874,11 @@ power_traditional_tbl <- t(as.data.frame(power_traditional))
 
 # Label the fit indices and power row.
 colnames(power_traditional_tbl) <- toupper(names(power_traditional))
-rownames(power_traditional_tbl) <- "Poder"
+rownames(power_traditional_tbl) <- "Power"
 
 # Present the summary table.
 readr::write_csv2(
-  tibble::rownames_to_column(as.data.frame(power_traditional_tbl), "Medida"),
+  tibble::rownames_to_column(as.data.frame(power_traditional_tbl), "Measure"),
   here::here("Output", "Results", "Tables", "tbl-power-traditional.csv")
 )
 kable(power_traditional_tbl, digits = 3, align = "c")
@@ -898,25 +886,25 @@ kable(power_traditional_tbl, digits = 3, align = "c")
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-power-traditional" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-power-traditional" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Quantificar o poder estatístico sob os pontos de corte tradicionais para confrontação direta com os limiares empíricos calibrados.
+Quantify power under conventional cutoffs for direct comparison with power under empirically calibrated cutoffs.
 
-**Preparação**
+**Preparation**
 
-Utilize os objetos `h1model_fixed`, `RULE_OF_THUMB` e `FITS`, consolidados nas fases anteriores.
+Use `h1model_fixed`, `RULE_OF_THUMB`, and `FITS` from the previous steps.
 
-**Procedimento**
+**Procedure**
 
-O cálculo injeta os limiares heurísticos no parâmetro `cutoff`. O vetor de poder retornado é estruturado em formato tabular, com cabeçalhos identificando cada índice. A operação reaproveita a condição alternativa com tamanho amostral fixado.
+The calculation passes the conventional thresholds through `cutoff`. It arranges the resulting power vector in a table with one column for each index. The calculation reuses the fixed-sample alternative condition.
 
-`readr::write_csv2()` salva os valores sem arredondamento em `Output/Results/Tables/tbl-power-traditional.csv`; a coluna `Medida` identifica a linha “Poder”.
+`readr::write_csv2()` saves the unrounded values in `Output/Results/Tables/tbl-power-traditional.csv`. The `Measure` column identifies the “Power” row.
 
-**Execução e resultado**
+**Code and output**
 
-Execute o bloco para compilar a estrutura `power_traditional_tbl` e exibir o poder estatístico associado às regras tradicionais.
+Run the block to create `power_traditional_tbl` and report statistical power under the conventional rules.
 
 ```{r}
 #| eval: false
@@ -935,11 +923,11 @@ power_traditional_tbl <- t(as.data.frame(power_traditional))
 
 # Label the fit indices and power row.
 colnames(power_traditional_tbl) <- toupper(names(power_traditional))
-rownames(power_traditional_tbl) <- "Poder"
+rownames(power_traditional_tbl) <- "Power"
 
 # Save the table data as CSV.
 readr::write_csv2(
-  tibble::rownames_to_column(as.data.frame(power_traditional_tbl), "Medida"),
+  tibble::rownames_to_column(as.data.frame(power_traditional_tbl), "Measure"),
   here::here("Output", "Results", "Tables", "tbl-power-traditional.csv")
 )
 
@@ -951,14 +939,14 @@ kable(power_traditional_tbl, digits = 3, align = "c")
 
 ::::
 
-Sob os pontos de corte tradicionais, o poder observado foi de
-`r sprintf("%.3f", power_traditional[["rmsea"]])` para o RMSEA,
-`r sprintf("%.3f", power_traditional[["srmr"]])` para o SRMR,
-`r sprintf("%.3f", power_traditional[["cfi"]])` para o CFI e
-`r sprintf("%.3f", power_traditional[["tli"]])` para o TLI.
+Under the conventional cutoffs, observed power was
+`r sprintf("%.3f", power_traditional[["rmsea"]])` for RMSEA,
+`r sprintf("%.3f", power_traditional[["srmr"]])` for SRMR,
+`r sprintf("%.3f", power_traditional[["cfi"]])` for CFI, and
+`r sprintf("%.3f", power_traditional[["tli"]])` for TLI.
 
-Essa comparação evidencia que as regras de bolso convencionais geram diagnósticos substancialmente divergentes dos limiares calibrados por simulação, distorcendo a sensibilidade do teste à má especificação do modelo [@groskurth2024; @mcneishwolf2023cfa].
+The conventional rules yielded fit assessments that differed markedly from those based on simulation-calibrated cutoffs. These differences alter the sensitivity of the test to model misspecification [@groskurth2024; @mcneishwolf2023cfa].
 
-Dessa forma, as três etapas da AP cumprem funções complementares: a abordagem analítica fornece uma estimativa inicial fundamentada na discrepância populacional; a simulação com tamanho variável descreve a evolução da curva de poder entre 101 e 400 participantes; e a simulação intensiva com 1.000 replicações em $N=200$ confere estabilidade assintótica ao planejamento amostral adotado.
+The three stages of the power analysis address complementary questions. The analytical calculation provides an initial sample size estimate based on the population discrepancy. The simulation with varying sample sizes traces the power curve from 101 to 400 participants. The fixed-sample simulation uses 1,000 replications at $N=200$ to stabilize the estimates used in sample size planning.
 
-Os pontos de corte derivados em $N=200$ vinculam-se estritamente às premissas desse planejamento: parâmetros populacionais informados pela literatura empírica, desvios moderados de normalidade e 10% de dados omissos MCAR. Sua transposição para amostras com outras dimensões, distribuições ou configurações exige calibração específica. O resultado central dessa etapa reside na determinação do poder estatístico esperado para identificar a omissão estrutural planejada sob o cenário simulado.
+The cutoffs for $N=200$ apply to the assumptions of this analysis: population parameters informed by empirical research, moderate departures from normality, and 10% MCAR data. Other sample sizes, distributions, or model configurations require their own calibration. The main result is the expected power to detect the planned structural omission under the simulated conditions.

@@ -1,18 +1,18 @@
-# Resultados exportados
+# Exported results
 
-## Visão geral
+## Overview
 
-Esta pasta contém tabelas e o registro de exclusões gravados pelos QMDs, além de figuras exportadas pelos QMDs ou pela rotina pós-renderização. Ela é distinta de `docs/`, que recebe o artigo renderizado e seus recursos web/PDF.
+This directory holds tables and the exclusion log written by the QMDs, plus figures exported by the QMDs or the post-render hook. Quarto writes the rendered article and its web and PDF resources to `docs/`.
 
-## Conteúdo
+## Contents
 
-| Pasta | Conteúdo |
+| Directory | Contents |
 | --- | --- |
-| [Results/](Results/README.md) | Tabelas e figuras analíticas do artigo, organizadas em `Tables/` e `Figures/` |
-| [DataAppendixOutput/](DataAppendixOutput/README.md) | Registro das exclusões por C/IER, em `Tables/exclusion_log.csv` |
+| [Results/](Results/README.md) | Article tables and figures under `Tables/` and `Figures/` |
+| [DataAppendixOutput/](DataAppendixOutput/README.md) | C/IER exclusion log in `Tables/exclusion_log.csv` |
 
-## Instruções de uso
+## Usage
 
-Os arquivos são derivados. Para mudar um resultado, altere o procedimento e regenere a saída no QMD de origem; não edite células ou imagens para corrigir a apresentação final. As 15 figuras numeradas são exportadas em 16 arquivos. Duas tabelas não têm CSV próprio nesta pasta: os pressupostos definidos no código e a síntese bibliográfica, cujo CSV-fonte está em `Data/InputData/whoqol_modification_evidence.csv`.
+These files are derived outputs. To change a result, update the procedure and regenerate the output from its source QMD. The 15 numbered figures are exported as 16 files. Two tables have no separate CSV here. The power analysis assumptions are defined in code, and the literature synthesis uses `Data/InputData/whoqol_modification_evidence.csv` as its source.
 
-Os resultados persistidos de simulação/permutação ficam em [Data/IntermediateData/](../Data/IntermediateData/README.md), não em Output. Ao renderizar com esses RDS, os QMDs podem atualizar os CSVs e PNGs de apresentação sem recalcular as simulações.
+Cached simulation and permutation results are in [Data/IntermediateData/](../Data/IntermediateData/README.md). The QMDs can reuse those RDS files when rendering the article and refreshing presentation CSVs and figures.

@@ -1,25 +1,25 @@
-# Metadados dos dados de entrada
+# Input data metadata
 
-## Visão geral
+## Overview
 
-Esta pasta contém o dicionário das variáveis dos dados de entrada, em CSV separado por ponto e vírgula.
+This directory contains the input variable dictionary as a semicolon-delimited CSV.
 
-## Conteúdo
+## Contents
 
-### Dicionário de variáveis
+### Variable dictionary
 
-`codebook.csv` documenta as 108 colunas de [data.csv](../data.csv), com uma linha por variável. Os campos são:
+`codebook.csv` documents the 108 columns in [data.csv](../data.csv), with one row per variable.
 
-| Campo | Conteúdo |
+| Field | Contents |
 | --- | --- |
-| `position_in_data` | Posição da coluna no arquivo bruto |
-| `code_name` | Nome original da variável |
-| `variable_label` | Descrição da variável |
-| `measure_level` | Nível de mensuração registrado |
-| `value_labels` | Códigos e rótulos de resposta, quando preenchidos |
+| `position_in_data` | Column position in the raw file |
+| `code_name` | Original variable name |
+| `variable_label` | Variable description |
+| `measure_level` | Recorded measurement level |
+| `value_labels` | Response codes and labels, where provided |
 
-O codebook descreve o dado de entrada. Novas variáveis de processamento, decisões de exclusão e grupos da validação são documentados nos QMDs e nas pastas de dados derivados. A origem da base está no [README de InputData](../README.md).
+The codebook describes the input data. The QMDs and derived-data directories document processing variables, exclusions, and validation groups. See the [InputData README](../README.md) for data provenance.
 
-## Instruções de uso
+## Usage
 
-O dicionário deve acompanhar os nomes e a ordem das colunas do arquivo bruto. Registre variáveis e decisões derivadas nas etapas de processamento correspondentes.
+Keep the dictionary consistent with the names and order of the raw columns. Record derived variables and decisions at the corresponding processing stages.

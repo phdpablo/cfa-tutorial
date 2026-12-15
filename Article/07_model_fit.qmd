@@ -1,4 +1,4 @@
-# Ajuste do modelo {#sec-model-fit}
+# Model fit {#sec-model-fit}
 
 ```{r}
 #| label: setup-model-fit
@@ -12,15 +12,15 @@ source(here::here("Scripts", "DataAppendixScripts", "cache_loader.R"))
 ```
 
 
-## Ajuste global dos modelos originais
+## Global fit of the original models
 
-O ajuste global avalia a extensão em que a estrutura de covariâncias dos indicadores é reproduzida pelas relações especificadas no modelo. Conforme fundamentado na @sec-theory-fit, essa avaliação articula o teste de ajuste exato a índices descritivos que quantificam a magnitude do desajuste residual.
+Global fit assesses how closely the relationships specified in the model reproduce the covariance structure of the indicators. As discussed in @sec-theory-fit, the assessment combines a test of exact fit with descriptive indices that quantify the magnitude of residual misfit.
 
-A @tbl-model-fit-global apresenta os resultados de H~0~ e H~1~ estimados para os 621 participantes da subamostra de calibração. O teste $\chi^2$ e o respectivo $p$-valor reportam a estatística com correção de escala (Satorra-Bentler), ao passo que CFI, TLI e RMSEA são informados em suas versões robustas, incluindo os limites do intervalo de confiança de 90% do RMSEA. O SRMR complementa o diagnóstico como medida de desajuste médio absoluto nas correlações. A leitura conjunta e integrada desses índices orienta o julgamento confirmatório das especificações originais [@mai2021; @niemand2018].
+The @tbl-model-fit-global reports the results for H~0~ and H~1~, estimated using the 621 participants in the calibration subsample. It gives the Satorra–Bentler scaled $\chi^2$ statistic and its $p$-value, along with robust CFI, TLI, and RMSEA and the bounds of the 90% confidence interval for RMSEA. The SRMR complements these indices with a measure of average absolute misfit in the correlations. We interpret the indices jointly to assess the original confirmatory specifications [@mai2021; @niemand2018].
 
 ```{r}
 #| label: tbl-model-fit-global
-#| tbl-cap: "Ajuste global dos modelos originais H~0~ e H~1~, estimados por MLR/FIML."
+#| tbl-cap: "Global fit of the original H~0~ and H~1~ models estimated with MLR/FIML."
 #| echo: false
 
 # Read the saved partition created in Section 6.
@@ -51,8 +51,8 @@ fit_h1modelfree <- lavaan::cfa(
 )
 
 # Prepare each model's formatted fit summary.
-fit_table_h0 <- table_fit(fit_analyzemodel, lang = "pt")
-fit_table_h1 <- table_fit(fit_h1modelfree, lang = "pt")
+fit_table_h0 <- table_fit(fit_analyzemodel, lang = "en")
+fit_table_h1 <- table_fit(fit_h1modelfree, lang = "en")
 
 # Preserve full-precision measures for the values inserted in the text.
 fit_data_h0 <- attr(fit_table_h0, "fit_data")
@@ -72,10 +72,10 @@ if (!is.data.frame(fit_display_h0) || !is.data.frame(fit_display_h1) ||
 fit_global <- dplyr::full_join(
   fit_display_h0,
   fit_display_h1,
-  by = "Medida",
+  by = "Measure",
   suffix = c("_H0", "_H1")
 ) |>
-  dplyr::rename(H0 = Valor_H0, H1 = Valor_H1)
+  dplyr::rename(H0 = Value_H0, H1 = Value_H1)
 
 # Export exactly the content displayed in the combined table.
 readr::write_excel_csv2(
@@ -87,11 +87,11 @@ readr::write_excel_csv2(
 # Present both model summaries side by side.
 fit_global_display <- fit_global
 if (knitr::is_latex_output()) {
-  fit_global_display$Medida <- gsub(
-    "χ²", "$\\chi^2$", fit_global_display$Medida, fixed = TRUE
+  fit_global_display$Measure <- gsub(
+    "χ²", "$\\chi^2$", fit_global_display$Measure, fixed = TRUE
   )
-  fit_global_display$Medida <- gsub(
-    "≤", "$\\leq$", fit_global_display$Medida, fixed = TRUE
+  fit_global_display$Measure <- gsub(
+    "≤", "$\\leq$", fit_global_display$Measure, fixed = TRUE
   )
 }
 knitr::kable(fit_global_display, format = "pipe", align = c("l", "r", "r"),
@@ -101,25 +101,25 @@ knitr::kable(fit_global_display, format = "pipe", align = c("l", "r", "r"),
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-model-fit-global" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-model-fit-global" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Reunir as medidas de ajuste global de H~0~ e H~1~ para apresentação comparativa lado a lado.
+Present the global fit measures for H~0~ and H~1~ side by side.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se a base `Data/AnalysisData/whoqol_cv.csv`, salva na @sec-estimation, as especificações `analyzemodel` e `h1modelfree` e a rotina geral da @sec-model-selection. O código lê a partição salva e seleciona `sample_group == 0` em `calibration_data`, recuperando a subamostra de calibração sem demandar novo sorteio ou depender do estado da sessão anterior.
+Use the dataset `Data/AnalysisData/whoqol_cv.csv`, saved in @sec-estimation, the `analyzemodel` and `h1modelfree` specifications, and the general procedure from @sec-model-selection. The code reads the saved partition and selects cases with `sample_group == 0` into `calibration_data`. The saved partition recovers the same calibration subsample across sessions without another random split.
 
-**Procedimento**
+**Procedure**
 
-O bloco lê a partição persistida e estima os dois modelos na subamostra de calibração, mantendo as condições da @sec-estimation. A função `table_fit()`, definida em [helpers.R](../Scripts/DataAppendixScripts/helpers.R), recebe cada ajuste e consolida as estatísticas de ajuste. A rotina auxiliar `tidy_fit()` organiza os índices compatíveis com o estimador empregado, preservando os valores numéricos em precisão completa.
+The chunk reads the saved partition and estimates both models in the calibration subsample under the conditions specified in @sec-estimation. The `table_fit()` function, defined in [helpers.R](../Scripts/DataAppendixScripts/helpers.R), takes each fitted model and summarizes its fit statistics. The `tidy_fit()` helper organizes the indices appropriate to the estimator and retains their full numerical precision.
 
-O atributo `fit_data` fornece as medidas completas para inserção inline no texto, enquanto `table_data` estrutura os dados para exibição. Após verificar a disponibilidade de ambas as tabelas, o bloco as combina por medida, dedicando uma coluna a cada modelo.
+The `fit_data` attribute provides full-precision measures for inline reporting, and `table_data` holds the formatted results. The chunk checks that the display data are available for both models and joins them by measure, with one column per model.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para processar os ajustes, gerar `fit_global` e salvar `tbl-model-fit-global.csv` em `Output/Results/Tables`. As estimativas serão aproveitadas nas saídas seguintes.
+Run the chunk to fit the models, create `fit_global`, and save `tbl-model-fit-global.csv` in `Output/Results/Tables`. Subsequent outputs use these fitted models.
 
 ```{r}
 #| eval: false
@@ -153,8 +153,8 @@ fit_h1modelfree <- lavaan::cfa(
 )
 
 # Prepare each model's formatted fit summary.
-fit_table_h0 <- table_fit(fit_analyzemodel, lang = "pt")
-fit_table_h1 <- table_fit(fit_h1modelfree, lang = "pt")
+fit_table_h0 <- table_fit(fit_analyzemodel, lang = "en")
+fit_table_h1 <- table_fit(fit_h1modelfree, lang = "en")
 
 # Preserve full-precision measures for the values inserted in the text.
 fit_data_h0 <- attr(fit_table_h0, "fit_data")
@@ -174,10 +174,10 @@ if (!is.data.frame(fit_display_h0) || !is.data.frame(fit_display_h1) ||
 fit_global <- dplyr::full_join(
   fit_display_h0,
   fit_display_h1,
-  by = "Medida",
+  by = "Measure",
   suffix = c("_H0", "_H1")
 ) |>
-  dplyr::rename(H0 = Valor_H0, H1 = Valor_H1)
+  dplyr::rename(H0 = Value_H0, H1 = Value_H1)
 
 # Export exactly the content displayed in the combined table.
 readr::write_excel_csv2(
@@ -189,11 +189,11 @@ readr::write_excel_csv2(
 # Present both model summaries side by side.
 fit_global_display <- fit_global
 if (knitr::is_latex_output()) {
-  fit_global_display$Medida <- gsub(
-    "χ²", "$\\chi^2$", fit_global_display$Medida, fixed = TRUE
+  fit_global_display$Measure <- gsub(
+    "χ²", "$\\chi^2$", fit_global_display$Measure, fixed = TRUE
   )
-  fit_global_display$Medida <- gsub(
-    "≤", "$\\leq$", fit_global_display$Medida, fixed = TRUE
+  fit_global_display$Measure <- gsub(
+    "≤", "$\\leq$", fit_global_display$Measure, fixed = TRUE
   )
 }
 knitr::kable(fit_global_display, format = "pipe", align = c("l", "r", "r"),
@@ -204,29 +204,29 @@ knitr::kable(fit_global_display, format = "pipe", align = c("l", "r", "r"),
 
 ::::
 
-Os resultados da @tbl-model-fit-global evidenciam limitações de ajuste em ambas as especificações teóricas. O teste de ajuste exato revelou-se estatisticamente significante em H~0~, χ²(`r round(fit_measures_h0["df.scaled"])`) = `r formatC(fit_measures_h0["chisq.scaled"], format = "f", digits = 3, decimal.mark = ",")` (p `r format.pval(fit_measures_h0["pvalue.scaled"], digits = 3, eps = 0.001, decimal.mark = ",")`), e em H~1~, χ²(`r round(fit_measures_h1["df.scaled"])`) = `r formatC(fit_measures_h1["chisq.scaled"], format = "f", digits = 3, decimal.mark = ",")` (p `r format.pval(fit_measures_h1["pvalue.scaled"], digits = 3, eps = 0.001, decimal.mark = ",")`). Como o teste $\chi^2$ apresenta alta sensibilidade ao tamanho amostral, rejeitando frequentemente discrepâncias de magnitude residual, sua interpretação é articulada aos índices descritivos [@nye2022; @west2023].
+The @tbl-model-fit-global shows limitations in the fit of both theoretical specifications. The exact-fit test was statistically significant for H~0~, χ²(`r round(fit_measures_h0["df.scaled"])`) = `r formatC(fit_measures_h0["chisq.scaled"], format = "f", digits = 3, decimal.mark = ".")` ($p$ `r format.pval(fit_measures_h0["pvalue.scaled"], digits = 3, eps = 0.001, decimal.mark = ".")`), and for H~1~, χ²(`r round(fit_measures_h1["df.scaled"])`) = `r formatC(fit_measures_h1["chisq.scaled"], format = "f", digits = 3, decimal.mark = ".")` ($p$ `r format.pval(fit_measures_h1["pvalue.scaled"], digits = 3, eps = 0.001, decimal.mark = ".")`). The $\chi^2$ test is sensitive to sample size and often rejects exact fit even when discrepancies are small. We therefore interpret it alongside the descriptive indices [@nye2022; @west2023].
 
-Os índices incrementais concentram os principais indícios de inadequação nessa avaliação inicial. Em H~0~, CFI e TLI robustos atingiram `r formatC(fit_measures_h0["cfi.robust"], format = "f", digits = 3, decimal.mark = ",")` e `r formatC(fit_measures_h0["tli.robust"], format = "f", digits = 3, decimal.mark = ",")`, ao passo que em H~1~ registraram-se `r formatC(fit_measures_h1["cfi.robust"], format = "f", digits = 3, decimal.mark = ",")` e `r formatC(fit_measures_h1["tli.robust"], format = "f", digits = 3, decimal.mark = ",")`. Esses coeficientes atestam ganho modesto de ajuste frente ao modelo nulo de independência. Por sua vez, o RMSEA robusto situou-se em `r formatC(fit_measures_h0["rmsea.robust"], format = "f", digits = 3, decimal.mark = ",")` (IC 90%: `r formatC(fit_measures_h0["rmsea.ci.lower.robust"], format = "f", digits = 3, decimal.mark = ",")`–`r formatC(fit_measures_h0["rmsea.ci.upper.robust"], format = "f", digits = 3, decimal.mark = ",")`) em H~0~ e em `r formatC(fit_measures_h1["rmsea.robust"], format = "f", digits = 3, decimal.mark = ",")` (IC 90%: `r formatC(fit_measures_h1["rmsea.ci.lower.robust"], format = "f", digits = 3, decimal.mark = ",")`–`r formatC(fit_measures_h1["rmsea.ci.upper.robust"], format = "f", digits = 3, decimal.mark = ",")`) em H~1~, alinhando-se à zona de corte tradicional de 0,06.
+The incremental indices provided the clearest evidence of inadequate fit in the initial assessment. Robust CFI and TLI were `r formatC(fit_measures_h0["cfi.robust"], format = "f", digits = 3, decimal.mark = ".")` and `r formatC(fit_measures_h0["tli.robust"], format = "f", digits = 3, decimal.mark = ".")` for H~0~ and `r formatC(fit_measures_h1["cfi.robust"], format = "f", digits = 3, decimal.mark = ".")` and `r formatC(fit_measures_h1["tli.robust"], format = "f", digits = 3, decimal.mark = ".")` for H~1~, respectively. These values indicate a modest improvement in fit over the independence model. Robust RMSEA was `r formatC(fit_measures_h0["rmsea.robust"], format = "f", digits = 3, decimal.mark = ".")` (90% CI `r formatC(fit_measures_h0["rmsea.ci.lower.robust"], format = "f", digits = 3, decimal.mark = ".")` to `r formatC(fit_measures_h0["rmsea.ci.upper.robust"], format = "f", digits = 3, decimal.mark = ".")`) for H~0~ and `r formatC(fit_measures_h1["rmsea.robust"], format = "f", digits = 3, decimal.mark = ".")` (90% CI `r formatC(fit_measures_h1["rmsea.ci.lower.robust"], format = "f", digits = 3, decimal.mark = ".")` to `r formatC(fit_measures_h1["rmsea.ci.upper.robust"], format = "f", digits = 3, decimal.mark = ".")`) for H~1~. Both estimates were near the conventional threshold of 0.06.
 
-O SRMR reportou comportamento mais favorável, marcando `r formatC(fit_measures_h0["srmr"], format = "f", digits = 3, decimal.mark = ",")` em H~0~ e `r formatC(fit_measures_h1["srmr"], format = "f", digits = 3, decimal.mark = ",")` em H~1~. A baixa magnitude média dos resíduos padronizados pode, no entanto, coexistir com focos de desajuste em pares específicos de itens, inspecionados oportunamente na etapa de diagnóstico local. A divergência entre as métricas reforça a necessidade metodológica de interpretá-las conjuntamente [@mai2021; @niemand2018].
+The SRMR showed more favorable fit, at `r formatC(fit_measures_h0["srmr"], format = "f", digits = 3, decimal.mark = ".")` for H~0~ and `r formatC(fit_measures_h1["srmr"], format = "f", digits = 3, decimal.mark = ".")` for H~1~. Small standardized residuals on average can coexist with misfit concentrated in specific item pairs. The local diagnostics examine those pairs. The differences among the indices support interpreting them jointly [@mai2021; @niemand2018].
 
-H~1~ apresenta índices descritivamente superiores, embora o ganho empírico frente a H~0~ seja discreto. O déficit nos índices incrementais persiste nas duas especificações, nada obstante os níveis aceitáveis de RMSEA e SRMR. A abordagem por simulação complementa esse julgamento ao balizar as distribuições empíricas sob as condições da subamostra de calibração, conforme a estratégia discutida na @sec-theory-fit. O diagnóstico local examina os pontos em que as discrepâncias se concentram e norteia sua interpretação conceitual.
+The descriptive indices indicated slightly better fit for H~1~ than for H~0~. The incremental indices remained low for both specifications, even though RMSEA and SRMR were in acceptable ranges. Simulation complements this assessment by providing reference distributions under the conditions of the calibration subsample, as discussed in @sec-theory-fit. Local diagnostics identify where discrepancies concentrate and inform their interpretation in light of the measurement model.
 
-## Confiabilidade dos escores
+## Score reliability
 
-A confiabilidade mensura a precisão do escore compósito sob determinadas condições de mensuração. O coeficiente ômega ($\omega$) figura como indicador central, estimado a partir das cargas fatoriais e das variâncias residuais do modelo. Essa aferição complementa o ajuste global e depende intrinsecamente da correta especificação fatorial [@flora2020; @cho2022].
+Reliability measures the precision of a composite score under specific measurement conditions. We use omega ($\omega$) as the primary coefficient and estimate it from the model's factor loadings and residual variances. This assessment complements global fit and depends on correct specification of the factor structure [@flora2020; @cho2022].
 
-A @tbl-domain-reliability expõe o ômega e o GLB para os quatro domínios em H~0~ e H~1~. Em H~1~, o fator Psicológico incorpora também Q8 e Q9, enquanto o fator Meio Ambiente agrega Q15, passando a totalizar oito e nove itens, respectivamente. Os demais fatores preservam sua composição original. O GLB é computado separadamente com base na matriz observada de cada modelo, permitindo confrontar os resultados. Como sua dedução algébrica pressupõe independência residual e tende à superestimação amostral em amostras finitas, sua interpretação difere da confiabilidade derivada do modelo estrutural com covariância residual entre Q3 e Q4 [@trizano-hermosilla2016].
+The @tbl-domain-reliability reports omega and the greatest lower bound (GLB) for the four domains under H~0~ and H~1~. Under H~1~, the Psychological factor also includes Q8 and Q9, and the Environment factor adds Q15, bringing the totals to eight and nine items, respectively. The other factors retain their original items. We calculate the GLB separately from the observed matrix for each model to compare the results. Its algebraic derivation assumes residual independence, and it tends to overestimate reliability in finite samples. Its interpretation therefore differs from that of reliability derived from the structural model with a residual covariance between Q3 and Q4 [@trizano-hermosilla2016].
 
 ```{r}
 #| label: tbl-domain-reliability
 #| tbl-cap: >-
-#|   Confiabilidade dos domínios conforme a composição em H~0~ e H~1~
+#|   Domain score reliability based on item composition under H~0~ and H~1~.
 #| echo: false
 
 # Prepare each model's formatted score reliability table.
-reliability_table_h0 <- table_reliability(fit_analyzemodel, lang = "pt")
-reliability_table_h1 <- table_reliability(fit_h1modelfree, lang = "pt")
+reliability_table_h0 <- table_reliability(fit_analyzemodel, lang = "en")
+reliability_table_h1 <- table_reliability(fit_h1modelfree, lang = "en")
 
 # Validate the display data before combining and exporting the tables.
 reliability_display_h0 <- attr(reliability_table_h0, "table_data")
@@ -241,7 +241,7 @@ if (!is.data.frame(reliability_display_h0) ||
 reliability_domains <- dplyr::bind_rows(
   H0 = reliability_display_h0,
   H1 = reliability_display_h1,
-  .id = "Modelo"
+  .id = "Model"
 )
 
 # Export exactly the content displayed in the combined table.
@@ -258,33 +258,33 @@ knitr::kable(reliability_domains, align = c("l", "l", "r", "r", "r"),
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-domain-reliability" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-domain-reliability" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Estimar a confiabilidade dos escores de cada domínio, respeitando sua composição em H~0~ e H~1~.
+Estimate score reliability for each domain using its item composition under H~0~ and H~1~.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `fit_analyzemodel` e `fit_h1modelfree`, estimados no bloco da @tbl-model-fit-global.
+Use `fit_analyzemodel` and `fit_h1modelfree` from the chunk for @tbl-model-fit-global.
 
-**Procedimento**
+**Procedure**
 
-A função `table_reliability()`, de [helpers.R](../Scripts/DataAppendixScripts/helpers.R), recebe cada ajuste e gera a tabela de confiabilidade. A rotina auxiliar `tidy_reliability()` identifica os indicadores de cada fator e calcula ômega e GLB para os escores unitários. O coeficiente ômega provém de `semTools::compRelSEM()`, enquanto o GLB utiliza a matriz de correlações observadas mediante `psych::glb.algebraic()`.
+The `table_reliability()` function in [helpers.R](../Scripts/DataAppendixScripts/helpers.R) takes each fitted model and produces a reliability table. The `tidy_reliability()` helper identifies the indicators for each factor and calculates omega and GLB for unit-weighted scores. It obtains omega from `semTools::compRelSEM()` and applies `psych::glb.algebraic()` to the observed correlation matrix to calculate the GLB.
 
-A composição reproduz as cargas dos modelos, incluindo as cargas cruzadas postuladas em H~1~. Ambas as tabelas são verificadas e empilhadas, com a coluna `Modelo` sinalizando a respectiva especificação. A exportação mantém o mesmo padrão de apresentação.
+The scores follow the loading patterns specified by the models, including the cross-loadings in H~1~. The chunk checks both tables and stacks them, using the `Model` column to identify each specification. The CSV uses the same presentation format.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para exibir os escores dos modelos e salvar `tbl-domain-reliability.csv` em `Output/Results/Tables`. O cálculo reaproveita os ajustes em memória, sem demandar reestimação.
+Run the chunk to display the score reliability results for both models and save `tbl-domain-reliability.csv` in `Output/Results/Tables`. The calculation reuses the fitted models in memory without re-estimation.
 
 ```{r}
 #| eval: false
 #| code-fold: true
 
 # Prepare each model's formatted score reliability table.
-reliability_table_h0 <- table_reliability(fit_analyzemodel, lang = "pt")
-reliability_table_h1 <- table_reliability(fit_h1modelfree, lang = "pt")
+reliability_table_h0 <- table_reliability(fit_analyzemodel, lang = "en")
+reliability_table_h1 <- table_reliability(fit_h1modelfree, lang = "en")
 
 # Validate the display data before combining and exporting the tables.
 reliability_display_h0 <- attr(reliability_table_h0, "table_data")
@@ -299,7 +299,7 @@ if (!is.data.frame(reliability_display_h0) ||
 reliability_domains <- dplyr::bind_rows(
   H0 = reliability_display_h0,
   H1 = reliability_display_h1,
-  .id = "Modelo"
+  .id = "Model"
 )
 
 # Export exactly the content displayed in the combined table.
@@ -318,17 +318,17 @@ knitr::kable(reliability_domains, align = c("l", "l", "r", "r", "r"),
 
 ::::
 
-No modelo de referência H~0~, os coeficientes ômega dos quatro domínios situaram-se próximos ou acima do patamar aceitável de 0,70, registrando-se os menores índices no domínio Relações Sociais. Em H~1~, a consistência dos escores Psicológico e Meio Ambiente recuou para níveis inferiores a essa referência. A avaliação desse recuo deve ponderar a incorporação de itens com cargas secundárias de baixa magnitude, somada à alteração na dimensionalidade teórica dos fatores. A confiabilidade complementa a caracterização psicométrica do instrumento, sem resolver as fragilidades de ajuste global verificadas anteriormente.
+Under the reference model H~0~, omega was near or above the acceptable benchmark of 0.70 for all four domains, with the lowest coefficients for Social Relationships. Under H~1~, reliability for the Psychological and Environment scores fell below that benchmark. The decline should be interpreted in light of the added items with small secondary loadings and the change in the theoretical dimensionality of the factors. The reliability estimates characterize another psychometric property of the instrument, and the global fit limitations still apply.
 
-## Distribuições dos índices sob os modelos empíricos
+## Fit-index distributions under the empirical models
 
-A análise de poder (*a priori*) baseou-se em parâmetros populacionais derivados da literatura e em pressupostos teóricos de planejamento. Uma vez realizada a estimação, as magnitudes de cargas e correlações empíricas afastaram-se daquelas premissas ideais. A avaliação por simulação de Monte Carlo foi, desse modo, reparametrizada pelas matrizes empíricas observadas, preservando a estrutura dos modelos e incorporando o tamanho amostral e as assimetrias distributivas da presente análise [@leite2023; @moshagen2024]. Recalculam-se, assim, os limites fixados no planejamento para os 621 participantes da calibração, considerando os parâmetros estimados, as distribuições marginais e o padrão de dados omissos dessa subamostra. Esse procedimento desloca a questão do dimensionamento amostral prévio para o comportamento empírico esperado dos índices de ajuste sob as condições concretas do estudo.
+The *a priori* power analysis used population parameters drawn from the literature and assumptions made during planning. After estimation, the observed loadings and correlations differed in magnitude from those assumptions. We reparameterized the Monte Carlo assessment using the empirical matrices, retaining the model structures and incorporating the sample size and distributional asymmetry of the current analysis [@leite2023; @moshagen2024]. We recalculated the planning cutoffs for the 621 calibration participants using the estimated parameters, marginal distributions, and missing-data pattern of that subsample. The simulation now addresses how the fit indices are expected to behave under the conditions of the study after sample-size planning.
 
-Os parâmetros estimados delimitam as populações geradoras hipotéticas. Sob a primeira condição, os dados são gerados e modelados sob H~0~, estabelecendo a distribuição empírica de referência dos índices quando as restrições teóricas do modelo são estritamente satisfeitas. Sob a segunda, os dados são gerados a partir de H~1~ e estimados por H~0~, avaliando-se a sensibilidade dos índices à omissão deliberada das três cargas cruzadas especificadas. Esse contraste confere continuidade ao protocolo de planejamento, atualizando as grandezas paramétricas à luz das estimativas da amostra.
+The estimated parameters define the hypothetical populations used to generate data. In the first condition, we generated data under H~0~ and fitted H~0~ to obtain the reference distributions of the indices when the model's theoretical constraints hold exactly. In the second, we generated data under H~1~ and fitted H~0~ to assess how sensitive the indices were to omission of the three specified cross-loadings. The two conditions follow the planning protocol with parameters updated using the sample estimates.
 
-A estratégia reúne a localização dos índices observados de H~0~ frente à sua distribuição nula e a sensibilidade estatística dessa referência diante da má especificação concorrente. Os pontos de corte derivados dos quantis sob H~0~ refletem a amostragem sob hipótese de ajuste exato, ao passo que a condição alternativa permite averiguar o poder de detecção da omissão estrutural postulada. O procedimento testa uma má especificação direcionada (as três cargas cruzadas), ao passo que a abordagem 3DFI exposta na @sec-theory-fit introduz perturbações estocásticas distribuídas na matriz de correlações com magnitude calibrada por MAD [@mcneish2024]. As conclusões mantêm-se condicionadas às estimativas pontuais e às distribuições simuladas. Tais estimativas permanecem fixas entre as replicações, cabendo ao Monte Carlo reproduzir o erro de amostragem condicional à subamostra de calibração. O diagnóstico local complementa essa análise ao rastrear anomalias pontuais que escapam ao escopo da alternativa geradora modelada.
+The procedure locates the observed H~0~ indices in their null distributions and assesses their sensitivity to the competing misspecification. Quantiles under H~0~ yield cutoffs that reflect sampling under exact fit. The alternative condition estimates power to detect the hypothesized structural omission. This simulation targets the three omitted cross-loadings. The 3DFI approach described in @sec-theory-fit instead distributes stochastic perturbations across the correlation matrix, with magnitudes calibrated by MAD [@mcneish2024]. The conclusions are conditional on the point estimates and simulated distributions. The estimates remain fixed across replications, so the Monte Carlo procedure reproduces sampling error conditional on the calibration subsample. Local diagnostics identify discrepancies outside the scope of the modeled alternative.
 
-Processaram-se 1.000 replicações de 621 casos em cada condição geradora. A simulação replica as assimetrias e curtoses marginais observadas empiricamente, além de reproduzir o mapa exato de células ausentes da calibração sob o algoritmo MLR/FIML. A @fig-empirical-fit-distributions sintetiza as distribuições de amostragem para RMSEA, CFI e TLI robustos e SRMR, acompanhando as métricas reportadas na @tbl-model-fit-global. A concentração de CFI e TLI em torno de 1 constitui o padrão esperado sob congruência perfeita entre gerador e estimador, permitindo mensurar objetivamente a distância em relação aos dados empíricos observados.
+We ran 1,000 replications of 621 cases for each generating condition. The simulation reproduces observed marginal skewness and kurtosis and applies the exact pattern of missing cells from the calibration subsample under MLR/FIML. The @fig-empirical-fit-distributions shows the sampling distributions of robust RMSEA, CFI, and TLI and of SRMR, corresponding to the measures in @tbl-model-fit-global. CFI and TLI are expected to cluster near 1 when the generating and fitted models agree exactly. That reference provides a basis for assessing how far the observed indices depart from exact fit.
 
 ```{r}
 #| label: setup-empirical-simulation
@@ -409,25 +409,25 @@ sim_h1_empirical <- cache_or_run("sim_h1_empirical", {
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Como as simulações empíricas foram realizadas" collapse="true"}
+::: {.callout-note title="How the empirical simulations were run" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Produzir as simulações empíricas sob H~0~ e H~1~ que alimentam a avaliação dos índices de ajuste.
+Simulate data under H~0~ and H~1~ using the empirical estimates to assess the fit indices.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `calibration_data`, `fit_analyzemodel` e `fit_h1modelfree`, criados no bloco da @tbl-model-fit-global para a calibração (`sample_group == 0`), além de `analyzemodel`, `SIM`, `SEED` e do mecanismo de cache implementado na rotina geral.
+Use `calibration_data`, `fit_analyzemodel`, and `fit_h1modelfree`, created for calibration (`sample_group == 0`) in the chunk for @tbl-model-fit-global. The simulation also uses `analyzemodel`, `SIM`, `SEED`, and the cache mechanism in the general procedure.
 
-**Procedimento**
+**Procedure**
 
-O bloco ordena os 24 indicadores da amostra de calibração conforme cada ajuste e obtém a assimetria e curtose observadas para parametrizar as distribuições marginais não normais. A condição de referência gera observações a partir do modelo H~0~, enquanto a condição concorrente gera a partir de H~1~. Em ambos os casos, a estimação é aplicada sobre `analyzemodel`, que impõe a omissão das cargas cruzadas.
+The chunk orders the 24 calibration indicators according to each fitted model and obtains the observed skewness and kurtosis to specify the nonnormal marginal distributions. The reference condition generates observations under H~0~, and the alternative condition generates them under H~1~. Both conditions fit `analyzemodel`, which omits the cross-loadings.
 
-As rotinas processam 1.000 replicações com `nrow(calibration_data)` observações, semente pseudoaleatória `SEED`, estimador MLR e identificação por variâncias latentes unitárias (`std.lv = TRUE`). O perfil de dados omissos é fixado em `miss`, aplicando-se `missing = "fiml"`. A função `cache_or_run()` reaproveita arquivos RDS previamente gravados, executando a rotina apenas na ausência de cache válido. Os resultados reaproveitados vinculam-se estritamente à mesma partição e aos mesmos ajustes. Instruções operacionais detalhadas constam no [README](../README.md).
+The routines run 1,000 replications with `nrow(calibration_data)` observations, pseudo-random seed `SEED`, MLR estimation, and unit latent variances for identification (`std.lv = TRUE`). The missing-data pattern is fixed in `miss`, and `missing = "fiml"` handles missing responses. The `cache_or_run()` function reuses previously saved RDS files and runs the simulation only when a valid cache is unavailable. Reuse requires the same partition and fitted models. The [README](../README.md) provides detailed instructions.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute inicialmente o bloco da @tbl-model-fit-global, seguido da preparação dos momentos marginais e das simulações. Os objetos `sim_h0_empirical` e `sim_h1_empirical` fornecem os subsídios para derivação de pontos de corte dinâmicos, cálculo de poder e exibição gráfica. Os dados são persistidos em `sim_h0_empirical.rds` e `sim_h1_empirical.rds` no diretório `Data/IntermediateData`.
+Run the chunk for @tbl-model-fit-global first, then prepare the marginal moments and run the simulations. The `sim_h0_empirical` and `sim_h1_empirical` objects provide the inputs for deriving dynamic cutoffs, calculating power, and plotting the distributions. The results are saved as `sim_h0_empirical.rds` and `sim_h1_empirical.rds` in `Data/IntermediateData`.
 
 ```{r}
 #| eval: false
@@ -536,8 +536,8 @@ power_fixed <- c(
 
 # Combine power and cutoffs in one table.
 power_cutoff_fixed <- rbind(
-  "Poder" = as.numeric(power_fixed),
-  "Ponto de corte" = as.numeric(cutoff_fixed[1, ])
+  "Power" = as.numeric(power_fixed),
+  "Cutoff" = as.numeric(cutoff_fixed[1, ])
 )
 
 # Format the fit-index column labels.
@@ -555,11 +555,11 @@ write.csv2(
 ```{r}
 #| label: fig-empirical-fit-distributions
 #| fig-cap: >-
-#|   Distribuições de RMSEA, CFI e TLI robustos e SRMR em 1.000 replicações
-#|   na amostra de calibração: geração sob H₀ ou H₁ e ajuste de H₀ nas duas condições.
-#|   H₁ inclui as três cargas cruzadas omitidas pelo modelo de análise.
-#|   As linhas vermelhas indicam os cortes sob H₀ com α = 0,05:
-#|   percentil 95 para RMSEA/SRMR e percentil 5 para CFI/TLI.
+#|   Distributions of robust RMSEA, CFI, and TLI and of SRMR across 1,000 replications
+#|   under the calibration conditions. Data were generated under H₀ or H₁, and H₀ was fitted in both conditions.
+#|   H₁ includes the three cross-loadings omitted by the fitted model.
+#|   The red lines mark the H₀ cutoffs at α = 0.05:
+#|   the 95th percentile for RMSEA and SRMR and the 5th percentile for CFI and TLI.
 #| echo: false
 #| fig-width: 8
 #| fig-height: 5
@@ -576,25 +576,25 @@ simsem::plotPowerFit(
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-empirical-fit-distributions" collapse="true"}
+::: {.callout-note title="Rationale for @fig-empirical-fit-distributions" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Obter os limites empíricos dos índices e o poder estatístico de detecção da alternativa geradora, comparando as distribuições de amostragem em ambas as condições.
+Derive empirical cutoffs and estimate power to detect the generating alternative by comparing the sampling distributions under both conditions.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `sim_h0_empirical` e `sim_h1_empirical`, obtidos no callout precedente, além dos parâmetros `ALPHA` e `FITS_ROB` da rotina geral.
+Use `sim_h0_empirical` and `sim_h1_empirical` from the preceding callout and the `ALPHA` and `FITS_ROB` settings from the general procedure.
 
-**Procedimento**
+**Procedure**
 
-A calibração deriva da distribuição de amostragem sob H~0~: percentil 95 para RMSEA robusto e SRMR, e percentil 5 para CFI e TLI robustos. A opção `revDirec = TRUE` explicita a cauda inferior para os índices incrementais robustos. Esses mesmos pontos de corte alimentam o cômputo de poder estatístico na condição concorrente e o traçado dos gráficos, garantindo estrita consistência entre saídas tabulares e visuais.
+The sampling distribution under H~0~ determines the cutoffs: the 95th percentile for robust RMSEA and SRMR, and the 5th percentile for robust CFI and TLI. The `revDirec = TRUE` option selects the lower tail for the robust incremental indices. The power calculation under the alternative and the plots use these same cutoffs, so the numerical and graphical results agree.
 
-O bloco grava a tabela auxiliar de poder e limites em precisão numérica completa, resguardando-a de exibição redundante. A figura integra a distribuição dos quatro índices de ajuste ao lado de seus limiares de decisão.
+The chunk saves the supporting table of power estimates and cutoffs at full numerical precision. The table is available as a CSV. The figure displays the distributions of the four fit indices and their decision thresholds.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco preparatório dos pontos de corte e, na sequência, o bloco de geração gráfica. O procedimento projeta as curvas de densidade e exporta `tbl-empirical-power-cutoffs.csv` no diretório `Output/Results/Tables`.
+Run the chunk that prepares the cutoffs, followed by the plotting chunk. The procedure plots the density curves and exports `tbl-empirical-power-cutoffs.csv` to `Output/Results/Tables`.
 
 ```{r}
 #| eval: false
@@ -636,8 +636,8 @@ power_fixed <- c(
 
 # Combine power and cutoffs in one table.
 power_cutoff_fixed <- rbind(
-  "Poder" = as.numeric(power_fixed),
-  "Ponto de corte" = as.numeric(cutoff_fixed[1, ])
+  "Power" = as.numeric(power_fixed),
+  "Cutoff" = as.numeric(cutoff_fixed[1, ])
 )
 
 # Format the fit-index column labels.
@@ -664,26 +664,26 @@ simsem::plotPowerFit(
 
 ::::
 
-A @fig-empirical-fit-distributions possibilita contrastar as distribuições teóricas sob H~0~ com aquelas geradas sob a presença de três cargas cruzadas na população não especificadas no modelo analítico. Adotando-se o nível nominal de significância $\alpha = 0,05$, os limiares superiores de rejeição situam-se em `r formatC(power_cutoff_fixed["Ponto de corte", "RMSEA.ROBUST"], format = "f", digits = 3, decimal.mark = ",")` para o RMSEA e `r formatC(power_cutoff_fixed["Ponto de corte", "SRMR"], format = "f", digits = 3, decimal.mark = ",")` para o SRMR. Paralelamente, os limites inferiores de corte equivalem a `r formatC(power_cutoff_fixed["Ponto de corte", "CFI.ROBUST"], format = "f", digits = 3, decimal.mark = ",")` para o CFI e `r formatC(power_cutoff_fixed["Ponto de corte", "TLI.ROBUST"], format = "f", digits = 3, decimal.mark = ",")` para o TLI. Ao incidir sobre a distribuição alternativa, esses cortes revelam coeficientes de poder estatístico correspondentes a `r formatC(100 * power_cutoff_fixed["Poder", "RMSEA.ROBUST"], format = "f", digits = 1, decimal.mark = ",")`%, `r formatC(100 * power_cutoff_fixed["Poder", "SRMR"], format = "f", digits = 1, decimal.mark = ",")`%, `r formatC(100 * power_cutoff_fixed["Poder", "CFI.ROBUST"], format = "f", digits = 1, decimal.mark = ",")`% e `r formatC(100 * power_cutoff_fixed["Poder", "TLI.ROBUST"], format = "f", digits = 1, decimal.mark = ",")`%, respectivamente, mensurando a probabilidade do teste em detectar essa má especificação dimensional sob as condições amostrais do estudo.
+The @fig-empirical-fit-distributions compares distributions under H~0~ with those generated when the population contains three cross-loadings omitted by the fitted model. At the nominal significance level $\alpha = 0.05$, the upper rejection thresholds were `r formatC(power_cutoff_fixed["Cutoff", "RMSEA.ROBUST"], format = "f", digits = 3, decimal.mark = ".")` for RMSEA and `r formatC(power_cutoff_fixed["Cutoff", "SRMR"], format = "f", digits = 3, decimal.mark = ".")` for SRMR. The lower thresholds were `r formatC(power_cutoff_fixed["Cutoff", "CFI.ROBUST"], format = "f", digits = 3, decimal.mark = ".")` for CFI and `r formatC(power_cutoff_fixed["Cutoff", "TLI.ROBUST"], format = "f", digits = 3, decimal.mark = ".")` for TLI. Applied to the alternative distributions, these thresholds yielded power estimates of `r formatC(100 * power_cutoff_fixed["Power", "RMSEA.ROBUST"], format = "f", digits = 1, decimal.mark = ".")`%, `r formatC(100 * power_cutoff_fixed["Power", "SRMR"], format = "f", digits = 1, decimal.mark = ".")`%, `r formatC(100 * power_cutoff_fixed["Power", "CFI.ROBUST"], format = "f", digits = 1, decimal.mark = ".")`%, and `r formatC(100 * power_cutoff_fixed["Power", "TLI.ROBUST"], format = "f", digits = 1, decimal.mark = ".")`%, respectively. These estimates give the probability of detecting this dimensional misspecification under the sampling conditions of the study.
 
-Nos dados empíricos observados, H~0~ reportou RMSEA de `r formatC(fit_measures_h0["rmsea.robust"], format = "f", digits = 3, decimal.mark = ",")` e SRMR de `r formatC(fit_measures_h0["srmr"], format = "f", digits = 3, decimal.mark = ",")`, enquanto CFI e TLI atingiram `r formatC(fit_measures_h0["cfi.robust"], format = "f", digits = 3, decimal.mark = ",")` e `r formatC(fit_measures_h0["tli.robust"], format = "f", digits = 3, decimal.mark = ",")`. A projeção desses valores contra as curvas simuladas atesta o afastamento substancial dos índices em relação aos limiares de ajuste exato. No entanto, a detecção da má especificação alternativa não elucida, isoladamente, a origem exata do desajuste observado nem comprova que esse decorra com exclusividade das três cargas cruzadas simuladas. Esses achados tornam obrigatório o aprofundamento do diagnóstico local, articulando a inspeção dos resíduos às premissas da teoria de mensuração e aos antecedentes empíricos da WHOQOL-Bref.
+In the observed data, H~0~ yielded an RMSEA of `r formatC(fit_measures_h0["rmsea.robust"], format = "f", digits = 3, decimal.mark = ".")` and an SRMR of `r formatC(fit_measures_h0["srmr"], format = "f", digits = 3, decimal.mark = ".")`, with CFI and TLI of `r formatC(fit_measures_h0["cfi.robust"], format = "f", digits = 3, decimal.mark = ".")` and `r formatC(fit_measures_h0["tli.robust"], format = "f", digits = 3, decimal.mark = ".")`, respectively. Comparing these values with the simulated distributions shows that the observed indices depart substantially from the exact-fit thresholds. The power results address a specific simulated alternative. The source of the observed misfit, including whether other discrepancies contribute alongside the three cross-loadings, requires local diagnostics. Those diagnostics combine residual inspection with measurement theory and prior empirical evidence on the WHOQOL-Bref.
 
-## Diagnóstico local
+## Local diagnostics
 
-O diagnóstico local tem por objetivo mapear as fontes específicas de discrepâncias empíricas que podem culminar no desajuste global observado. Essa investigação conjuga as estimativas fatoriais da @tbl-estimation-parameters aos índices de modificação (MI), às mudanças esperadas nos parâmetros (EPC) e à matriz de resíduos de correlação, conforme prescrito na @sec-theory-fit [@nye2022; @crede2019]. A análise concentra-se prioritariamente em H~0~, modelo teórico de referência que orienta as decisões de reespecificação.
+Local diagnostics identify specific empirical discrepancies that may contribute to global misfit. We examine the factor estimates in @tbl-estimation-parameters alongside modification indices (MIs), expected parameter changes (EPCs), and the correlation residual matrix, as described in @sec-theory-fit [@nye2022; @crede2019]. The analysis focuses on H~0~, the theoretical reference model for respecification decisions.
 
-### MI e EPC
+### Modification indices and expected parameter changes
 
-O MI estima a redução teórica na estatística $\chi^2$ proporcionada pela liberação individual de cada parâmetro previamente fixado. O EPC projeta a magnitude esperada da referida estimativa livre, e sua versão padronizada viabiliza a comparação direta do impacto paramétrico. Essas métricas devem ser interpretadas conjuntamente com as cargas fatoriais, com a magnitude dos resíduos e com o fundamento conceitual da relação analisada [@nye2022]. A @tbl-modification-indices-top20 consolida os vinte maiores MI de H~0~ com seus respectivos EPC brutos e padronizados.
+The MI estimates the expected reduction in the $\chi^2$ statistic when a previously fixed parameter is freed individually. The EPC predicts the magnitude of the corresponding free estimate, and the standardized EPC allows direct comparison across parameters. Interpret these measures alongside the factor loadings, the residual magnitudes, and the conceptual basis for the relationship in question [@nye2022]. The @tbl-modification-indices-top20 lists the 20 largest MIs for H~0~ and their unstandardized and standardized EPCs.
 
 ```{r}
 #| label: tbl-modification-indices-top20
 #| tbl-cap: >-
-#|   Vinte maiores MI de H~0~, com EPC bruto e padronizado.
+#|   The 20 largest modification indices for H~0~, with unstandardized and standardized EPCs.
 #| echo: false
 
-# Prepare the twenty largest modification indices for H0 in Portuguese.
-mi_table_h0 <- table_mi(fit_analyzemodel, lang = "pt")
+# Prepare the twenty largest modification indices for H0 with English labels.
+mi_table_h0 <- table_mi(fit_analyzemodel, lang = "en")
 
 # Preserve all full-precision candidates for the values inserted in the text.
 mi_all <- attr(mi_table_h0, "mi_data")
@@ -706,32 +706,32 @@ mi_table_h0
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @tbl-modification-indices-top20" collapse="true"}
+::: {.callout-note title="Rationale for @tbl-modification-indices-top20" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Organizar as vinte maiores relações candidatas à liberação em H~0~, com seus MI e EPC.
+Rank the 20 leading candidates for freeing parameters in H~0~ and report their MIs and EPCs.
 
-**Preparação**
+**Preparation**
 
-Utiliza-se `fit_analyzemodel`, estimado no início dessa seção.
+Use `fit_analyzemodel` from the beginning of this section.
 
-**Procedimento**
+**Procedure**
 
-A função `table_mi()`, de [helpers.R](../Scripts/DataAppendixScripts/helpers.R), utiliza `lavaan::modindices(object, sort. = TRUE)` para obter os MI em ordem decrescente, com EPC bruto e padronizado (`sepc.all`). O próprio lavaan exclui parâmetros já livres e MI indisponíveis. A rotina apresenta as primeiras vinte relações, preserva os operadores lavaan e formata os valores com três casas decimais. O argumento `top_n` permite alterar o número de linhas; `top_n = NULL` apresenta todas.
+The `table_mi()` function in [helpers.R](../Scripts/DataAppendixScripts/helpers.R) calls `lavaan::modindices(object, sort. = TRUE)` to obtain MIs in descending order with unstandardized and standardized EPCs (`sepc.all`). The lavaan routine omits parameters that are already free and rows with unavailable MIs. The table presents the first 20 relationships, retains the lavaan operators, and displays three decimal places. The `top_n` argument sets the number of rows, and `top_n = NULL` displays all rows.
 
-O atributo `mi_data` preserva a saída completa do lavaan, recuperada em `mi_all` para uso no texto. Por isso, a extração é feita uma única vez e `head()` limita apenas as linhas apresentadas. Para obter diretamente apenas os vinte maiores MI, a chamada nativa equivalente é `lavaan::modindices(fit_analyzemodel, sort. = TRUE, maximum.number = 20)`. O atributo `table_data` contém as vinte relações apresentadas e é exportado com os mesmos rótulos e valores de exibição.
+The `mi_data` attribute retains the complete lavaan output, which the chunk retrieves as `mi_all` for use in the text. The chunk extracts the output once, and `head()` limits only the rows displayed. To extract only the 20 largest MIs directly, use the equivalent native call `lavaan::modindices(fit_analyzemodel, sort. = TRUE, maximum.number = 20)`. The `table_data` attribute contains the 20 displayed relationships and is exported with the same labels and displayed values.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar a tabela e salvar `tbl-modification-indices-top20.csv` em `Output/Results/Tables`. O procedimento diagnostica o ajuste existente, sem estimar um modelo modificado.
+Run the chunk to display the table and save `tbl-modification-indices-top20.csv` in `Output/Results/Tables`. The procedure diagnoses the existing fit without estimating a modified model.
 
 ```{r}
 #| eval: false
 #| code-fold: true
 
-# Prepare the twenty largest modification indices for H0 in Portuguese.
-mi_table_h0 <- table_mi(fit_analyzemodel, lang = "pt")
+# Prepare the twenty largest modification indices for H0 with English labels.
+mi_table_h0 <- table_mi(fit_analyzemodel, lang = "en")
 
 # Preserve all full-precision candidates for the values inserted in the text.
 mi_all <- attr(mi_table_h0, "mi_data")
@@ -755,20 +755,20 @@ mi_table_h0
 
 ::::
 
-### Resíduos de correlação
+### Correlation residuals
 
-Os resíduos de correlação indicam a magnitude em que cada associação bivariada entre indicadores é subestimada ou superestimada pela estrutura teórica do modelo. Essa métrica evidencia discrepâncias locais ocultas nos resumos globais [@nye2022; @crede2019].
+Correlation residuals show how much the theoretical model underestimates or overestimates each bivariate association between indicators. They reveal local discrepancies that global summaries can obscure [@nye2022; @crede2019].
 
-A @fig-residual-correlations esquematiza a matriz de resíduos de H~0~, dispondo os itens na sequência fatorial do modelo. A intensidade da gradação cromática traduz o valor absoluto do resíduo, ao passo que os valores numéricos informam o sinal aritmético da discrepância. Cada par bivariado é representado uma única vez. O limiar de relevância prática de $|r_{res}| \geq 0,10$, fundamentado na @sec-theory-fit, norteia o escrutínio conjunto com os MI, os EPC e a redação dos itens.
+The @fig-residual-correlations displays the H~0~ residual matrix with items ordered by factor. Color intensity represents the absolute magnitude of each residual, while the numerical label gives its signed value. Each pair appears once. The threshold for practical relevance, $|r_{res}| \geq 0.10$, comes from @sec-theory-fit and guides the joint examination of the MIs, EPCs, and item wording.
 
 ```{r}
 #| label: fig-residual-correlations
 #| fig-cap: >-
-#|   Resíduos de correlação de H₀. As cores representam magnitudes absolutas;
-#|   os rótulos preservam o sinal e apresentam duas casas decimais.
+#|   Correlation residuals for H₀. Color indicates absolute magnitude.
+#|   Labels show signed values to two decimal places.
 #| fig-alt: >-
-#|   Mapa triangular de H₀ com diferenças entre correlações
-#|   observadas e reproduzidas para os 24 indicadores.
+#|   Triangular heatmap for H₀ showing differences between observed and
+#|   model-implied correlations for the 24 indicators.
 #| fig-width: 8
 #| fig-height: 7
 #| fig-align: center
@@ -800,25 +800,25 @@ residual_heatmap
 
 :::: {.content-visible when-format="html"}
 
-::: {.callout-note title="Racional da @fig-residual-correlations" collapse="true"}
+::: {.callout-note title="Rationale for @fig-residual-correlations" collapse="true"}
 
-**Finalidade**
+**Purpose**
 
-Localizar diferenças entre as correlações observadas e reproduzidas por H~0~ em um mapa de resíduos.
+Use a residual heatmap to locate differences between observed correlations and those reproduced by H~0~.
 
-**Preparação**
+**Preparation**
 
-Utilizam-se `fit_analyzemodel`, estimado no início dessa seção, e a função `plot_stdres()` de [helpers.R](../Scripts/DataAppendixScripts/helpers.R).
+Use `fit_analyzemodel` from the beginning of this section and the `plot_stdres()` function in [helpers.R](../Scripts/DataAppendixScripts/helpers.R).
 
-**Procedimento**
+**Procedure**
 
-`plot_stdres()` recebe o ajuste e retorna um gráfico `ggplot`. Sua auxiliar `tidy_stdres()` organiza os resíduos obtidos por `lavaan::lavResiduals()`, utilizando as estatísticas observadas do ajuste com FIML. Os resíduos são diferenças de correlação, sem conversão em estatísticas z.
+`plot_stdres()` takes the fitted model and returns a `ggplot` object. The `tidy_stdres()` helper organizes the residuals obtained from `lavaan::lavResiduals()` using the observed statistics from the FIML fit. The residuals are reported as correlation differences on their original scale.
 
-O mapa mantém a ordem dos indicadores, apresenta cada par uma vez e omite a diagonal. A cor representa a magnitude absoluta, enquanto os rótulos preservam o sinal e exibem duas casas decimais. Os atributos `residual_matrix` e `residual_data` conservam, respectivamente, a matriz completa e os pares com precisão original para exportação e valores no texto.
+The heatmap preserves indicator order, shows each pair once, and omits the diagonal. Color represents absolute magnitude, and the labels show signed values to two decimal places. The `residual_matrix` and `residual_data` attributes retain the full matrix and the item pairs, respectively, at their original precision for export and reporting in the text.
 
-**Execução e resultado**
+**Execution and output**
 
-Execute o bloco para apresentar o mapa e salvar `residual-correlations-h0.csv` em `Output/Results/Tables` e `fig-residual-correlations.png` em `Output/Results/Figures`.
+Run the chunk to display the heatmap and save `residual-correlations-h0.csv` in `Output/Results/Tables` and `fig-residual-correlations.png` in `Output/Results/Figures`.
 
 ```{r}
 #| eval: false
@@ -852,8 +852,8 @@ residual_heatmap
 
 ::::
 
-O diagnóstico local de H~0~ inspeciona inicialmente os três itens cujas cargas secundárias foram especificadas no modelo alternativo H~1~. Em relação a Q15, a carga cruzada no fator Meio Ambiente figura com destaque entre os maiores MI (MI = `r formatC(mi_all$mi[mi_all$lhs == "environment" & mi_all$op == "=~" & mi_all$rhs == "Q15"], format = "f", digits = 3, decimal.mark = ",")`, EPC padronizado = `r formatC(mi_all$sepc.all[mi_all$lhs == "environment" & mi_all$op == "=~" & mi_all$rhs == "Q15"], format = "f", digits = 3, decimal.mark = ",")`). O indicador apresenta também resíduos correlacionais positivos expressivos com Q3 e Q4, da ordem de `r formatC(residual_matrix_h0["Q3", "Q15"], format = "f", digits = 2, decimal.mark = ",")` e `r formatC(residual_matrix_h0["Q4", "Q15"], format = "f", digits = 2, decimal.mark = ",")`, indicando covariações bivariadas subestimadas pela estrutura confirmatória pura. Para os itens Q8 e Q9, sobressai a covariância residual entre seus termos de erro (MI = `r formatC(mi_all$mi[mi_all$op == "~~" & ((mi_all$lhs == "Q8" & mi_all$rhs == "Q9") | (mi_all$lhs == "Q9" & mi_all$rhs == "Q8"))], format = "f", digits = 3, decimal.mark = ",")`, EPC padronizado = `r formatC(mi_all$sepc.all[mi_all$op == "~~" & ((mi_all$lhs == "Q8" & mi_all$rhs == "Q9") | (mi_all$lhs == "Q9" & mi_all$rhs == "Q8"))], format = "f", digits = 3, decimal.mark = ",")`), corroborada por resíduo de correlação positivo de `r formatC(residual_matrix_h0["Q8", "Q9"], format = "f", digits = 2, decimal.mark = ",")`. Esses dados expõem discrepâncias de mensuração nos itens englobados pela formulação de H~1~, nada obstante a dependência residual entre Q8 e Q9 não comprovar, por si só, a existência de cargas adicionais no domínio Psicológico.
+The local diagnostics for H~0~ first examine the three items with secondary loadings in the alternative model H~1~. For Q15, the cross-loading on the Environment factor had one of the largest MIs (MI = `r formatC(mi_all$mi[mi_all$lhs == "environment" & mi_all$op == "=~" & mi_all$rhs == "Q15"], format = "f", digits = 3, decimal.mark = ".")`, standardized EPC = `r formatC(mi_all$sepc.all[mi_all$lhs == "environment" & mi_all$op == "=~" & mi_all$rhs == "Q15"], format = "f", digits = 3, decimal.mark = ".")`). Q15 also had large positive correlation residuals with Q3 and Q4, at `r formatC(residual_matrix_h0["Q3", "Q15"], format = "f", digits = 2, decimal.mark = ".")` and `r formatC(residual_matrix_h0["Q4", "Q15"], format = "f", digits = 2, decimal.mark = ".")`, respectively. The simple-structure CFA model therefore underestimated those bivariate associations. For Q8 and Q9, the residual covariance between the two items stood out (MI = `r formatC(mi_all$mi[mi_all$op == "~~" & ((mi_all$lhs == "Q8" & mi_all$rhs == "Q9") | (mi_all$lhs == "Q9" & mi_all$rhs == "Q8"))], format = "f", digits = 3, decimal.mark = ".")`, standardized EPC = `r formatC(mi_all$sepc.all[mi_all$op == "~~" & ((mi_all$lhs == "Q8" & mi_all$rhs == "Q9") | (mi_all$lhs == "Q9" & mi_all$rhs == "Q8"))], format = "f", digits = 3, decimal.mark = ".")`), accompanied by a positive correlation residual of `r formatC(residual_matrix_h0["Q8", "Q9"], format = "f", digits = 2, decimal.mark = ".")`. These results identify measurement discrepancies for the items included in H~1~. The residual dependence between Q8 and Q9 leaves open whether either item has an additional loading on the Psychological domain.
 
-O escrutínio diagnóstico revela, ademais, pontos críticos de desajuste alheios às relações antecipadas por H~1~. O item Q5 concentra indicações recorrentes de cargas secundárias nos domínios Físico e Meio Ambiente, além de correlação residual com Q6 e Q14. O resíduo de correlação no par Q5–Q14, de `r formatC(residual_matrix_h0["Q5", "Q14"], format = "f", digits = 3, decimal.mark = ",")`, estabelece a discrepância empírica de maior magnitude em toda a matriz. Por sua vez, o item Q24 combina carga primária modesta, demanda de carga cruzada no fator Psicológico e forte associação de erro com Q25, cujo resíduo de correlação alcança `r formatC(residual_matrix_h0["Q24", "Q25"], format = "f", digits = 3, decimal.mark = ",")`. Integrados aos desvios de Q15, esses achados qualificam Q5, Q15 e Q24 como os principais candidatos à investigação de modificações estruturais na calibração. O item Q8 mantém-se como candidato suplementar, dada a magnitude modesta de sua carga primária e a dependência residual com Q9. Paralelamente, as cargas atenuadas de Q3/Q4 e a covariação residual entre Q17 e Q18 também integram o inventário de desajustes, expressando particularidades de mensuração da escala.
+The diagnostics also identified sources of misfit outside the relationships specified in H~1~. Q5 repeatedly showed indications of cross-loadings on the Physical and Environment domains, along with residual associations with Q6 and Q14. The Q5–Q14 correlation residual of `r formatC(residual_matrix_h0["Q5", "Q14"], format = "f", digits = 3, decimal.mark = ".")` had the largest absolute magnitude in the matrix. Q24 combined a modest primary loading, an indication of a cross-loading on the Psychological factor, and strong residual dependence with Q25, whose correlation residual was `r formatC(residual_matrix_h0["Q24", "Q25"], format = "f", digits = 3, decimal.mark = ".")`. Together with the discrepancies involving Q15, these results make Q5, Q15, and Q24 the main candidates for investigating structural modifications in the calibration subsample. Q8 remains an additional candidate given its modest primary loading and residual dependence with Q9. The weak loadings for Q3 and Q4 and the residual covariance between Q17 and Q18 also point to specific measurement discrepancies in the scale.
 
-A análise global evidenciou fragilidades de ajustamento nas especificações originais. O protocolo de simulação proveu distribuições de referência condicionais às propriedades da subamostra de calibração, balizando o julgamento dos índices obtidos. A leitura integrada de parâmetros, resíduos de correlação e indicadores de modificação isolou as fontes prioritárias de desajuste nos itens da escala. Essas evidências justificam a exploração de reespecificações, cujo critério de elegibilidade pressupõe a convergência com a teoria de mensuração e a integridade de cobertura dos domínios. Na @sec-model-comparison, essas hipóteses serão confrontadas com a literatura pregressa para fundamentar a especificação ajustada e suas diretrizes operacionais, sendo o modelo final validado de maneira independente na subamostra de validação.
+The global analysis found limitations in the fit of the original specifications. The simulation supplied reference distributions conditional on the characteristics of the calibration subsample for judging the observed indices. The joint examination of parameter estimates, correlation residuals, and modification indices identified the items that warrant priority in diagnosing misfit. These findings justify exploring respecifications that are consistent with measurement theory and preserve coverage of the domains. In @sec-model-comparison, we assess these hypotheses against prior literature to justify the revised specification and explain its implementation. We then validate the final model independently in the validation subsample.

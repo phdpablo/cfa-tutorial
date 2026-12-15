@@ -1,27 +1,27 @@
-# Modelos, helpers e persistência
+# Models, helpers, and saved results
 
-## Visão geral
+## Overview
 
-Esta pasta reúne os modelos, parâmetros e funções compartilhados pelas seções do artigo, além das rotinas de pré e pós-renderização.
+This directory contains shared models, parameters, and functions, together with the pre-render and post-render hooks.
 
-## Conteúdo
+## Contents
 
-| Arquivo | Papel |
+| File | Purpose |
 | --- | --- |
-| `models.R` | Define os modelos populacionais e os modelos livres originais/modificado utilizados pelos QMDs |
-| `helpers.R` | Carrega pacotes, define parâmetros compartilhados e funções de extração, apresentação e gráficos |
-| `cache_utils.R` | Define `cache_or_run()` para reaproveitar um objeto/RDS ou calcular e salvar um resultado |
-| `cache_loader.R` | Define `cache_load_existing()`; só lê os RDS quando a função é chamada |
-| `pre_render_cache.R` | Pre-render configurado em `_quarto.yml`; cria a pasta intermediária e regrava a definição do loader |
-| `export_figures.R` | Pós-renderização: exporta figuras do HTML para `Output/Results/Figures` e sincroniza a cópia em `docs/Output`, sem executar análises |
-| `format_docx.R` | Pós-renderização exclusiva do Word: separa tabelas de dados dos agrupamentos de figuras/legendas, aplica fonte de 10 pontos nas células e espaçamento externo de 18 pontos |
+| `models.R` | Defines the population models and the original and modified specifications fitted in the QMDs |
+| `helpers.R` | Loads packages and defines shared parameters and functions for extracting, presenting, and plotting results |
+| `cache_utils.R` | Defines `cache_or_run()` to reuse a session object or RDS file or compute and save a result |
+| `cache_loader.R` | Defines `cache_load_existing()`, which reads the RDS files when called |
+| `pre_render_cache.R` | Pre-render hook configured in `_quarto.yml` that creates the intermediate data directory and rewrites the loader definition |
+| `export_figures.R` | Post-render hook that exports HTML figures to `Output/Results/Figures` and synchronizes copies in `docs/Output` using existing HTML |
+| `format_docx.R` | Word post-render hook that styles data tables and figure and caption groups, with 10-point table text and 18-point spacing around the groups |
 
-As especificações populacionais para planejamento devem ser distinguidas dos modelos ajustados aos dados empíricos. As seções carregam os arquivos de que precisam e mantêm explícitas suas chamadas de estimação e simulação.
+The population specifications are used for power planning. The freely estimated specifications are used with the empirical data. Each section loads the files it needs and makes its estimation and simulation calls explicit.
 
-Os parâmetros centrais atuais em `helpers.R` são `REP = 10`, `SIM = 1000`, `SEQ = rep(101:400, each = REP)`, `N_TARGET = 200` e `SEED = 123321`. Os helpers de apresentação recebem objetos já calculados; a documentação de propósito, entradas, saídas e exemplos está no próprio arquivo. Ela inclui diagramas coloridos/BW, tabelas dos resultados e gráfico 3DFI por referência, sem exigir um catálogo paralelo neste README.
+The shared settings in `helpers.R` are `REP = 10`, `SIM = 1000`, `SEQ = rep(101:400, each = REP)`, `N_TARGET = 200`, and `SEED = 123321`. Presentation helpers take existing results as inputs. The source documents the functions, arguments, outputs, and examples, including color and black-and-white diagrams, result tables, and 3DFI plots by reference level.
 
-## Instruções de uso
+## Usage
 
-`cache_or_run()` procura o nome na sessão e depois o RDS. Dados, parâmetros ou modelos modificados não invalidam automaticamente esse resultado. A lista dos oito arquivos persistidos e sua origem está em [Data/IntermediateData/](../../Data/IntermediateData/README.md); o procedimento de recálculo está no [README principal](../../README.md#resultados-salvos-renderização-e-recálculo).
+`cache_or_run()` checks the session for the named object and then looks for its RDS file. Changes to data, parameters, or models require reviewing cache validity manually. See [Data/IntermediateData/](../../Data/IntermediateData/README.md) for the eight saved files and their sources and the [main README](../../README.md#saved-results-rendering-and-recalculation) for recalculation instructions.
 
-O pre-render não executa simulações nem instala pacotes. Mudanças manuais no loader gerado devem considerar que ele será regravado pelo pre-render. O pós-render `export_figures.R` utiliza `xml2` para exportar os recursos do HTML disponível, inclusive com resultados congelados. Preserva os PNGs exportados explicitamente pelos QMDs e não remove arquivos auxiliares. Compara o conteúdo antes de copiar: arquivos idênticos não são regravados, inclusive SVGs e cópias em `docs`. Para atualizar o conteúdo das figuras, renderize primeiro as respectivas seções em HTML.
+The pre-render hook prepares the directory and loader. It can overwrite manual edits to the generated loader. Package installation and simulation are separate steps. The `export_figures.R` hook uses `xml2` to export resources from the available HTML, including resources from frozen results. It preserves PNGs written directly by the QMDs and leaves auxiliary files in place. It compares content before copying and skips identical files, including SVGs and copies in `docs`. To update figures, first render the corresponding sections to HTML.
