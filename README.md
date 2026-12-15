@@ -67,10 +67,13 @@ cfa-tutorial/
 ├── .Rprofile                 # Activates renv when R starts at the project root
 ├── cfa-tutorial.Rproj        # RStudio/Positron project
 ├── docker/                   # Dockerfile, Compose, and audit launchers
+├── pt/                       # Rendered Portuguese edition for GitHub Pages
 └── cover.png                 # Cover and favicon
 ```
 
 The root `index.qmd` is the landing page. The remaining article sources are in `Article/`, with processing and analysis code in the QMD files.
+
+The `pt/` directory contains the rendered Portuguese article and its supporting files. Quarto copies it into the site as a static resource. To render only the English edition in a local copy, remove or comment out the `- pt/` entry under `resources:` in `_quarto.yml`. You can also delete the `pt/` directory from that copy.
 
 ## Quick start
 
