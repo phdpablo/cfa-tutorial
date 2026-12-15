@@ -2,11 +2,11 @@
 
 *Um tutorial reprodutível com R e Quarto*
 
-[![Preprint no SciELO Preprints](https://img.shields.io/badge/Preprint-SciELO%20Preprints-blue)](https://doi.org/10.1590/SciELOPreprints.18867) [![Protocolo TIER 4.0](https://img.shields.io/badge/Protocolo%20TIER-4.0-green)](https://www.projecttier.org/tier-protocol/protocol-4-0/) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Artigo-blue)](https://phdpablo.github.io/cfa-tutorial/) [![Licença](https://img.shields.io/badge/Licen%C3%A7a-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/) [![R](https://img.shields.io/badge/R-4.5.2-orange)](https://www.r-project.org/) [![Quarto](https://img.shields.io/badge/Quarto-1.9.37-orange)](https://quarto.org/) [![Docker](https://img.shields.io/badge/Docker-Compose-orange)](docker/README.md) [![renv](https://img.shields.io/badge/renv-1.2.4-orange)](https://rstudio.github.io/renv/)
+[![Preprint no SciELO Preprints](https://img.shields.io/badge/Preprint-SciELO%20Preprints-blue)](https://doi.org/10.1590/SciELOPreprints.18867) [![Protocolo TIER 4.0](https://img.shields.io/badge/Protocolo%20TIER-4.0-green)](https://www.projecttier.org/tier-protocol/protocol-4-0/) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Artigo-blue)](https://phdpablo.github.io/cfa-tutorial/pt/index.html) [![Licença](https://img.shields.io/badge/Licen%C3%A7a-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/) [![R](https://img.shields.io/badge/R-4.5.2-orange)](https://www.r-project.org/) [![Quarto](https://img.shields.io/badge/Quarto-1.9.37-orange)](https://quarto.org/) [![Docker](https://img.shields.io/badge/Docker-Compose-orange)](docker/README.md) [![renv](https://img.shields.io/badge/renv-1.2.4-orange)](https://rstudio.github.io/renv/)
 
 Pablo Rogers e Sérgio Murilo Georgeto
 
-**English** · [Repository](https://github.com/phdpablo/cfa-tutorial/tree/en_version) · [Article (HTML)](https://phdpablo.github.io/cfa-tutorial/) · [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf)
+**English** · [Repository](https://github.com/phdpablo/cfa-tutorial/tree/en_version) · [Article (HTML)](https://phdpablo.github.io/cfa-tutorial/) · [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) · Artigo no SciELO Preprints (pendente)
 
 > Rogers, P., & Georgeto, S. M. (2026). *Planejamento e avaliação de modelos de análise fatorial confirmatória: Um tutorial reprodutível com R e Quarto* [Preprint]. SciELO Preprints. [https://doi.org/10.1590/SciELOPreprints.18867](https://doi.org/10.1590/SciELOPreprints.18867).
 
@@ -40,13 +40,13 @@ O artigo-tutorial tem três objetivos:
 | Recurso | Descrição | Acesso |
 | --- | --- | --- |
 | 📄 Preprint | Artigo depositado no SciELO Preprints | [Página do preprint](https://preprints.scielo.org/index.php/scielo/preprint/view/18867) e [DOI](https://doi.org/10.1590/SciELOPreprints.18867) |
-| 🌐 Artigo | Versão disponibilizada no site | [HTML](https://phdpablo.github.io/cfa-tutorial/) e [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) |
+| 🌐 Artigo | Edição em português no GitHub Pages | [HTML](https://phdpablo.github.io/cfa-tutorial/pt/index.html) e [PDF](https://phdpablo.github.io/cfa-tutorial/pt/cfa-tutorial.pdf) |
 | 🐳 Docker | Imagem pronta para auditoria HTML/PDF | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) e [instruções](docker/README.md) |
 | 📝 Fontes | Resumo, seções, referências e estilo de citação | [Article/](Article/README.md) |
 | 📊 Dados e resultados | Entradas, bases derivadas, simulações e exportações | [Data/](Data/README.md) e [Output/](Output/README.md) |
 | 🔧 Código compartilhado | Modelos, helpers e persistência | [Scripts/](Scripts/README.md) |
 
-O site publicado corresponde à versão disponibilizada remotamente. Um checkout com alterações locais pode conter conteúdo posterior.
+O site reúne a edição em inglês na página inicial e a edição em português em /pt/.
 
 ## Estrutura do repositório
 
@@ -81,7 +81,7 @@ O repositório mantém `index.qmd` na raiz como página inicial. Os demais docum
 
 ### Ler o artigo publicado
 
-Abra o [HTML](https://phdpablo.github.io/cfa-tutorial/) ou o [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf). O HTML inclui callouts com código e explicações dos procedimentos.
+Abra o [HTML](https://phdpablo.github.io/cfa-tutorial/pt/index.html) ou o [PDF](https://phdpablo.github.io/cfa-tutorial/pt/cfa-tutorial.pdf). O HTML inclui callouts com código e explicações dos procedimentos.
 
 ### Escolher o nível de reprodução
 
