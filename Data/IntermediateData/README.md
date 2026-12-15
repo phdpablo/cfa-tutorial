@@ -1,41 +1,41 @@
-# Dados intermediários e resultados persistidos
+# Intermediate data and saved results
 
-## Visão geral
+## Overview
 
-Esta pasta reúne os CSVs da triagem e os oito RDS utilizados nas etapas computacionais mais demoradas. Os arquivos atuais são versionados junto ao projeto. Não é necessário repetir as simulações para examinar o artigo com os resultados distribuídos.
+This directory contains the screening CSVs and eight RDS files for the most computationally intensive steps. The files are versioned with the project. The article can be reproduced using these saved simulation results.
 
-## Conteúdo
+## Contents
 
-### Etapas da triagem
+### Screening stages
 
-| Arquivo | Conteúdo | Fonte |
+| File | Contents | Source |
 | --- | --- | --- |
-| `whoqol_eligible.csv` | Registros após a exclusão preliminar por identificação/ausências | Seção 5, `data-preparation` |
-| `whoqol_procedural.csv` | Itens, duração, controles de atenção e flags procedurais | Seção 5 |
-| `whoqol_indicators.csv` | Longstring, IRV, Mahalanobis e suas flags, por ID | Seção 5 |
-| `whoqol_preprocessed.csv` | Indicadores reunidos, critérios falhados, decisão `exclude` e `evidence` | Seção 5 |
+| `whoqol_eligible.csv` | Records remaining after initial checks for identifiers and missing responses | Section 5, `data-preparation` |
+| `whoqol_procedural.csv` | Items, completion time, attention checks, and procedural flags | Section 5 |
+| `whoqol_indicators.csv` | Longstring, IRV, Mahalanobis distance, and their flags by ID | Section 5 |
+| `whoqol_preprocessed.csv` | Combined indicators, failed criteria, the `exclude` decision, and `evidence` | Section 5 |
 
-Esses arquivos antecedem a recodificação dos itens negativos na base final. A [seção 5](../../Article/05_preprocessing.qmd) contém os critérios e a ordem de aplicação; a base final está em `Data/AnalysisData/`.
+These files precede reverse scoring in the final dataset. [Section 5](../../Article/05_preprocessing.qmd) documents the criteria and their order. The final dataset is in `Data/AnalysisData/`.
 
-### Inventário dos RDS
+### RDS inventory
 
-| Arquivo | Objeto utilizado no QMD | Fonte e configuração solicitada |
+| File | Object used in the QMD | Source and requested configuration |
 | --- | --- | --- |
-| `popmodel_101to400.rds` | `popmodel_varying` | Seção 4, referência; N de 101 a 400, dez replicações por N |
-| `h1model_101to400.rds` | `h1model_varying` | Seção 4, alternativa com cargas cruzadas; mesma sequência de N |
-| `popmodel_200.rds` | `popmodel_fixed` | Seção 4, referência; N = 200, 1.000 replicações |
-| `h1model_200.rds` | `h1model_fixed` | Seção 4, alternativa; N = 200, 1.000 replicações |
-| `sim_h0_empirical.rds` | `sim_h0_empirical` | Seção 7, condição empírica H0 na calibração, 1.000 replicações |
-| `sim_h1_empirical.rds` | `sim_h1_empirical` | Seção 7, condição empírica H1 na calibração, 1.000 replicações |
-| `dfi_adjusted.rds` | `dfi_adjusted` | Seção 8, DDDFI do modelo modificado na validação, 1.000 replicações |
-| `perm_metric.rds` | `perm_metric` | Seção 8, permutação métrica/configural estratificada, 1.000 permutações |
+| `popmodel_101to400.rds` | `popmodel_varying` | Section 4 reference model, N from 101 to 400, ten replications per N |
+| `h1model_101to400.rds` | `h1model_varying` | Section 4 alternative with cross-loadings, same N sequence |
+| `popmodel_200.rds` | `popmodel_fixed` | Section 4 reference model, N = 200, 1,000 replications |
+| `h1model_200.rds` | `h1model_fixed` | Section 4 alternative, N = 200, 1,000 replications |
+| `sim_h0_empirical.rds` | `sim_h0_empirical` | Section 7 empirical H0 condition in calibration, 1,000 replications |
+| `sim_h1_empirical.rds` | `sim_h1_empirical` | Section 7 empirical H1 condition in calibration, 1,000 replications |
+| `dfi_adjusted.rds` | `dfi_adjusted` | Section 8 DDDFI calibration of the modified model in validation, 1,000 replications |
+| `perm_metric.rds` | `perm_metric` | Section 8 stratified metric versus configural permutation test, 1,000 permutations |
 
-As configurações acima descrevem as chamadas atuais. A correspondência interna de cada arquivo com a configuração geradora é uma verificação necessária em uma auditoria de reprodução; apenas encontrar o arquivo não comprova essa correspondência. `dfi_adjusted.rds` preserva índices e pontos de corte e dispensa o componente volumoso `simulated_data`.
+The settings describe the current calls. During a reproduction audit, check that the saved contents match the settings that generated them. `dfi_adjusted.rds` retains indices and cutoffs while omitting the large `simulated_data` component.
 
-## Instruções de uso
+## Usage
 
-`cache_or_run()` busca primeiro um objeto pelo nome de cache na sessão e depois o arquivo RDS; calcula e salva somente quando ambos faltam. Na seção 4, por exemplo, o nome de cache `popmodel_200` difere do objeto de apresentação `popmodel_fixed`. Reinicie a sessão ao preparar um recálculo para evitar reutilização inadvertida.
+`cache_or_run()` looks first for an object by its cache name in the session and then for the RDS file. It computes and saves the result only when neither is available. In Section 4, for example, the cache name `popmodel_200` differs from the presentation object `popmodel_fixed`. Restart R before recalculation to avoid unintended reuse of session objects.
 
-Carregar a definição de `cache_loader.R` não lê arquivos. A chamada explícita `cache_load_existing()` lê todos os RDS disponíveis, atribuindo nomes a partir dos arquivos. Ela não verifica se dados, modelos ou parâmetros mudaram.
+Sourcing `cache_loader.R` defines the loader. Calling `cache_load_existing()` explicitly reads all available RDS files and derives object names from their filenames. The loader assumes that the data, models, and parameters match.
 
-Para refazer uma etapa, preserve os RDS antigos fora desta pasta, retire apenas os resultados envolvidos e execute a seção pertinente em sessão limpa. Um recálculo com dados/modelos diferentes pode exigir também refazer os produtos das seções seguintes. Não elimine toda a pasta para atualizar uma figura: isso pode iniciar várias simulações e a permutação de 28 processos. Consulte o [README principal](../../README.md#resultados-salvos-renderização-e-recálculo).
+To rerun one stage, back up the old RDS files outside this directory, remove only the affected results, and run the relevant section in a clean session. Changes to data or models can also require regenerating downstream results. Removing the entire directory can trigger several simulations and the 28-process permutation test. See the [main README](../../README.md#saved-results-rendering-and-recalculation).

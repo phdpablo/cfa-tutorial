@@ -1,254 +1,231 @@
-# Planejamento e avaliação de modelos de análise fatorial confirmatória
+# Planning and evaluation of confirmatory factor analysis models
 
-*Um tutorial reprodutível com R e Quarto*
+*A reproducible tutorial with R and Quarto*
 
-[![Preprint no SciELO Preprints](https://img.shields.io/badge/Preprint-SciELO%20Preprints-blue)](https://doi.org/10.1590/SciELOPreprints.18867) [![Protocolo TIER 4.0](https://img.shields.io/badge/Protocolo%20TIER-4.0-green)](https://www.projecttier.org/tier-protocol/protocol-4-0/) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Artigo-blue)](https://phdpablo.github.io/cfa-tutorial/) [![Licença](https://img.shields.io/badge/Licen%C3%A7a-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/) [![R](https://img.shields.io/badge/R-4.5.2-orange)](https://www.r-project.org/) [![Quarto](https://img.shields.io/badge/Quarto-1.9.37-orange)](https://quarto.org/) [![Docker](https://img.shields.io/badge/Docker-Compose-orange)](docker/README.md) [![renv](https://img.shields.io/badge/renv-1.2.4-orange)](https://rstudio.github.io/renv/)
+![English preprint pending](https://img.shields.io/badge/English%20preprint-pending-lightgrey) [![TIER Protocol 4.0](https://img.shields.io/badge/TIER%20Protocol-4.0-green)](https://www.projecttier.org/tier-protocol/protocol-4-0/) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Article-blue)](https://phdpablo.github.io/cfa-tutorial/) [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/) [![R](https://img.shields.io/badge/R-4.5.2-orange)](https://www.r-project.org/) [![Quarto](https://img.shields.io/badge/Quarto-1.9.37-orange)](https://quarto.org/) [![Docker](https://img.shields.io/badge/Docker-Compose-orange)](docker/README.md) [![renv](https://img.shields.io/badge/renv-1.2.4-orange)](https://rstudio.github.io/renv/)
 
-Pablo Rogers e Sérgio Murilo Georgeto
+Pablo Rogers and Sérgio Murilo Georgeto
 
-> Rogers, P., & Georgeto, S. M. (2026). *Planejamento e avaliação de modelos de análise fatorial confirmatória: Um tutorial reprodutível com R e Quarto* [Preprint]. SciELO Preprints. [https://doi.org/10.1590/SciELOPreprints.18867](https://doi.org/10.1590/SciELOPreprints.18867).
+This repository contains an article tutorial, data, and computational procedures for applying confirmatory factor analysis (CFA) to the WHOQOL-Bref. The workflow covers model selection, power analysis, response screening, MLR/FIML estimation, global and local fit, theory-informed model modifications, and measurement invariance across calibration and validation subsamples.
 
-Este repositório reúne o artigo-tutorial, os dados e os procedimentos computacionais de uma aplicação de análise fatorial confirmatória (AFC) à WHOQOL-Bref. O percurso articula seleção do modelo, análise de poder, triagem de respostas, estimação MLR/FIML, avaliação global e local, modificações fundamentadas e avaliação da estabilidade entre amostras de calibração e validação por invariância de medida.
+The HTML includes expandable explanations and code. The PDF presents the article as a continuous narrative. The materials use [ARTE 2.0](https://github.com/phdpablo/arte) (Article Reproducibility Template & Environment) and follow the TIER Protocol's separation of sources, data, scripts, and outputs.
 
-O HTML apresenta a narrativa acompanhada de callouts com explicações e código. O PDF preserva a leitura contínua do artigo. A organização dos materiais utiliza o [ARTE 2.0](https://github.com/phdpablo/arte) — Article Reproducibility Template & Environment — e a separação de fontes, dados, scripts e resultados do protocolo TIER.
+### Main features
 
-### Principais características
+- Methodological guidance for CFA, with a rationale for each decision and a WHOQOL-Bref application.
+- Executable Quarto article with R analyses and models fitted with `lavaan`.
+- HTML and PDF outputs, with explanations and code in HTML callouts.
+- Saved simulation and permutation results that can be reused or deliberately recalculated.
+- Documented renv and Docker environments with recorded versions and scope.
+- Separate directories for sources, inputs, derived data, and outputs.
 
-- ✅ **Orientações metodológicas para AFC**, com justificativa das decisões e aplicação à WHOQOL-Bref.
-- ✅ **Artigo executável em Quarto**, com análises em R e modelos estimados por `lavaan`.
-- ✅ **Versões HTML e PDF**, com explicações e códigos em callouts no HTML.
-- ✅ **Resultados persistidos**, para reaproveitar simulações e permutações ou recalculá-las de forma controlada.
-- ✅ **Ambientes configurados com renv e Docker**, com versões e limites documentados.
-- ✅ **Organização baseada no ARTE e no protocolo TIER**, separando fontes, entradas, dados derivados e resultados.
+## About the article
 
-## Sobre o artigo
+1. Organize literature-based decisions for planning, assessing, and reporting CFA models.
+2. Demonstrate those decisions in an empirical application with R code integrated into tables and figures.
+3. Provide data, procedures, and a file structure for inspecting, reproducing, and adapting the workflow.
 
-O artigo-tutorial tem três objetivos:
+**Topics.** Measurement model selection and rationale, analytical and Monte Carlo power, C/IER screening and missing data, MLR/FIML estimation, global and local fit, reliability, model modification, calibration, validation, and measurement invariance.
 
-1. Sistematizar decisões analíticas de AFC fundamentadas na literatura, incluindo planejamento, avaliação e relato dos modelos.
-2. Demonstrar essas decisões em uma aplicação empírica, com código R integrado às tabelas e figuras.
-3. Disponibilizar dados, procedimentos e organização de arquivos para examinar, reproduzir e adaptar o percurso analítico.
+**Keywords.** Confirmatory factor analysis, structural equation modeling, internal structure validity, open science, reproducibility, Quarto, and `lavaan`.
 
-**Principais temas:** seleção e fundamentação do modelo de medida; poder analítico e por Monte Carlo; triagem C/IER e dados ausentes; estimação MLR/FIML; ajuste global e local; confiabilidade; modificações fundamentadas; calibração, validação e invariância de medida.
+## Materials
 
-**Palavras-chave:** Análise Fatorial Confirmatória, Modelagem de Equações Estruturais, Validade da Estrutura Interna, Ciência Aberta, Reprodutibilidade, Quarto e `lavaan`.
-
-## Acesso aos materiais
-
-| Recurso | Descrição | Acesso |
+| Resource | Description | Access |
 | --- | --- | --- |
-| 📄 Preprint | Artigo depositado no SciELO Preprints | [Página do preprint](https://preprints.scielo.org/index.php/scielo/preprint/view/18867) e [DOI](https://doi.org/10.1590/SciELOPreprints.18867) |
-| 🌐 Artigo | Versão disponibilizada no site | [HTML](https://phdpablo.github.io/cfa-tutorial/) e [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) |
-| 🐳 Docker | Imagem pronta para auditoria HTML/PDF | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) e [instruções](docker/README.md) |
-| 📝 Fontes | Resumo, seções, referências e estilo de citação | [Article/](Article/README.md) |
-| 📊 Dados e resultados | Entradas, bases derivadas, simulações e exportações | [Data/](Data/README.md) e [Output/](Output/README.md) |
-| 🔧 Código compartilhado | Modelos, helpers e persistência | [Scripts/](Scripts/README.md) |
+| English preprint | Publication pending | |
+| Project website | Currently deployed article build | [HTML](https://phdpablo.github.io/cfa-tutorial/) and [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) |
+| Docker | Published HTML/PDF audit image | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) and [instructions](docker/README.md) |
+| Article sources | Abstract, sections, references, and citation style | [Article/](Article/README.md) |
+| Data and results | Inputs, derived data, simulations, and exports | [Data/](Data/README.md) and [Output/](Output/README.md) |
+| Shared code | Models, helpers, and cached results | [Scripts/](Scripts/README.md) |
 
-O site publicado corresponde à versão disponibilizada remotamente. Um checkout com alterações locais pode conter conteúdo posterior.
+The website serves the deployed build. Render this checkout to read the English article in its current state.
 
-## Estrutura do repositório
+## Repository structure
 
 ```text
 cfa-tutorial/
-├── index.qmd                 # Título do resumo e inclusão de Article/00_abstract.qmd
-├── _quarto.yml               # Ordem das seções, formatos e caminhos do projeto
-├── Article/                  # Resumo, seções 01–09, referências, BibTeX e CSL
+├── index.qmd                 # Abstract heading and inclusion of Article/00_abstract.qmd
+├── _quarto.yml               # Chapter order, formats, and project paths
+├── Article/                  # Abstract, Sections 01–09, references, BibTeX, and CSL
 ├── Data/
-│   ├── InputData/            # Dados de entrada e Metadata/
-│   ├── IntermediateData/     # Etapas da triagem e oito resultados RDS
-│   └── AnalysisData/         # Base de análise e partição calibração/validação
+│   ├── InputData/            # Input data and Metadata/
+│   ├── IntermediateData/     # Screening stages and eight RDS results
+│   └── AnalysisData/         # Analysis data and calibration/validation partition
 ├── Scripts/
-│   ├── DataAppendixScripts/  # Modelos, helpers e mecanismo de persistência
-│   ├── ProcessingScripts/    # Pasta reservada; processamento está nos QMDs
-│   └── AnalysisScripts/      # Pasta reservada; análises estão nos QMDs
+│   ├── DataAppendixScripts/  # Models, helpers, and result caching
+│   ├── ProcessingScripts/    # Reserved directory for processing scripts
+│   └── AnalysisScripts/      # Reserved directory for analysis scripts
 ├── Output/
-│   ├── Results/              # Tables/ e Figures/ exportadas pelo artigo
-│   └── DataAppendixOutput/   # Registro de exclusões em Tables/
-├── renv.lock                 # Versões dos pacotes R
-├── renv/                     # Ativação e configuração do ambiente R
-├── .Rprofile                 # Ativa renv ao iniciar R na raiz
-├── cfa-tutorial.Rproj        # Projeto RStudio/Positron
-├── docker/                   # Dockerfile, Compose e lançadores de auditoria
-└── cover.jpg                 # Capa e favicon
+│   ├── Results/              # Tables/ and Figures/ exported by the article
+│   └── DataAppendixOutput/   # Exclusion log in Tables/
+├── renv.lock                 # R package versions
+├── renv/                     # R environment activation and configuration
+├── .Rprofile                 # Activates renv when R starts at the project root
+├── cfa-tutorial.Rproj        # RStudio/Positron project
+├── docker/                   # Dockerfile, Compose, and audit launchers
+└── cover.png                 # Cover and favicon
 ```
 
-O repositório mantém `index.qmd` na raiz como página inicial. Os demais documentos estão em `Article/`. A árvore acima apresenta os arquivos-fonte e as pastas disponibilizados no repositório.
+The root `index.qmd` is the landing page. The remaining article sources are in `Article/`, with processing and analysis code in the QMD files.
 
+## Quick start
 
-## Início rápido
+### Read the deployed article
 
-### Ler o artigo publicado
+Open the [HTML](https://phdpablo.github.io/cfa-tutorial/) or [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf). The HTML includes expandable code and explanations.
 
-Abra o [HTML](https://phdpablo.github.io/cfa-tutorial/) ou o [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf). O HTML inclui callouts com código e explicações dos procedimentos.
+### Choose a reproduction level
 
-### Escolher o nível de reprodução
+[ARTE 2.0](https://github.com/phdpablo/arte) distinguishes three levels of computational reproduction. The deployed article is available without setting up an environment.
 
-Seguindo a organização do [ARTE 2.0](https://github.com/phdpablo/arte), há três caminhos para executar o CFA Tutorial. A leitura do artigo está disponível independentemente deles.
-
-| Nível | Caminho | Preparação |
+| Level | Approach | Preparation |
 | --- | --- | --- |
-| Mínima | Executar os arquivos em um ambiente R local preparado pelo leitor | Baixar o ZIP ou clonar o projeto e instalar as dependências necessárias |
-| Adequada | Restaurar as versões dos pacotes R registradas no projeto | Usar R 4.5.2, Quarto 1.9.37 e `renv::restore()` |
-| Máxima | Auditar o artigo no ambiente da imagem Docker publicada | Instalar e iniciar o Docker e executar `audit.bat` ou `audit.sh` |
+| Minimum | Run the source files in a local R environment | Download the ZIP or clone the project and install the dependencies |
+| Adequate | Restore the R package versions recorded in the project | Use R 4.5.2, Quarto 1.9.37, and `renv::restore()` |
+| Maximum | Audit the article in the environment packaged in the Docker image | Install and start Docker and run `audit.bat` or `audit.sh` |
 
-Os níveis descrevem o controle do ambiente computacional. Nos três caminhos, as etapas demoradas podem reutilizar os oito RDS distribuídos; repetir integralmente as simulações é uma operação separada.
+All three approaches can reuse the eight included RDS files. Rerunning every simulation is a separate operation.
 
-### Reprodução mínima: ambiente local
+### Minimum reproduction in a local environment
 
-No GitHub, selecione **Code → Download ZIP** e extraia os arquivos, ou clone o repositório:
+On GitHub, select **Code → Download ZIP** and extract the files, or clone the repository.
 
 ```bash
 git clone https://github.com/phdpablo/cfa-tutorial.git
 cd cfa-tutorial
 ```
 
-Abra `cfa-tutorial.Rproj` e trabalhe na raiz do projeto. Este caminho exige R, Quarto, os pacotes utilizados nos QMDs e em `Scripts/DataAppendixScripts/helpers.R`, além de LaTeX para o PDF. O projeto ativa `renv` por `.Rprofile`; se a biblioteca ainda não estiver preparada, utilize a restauração descrita no próximo nível. Instalar versões diferentes por conta própria pode alterar os resultados ou impedir a execução.
+For the English sources, select `en_version` before downloading the ZIP or run `git switch en_version` after cloning. Open `cfa-tutorial.Rproj` and work from the project root. This approach requires R, Quarto, the packages used in the QMDs and `Scripts/DataAppendixScripts/helpers.R`, and LaTeX for PDF output. The project's `.Rprofile` activates `renv`. If the library is missing, restore it as described below. Installing different package versions can change results or cause execution failures.
 
-### Reprodução adequada: dependências com renv
+### Adequate reproduction with renv
 
-Instale R 4.5.2 e Quarto 1.9.37. Para trabalhar no RStudio, abra `cfa-tutorial.Rproj`. Mantenha o diretório de trabalho na raiz do projeto.
+Install R 4.5.2 and Quarto 1.9.37. To work in RStudio, open `cfa-tutorial.Rproj`. Run the following from the project root.
 
 ```bash
 Rscript -e "renv::restore(prompt = FALSE)"
 quarto --version
 ```
 
-`.Rprofile` ativa o ambiente do projeto. `renv::restore()` instala as versões registradas no lockfile e pode precisar de acesso à internet e ferramentas de compilação, conforme o sistema operacional. Ele não instala a versão do executável R nem o Quarto. Consulte a [documentação de restauração do renv](https://pkgs.rstudio.com/renv/reference/restore.html).
+`.Rprofile` activates the project environment. `renv::restore()` installs the package versions recorded in the lockfile. Depending on the operating system, it may require internet access and build tools. Install R and Quarto separately. See the [renv restore documentation](https://pkgs.rstudio.com/renv/reference/restore.html).
 
-Para gerar o PDF, prepare uma distribuição LaTeX. Se optar pelo TinyTeX:
+PDF output requires a LaTeX distribution. To use TinyTeX, run the following command.
 
 ```bash
 quarto install tinytex --no-prompt
 ```
 
-Para uma primeira conferência da configuração, sem executar os chunks:
+To inspect the configuration without running the chunks, use:
 
 ```bash
 quarto inspect
 ```
 
-Para produzir o artigo:
+To render the article:
 
 ```bash
 quarto render --to html
 quarto render --to pdf
 ```
 
-Para gerar uma cópia editável do artigo completo em Word, execute `quarto render --to docx`. O arquivo `docs/cfa-tutorial.docx` contém a narrativa contínua, sem os blocos didáticos exclusivos do HTML. Antes de fazer inclusões manuais para submissão, salve uma cópia com outro nome fora da pasta `docs`, pois novas renderizações podem substituir os arquivos gerados.
+For an editable Word copy, run `quarto render --to docx`. The resulting `docs/cfa-tutorial.docx` contains the continuous article text. The teaching callouts marked as HTML-only are omitted. Before making manual submission edits, save a renamed copy outside `docs` because subsequent renders can overwrite generated files.
 
-Ou gere os três formatos com `quarto render --to all`. Abra o `index.html` e o `cfa-tutorial.pdf` gerados no diretório de saída definido em `_quarto.yml` para conferir a leitura. `quarto inspect` verifica a configuração, mas não comprova a execução analítica.
+To render all three formats, use `quarto render --to all`. Open the generated `index.html` and `cfa-tutorial.pdf` in the output directory set in `_quarto.yml`. Use a render to check that analyses run as expected. `quarto inspect` checks configuration.
 
-O render executa os QMDs na ordem de `book.chapters`. `execute-dir: project` e `here::here()` resolvem os caminhos R a partir da raiz. O pre-render `pre_render_cache.R` prepara `Data/IntermediateData/` e regrava a definição de `cache_load_existing()`; ele não executa simulações nem carrega automaticamente os RDS.
+Quarto renders the QMDs in `book.chapters` order. `execute-dir: project` and `here::here()` resolve R paths from the project root. The `pre_render_cache.R` hook prepares `Data/IntermediateData/` and rewrites the definition of `cache_load_existing()`. Simulations and RDS loading occur only when called.
 
-Alguns callouts contêm chunks executáveis recolhíveis; os exemplos com `eval: false` são demonstrativos. Não execute uma segunda vez o exemplo de uma rotina apenas por ele estar disponível no callout.
+Some callouts contain executable, foldable chunks. Examples marked `eval: false` illustrate routines already run elsewhere and can be read without rerunning them.
 
-### Reprodução máxima: auditoria com Docker
+### Maximum reproduction with Docker
 
-Baixe ou clone o projeto e instale o Docker com suporte a containers Linux. Com o Docker em execução, rode na raiz do repositório:
+Download or clone the project, install Docker with Linux container support, and start it. Run the launcher from the project root.
 
 ```powershell
 .\docker\audit.bat
 ```
 
-Em Linux/macOS, use `bash docker/audit.sh`. Veja as instruções em [docker/README.md](docker/README.md).
+On Linux or macOS, use `bash docker/audit.sh`. See the [Docker instructions](docker/README.md).
 
-## Ambiente Docker
+## Docker environment
 
-O ambiente CFA Tutorial usa a imagem `phdpablo/cfa-tutorial:4.5.2`, baseada em `rocker/r-ver:4.5.2`, com Quarto 1.9.37, dependências de `renv.lock` e TinyTeX com TeX Live 2026. O serviço `audit` executa a cópia do artigo incorporada à imagem e exporta HTML, PDF e recursos para `docs` no computador do usuário.
+The CFA Tutorial uses `phdpablo/cfa-tutorial:4.5.2`, based on `rocker/r-ver:4.5.2`, with Quarto 1.9.37, the dependencies from `renv.lock`, and TinyTeX with TeX Live 2026. The `audit` service renders the article packaged in the image and exports HTML, PDF, and related resources to the host's `docs` directory.
 
-Os lançadores reutilizam a imagem local ou baixam `phdpablo/cfa-tutorial:4.5.2` do [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) quando ela está ausente. Ao encerrar, o container é removido e a imagem permanece no computador. A construção pelo Dockerfile é uma alternativa separada, documentada em [docker/README.md](docker/README.md). O uso do ARTE 2.0 neste projeto concentra-se na auditoria: o serviço executa a renderização, verifica os produtos e encerra.
+The launchers reuse a local image or pull `phdpablo/cfa-tutorial:4.5.2` from [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) if needed. The container is removed after the audit and the image remains available. Building from the Dockerfile is a separate operation described in the [Docker instructions](docker/README.md). This project uses ARTE 2.0 for a one-run audit that renders the article, checks the outputs, and exits.
 
-Os arquivos locais do artigo não são montados no container. A revisão incorporada à imagem determina o conteúdo auditado; alterações posteriores nos QMDs ou READMEs locais só passam a integrar a imagem após nova construção. `docs/audit-summary.txt` registra a execução e `docs/audit-inputs.sha256` identifica os insumos conferidos.
+The Docker service renders the revision built into the image. To audit local QMD or README edits, build an image that incorporates them. `docs/audit-summary.txt` records the run and `docs/audit-inputs.sha256` identifies the checked inputs.
 
-## Escopo de reprodução e versões
+## Reproduction scope and versions
 
-As versões abaixo são as registradas no checkout; não representam uma recomendação de atualizar para as versões mais recentes.
-
-| Componente | Configuração |
+| Component | Version or configuration recorded in this checkout |
 | --- | --- |
-| R principal | 4.5.2, conforme `renv.lock` e `docker/Dockerfile` |
-| Quarto | 1.9.37, exigido por `_quarto.yml` e fixado no Dockerfile |
+| R | 4.5.2, as recorded in `renv.lock` and `docker/Dockerfile` |
+| Quarto | 1.9.37, required by `_quarto.yml` and pinned in the Dockerfile |
 | renv | 1.2.4 |
 | lavaan | 0.6-21 |
 | semTools | 0.5-7 |
 | semPower | 2.1.3 |
 | simsem | 0.5-17 |
 | dynamic | 1.1.0 |
-| PDF | LaTeX; TinyTeX pode ser instalado pelo Quarto |
-| Diagramas no PDF | Chrome Headless Shell, instalado no build do Docker principal |
+| PDF | LaTeX. Quarto can install TinyTeX |
+| PDF diagrams | Chrome Headless Shell, installed during the main Docker build |
 
-O inventário completo de dependências está em [renv.lock](renv.lock). O Docker usa a versão de R do lockfile. A configuração TeX não congela uma versão datada do repositório de pacotes.
+See [renv.lock](renv.lock) for the full dependency inventory. Docker uses the R version in the lockfile. The TeX configuration uses a package repository without pinning a dated snapshot.
 
-## Resultados salvos, renderização e recálculo
+## Saved results, rendering, and recalculation
 
-O projeto utiliza dois mecanismos independentes:
+The project uses two independent mechanisms.
 
-- **Freeze do Quarto:** `freeze: auto` permite reaproveitar execuções de QMDs em renderizações globais quando as fontes não mudaram. Alterações externas em dados ou scripts podem exigir execução explícita dos QMDs afetados. Renderizar um documento isolado executa seu código, independentemente de freeze. Veja [Managing Execution](https://quarto.org/docs/projects/code-execution.html).
-- **Persistência RDS:** `cache_or_run()` procura primeiro o objeto pelo nome na sessão, depois o RDS em `Data/IntermediateData/`. Se ambos estiverem ausentes, executa a expressão e salva o resultado. Esse mecanismo continua atuando mesmo quando o Quarto executa novamente o documento.
+- **Quarto freeze.** With `freeze: auto`, project-wide renders can reuse results when the QMD source has not changed. Changes to external data or scripts may require explicitly rendering the affected QMDs. Rendering a single document runs its code regardless of freeze. [Managing Execution](https://quarto.org/docs/projects/code-execution.html)
+- **RDS persistence.** `cache_or_run()` first looks for the named object in the session, then for the RDS file in `Data/IntermediateData/`. If neither exists, it evaluates the expression and saves the result. This mechanism still applies when Quarto reruns the document.
 
-Os oito RDS são distribuídos no repositório e permitem reaproveitar as etapas mais demoradas. Renderizar com eles ainda pode executar triagem, estimações, tabelas e exportações; não equivale a repetir todas as simulações. Consulte o [inventário por etapa](Data/IntermediateData/README.md).
+The eight included RDS files allow reuse of the most time-consuming results. Rendering with them can still run screening, estimation, table creation, and exports. See the [stage-by-stage inventory](Data/IntermediateData/README.md).
 
-Os parâmetros compartilhados atuais em `helpers.R` são `REP = 10`, `SEQ = rep(101:400, each = REP)`, `SIM = 1000`, `N_TARGET = 200` e `SEED = 123321`. Na seção 4 há 3.000 replicações por condição para N variável e 1.000 por condição para N fixo. As simulações empíricas da seção 7, o 3DFI e a permutação métrica da seção 8 também solicitam 1.000 replicações/permutações. A permutação está configurada com 28 processos; ajuste `ncpus` à capacidade da máquina antes de recalculá-la.
+The shared settings in `helpers.R` are `REP = 10`, `SEQ = rep(101:400, each = REP)`, `SIM = 1000`, `N_TARGET = 200`, and `SEED = 123321`. Section 4 uses 3,000 replications per condition across variable sample sizes and 1,000 per condition at fixed N. The empirical simulations in Section 7 and the 3DFI calibration and metric invariance test in Section 8 also request 1,000 replications or permutations. The permutation uses 28 processes. Adjust `ncpus` to the machine before rerunning it.
 
-Para recalcular uma etapa de forma deliberada:
+To deliberately recalculate a stage:
 
-1. Identifique no QMD o resultado, os dados e os parâmetros envolvidos. Preserve uma cópia do RDS anterior fora de `Data/IntermediateData/`, com registro de sua configuração.
-2. Inicie uma sessão R limpa ou remova da sessão os objetos de cache correspondentes. Retire de `Data/IntermediateData/` somente os RDS da etapa a recalcular. Mudar parâmetros não invalida automaticamente arquivos ou objetos existentes.
-3. Execute o QMD correspondente, respeitando as dependências das seções anteriores. Para N variável ou fixo, as duas condições precisam corresponder à mesma configuração.
-4. Confira o novo resultado e renderize os documentos dependentes. Não trate resultados de um ensaio curto como equivalentes aos da configuração do artigo.
+1. Identify the result, data, and settings in the QMD. Back up the previous RDS outside `Data/IntermediateData/` and record its configuration.
+2. Start a clean R session or remove the corresponding cached objects. Move only the RDS files for that stage out of `Data/IntermediateData/`. Parameter changes do not automatically invalidate saved files or session objects.
+3. Run the relevant QMD with its upstream dependencies in place. For variable or fixed N, use matching settings for both conditions.
+4. Check the result and render dependent documents. Report any short trial run separately from the article configuration.
 
-`quarto render Article/04_pa.qmd --to html`, por exemplo, executa a seção, mas reaproveita seus RDS enquanto estiverem disponíveis. `--no-cache` não desativa `cache_or_run()` nem remove os arquivos persistidos. A partição de calibração/validação também é persistida: não a apague ou sorteie novamente para escolher resultados favoráveis.
+For example, `quarto render Article/04_pa.qmd --to html` runs the section and reuses the RDS files if available. `--no-cache` leaves `cache_or_run()` and the saved files in place. The calibration and validation partition is also saved. Use the saved partition for reproduction and avoid selecting a split based on favorable results.
 
-## Dados e percurso analítico
+## Data and analysis workflow
 
-O processamento parte de 1.546 registros, mantém 1.323 elegíveis após a etapa preliminar e retém 1.243 após os cinco critérios de C/IER. A seção 6 recupera a partição estratificada por ausência nos 24 indicadores: 621 participantes na calibração e 622 na validação. Esses totais descrevem os arquivos atuais; a tabela do artigo é gerada a partir dos dados.
+Preprocessing starts with 1,546 records. The initial eligibility check leaves 1,323, and the five C/IER screening criteria leave 1,243. Section 6 retrieves the partition stratified by missingness on the 24 indicators, with 621 participants in calibration and 622 in validation. These counts describe the current files. The article generates its sample summary directly from the data.
 
-As seções 6–7 estimam e avaliam os modelos originais na calibração. A seção 8 examina o modelo modificado de 21 indicadores na validação e a invariância entre as amostras. A divisão é uma avaliação interna de estabilidade; as decisões históricas sobre itens não devem ser apresentadas como seleção independente de toda a base original. A interpretação e as limitações metodológicas estão no artigo.
+Sections 6–7 estimate and assess the original models in calibration. Section 8 assesses the modified 21-indicator model in validation and tests measurement invariance across the two subsamples. The split assesses internal stability. Interpretation should account for prior item selection using the full original dataset. See the article for methodological interpretation and limitations.
 
-Os CSVs do projeto usam ponto e vírgula como delimitador. Para leitura em R, use `readr::read_csv2()`; exportações numéricas seguem convenções de `write_csv2()` ou `write_excel_csv2()`. A documentação de origem e as definições de variáveis estão em [Metadata/](Data/InputData/Metadata/README.md).
+The CSV files use semicolon delimiters. In R, read them with `readr::read_csv2()`. Numeric exports follow `write_csv2()` or `write_excel_csv2()` conventions. See [Metadata/](Data/InputData/Metadata/README.md) for provenance and variable definitions.
 
-## Reutilizar a organização
+## Reusing the project structure
 
-Para adaptar o projeto, comece pelos dados e metadados de entrada, pelas especificações em `models.R` e pelos parâmetros em `helpers.R`. Reveja as decisões da triagem, os itens, as condições populacionais, a identificação e a estratégia de validação para a nova pesquisa. Depois recalcule os resultados dependentes e revise a narrativa e os exemplos. A reutilização de um RDS pressupõe correspondência entre dados, modelo e configuração.
+Start with the input data and metadata, model specifications in `models.R`, and shared settings in `helpers.R`. Review the response screening decisions, items, population conditions, identification, and validation strategy for the new study. Recalculate dependent results and revise the narrative and examples. Reuse an RDS file only when its data, model, and settings match the analysis.
 
-Os helpers são documentados junto ao código em [helpers.R](Scripts/DataAppendixScripts/helpers.R); os READMEs indicam os papéis dos arquivos, sem duplicar um catálogo de funções. `ProcessingScripts/` e `AnalysisScripts/` estão reservadas: nesta versão, os próprios QMDs contêm o processamento e as análises.
+[helpers.R](Scripts/DataAppendixScripts/helpers.R) documents its functions alongside the code. The directory READMEs explain the role of each file. `ProcessingScripts/` and `AnalysisScripts/` are reserved directories. The QMDs contain the active processing and analysis code.
 
-## Ambientes alternativos e publicação
+## Alternative environments and publishing
 
-O [Docker](docker/README.md) permite executar a imagem pronta ou construí-la a partir do checkout selecionado. Os arquivos incorporados à imagem determinam a revisão auditada; alterações posteriores nas fontes locais exigem atualizar a imagem.
+With [Docker](docker/README.md), use the published image or build one from the selected checkout. Build a new image to incorporate local source edits into the audit.
 
-Para publicar o artigo no GitHub Pages a partir do branch de fontes, utilize:
+To publish the article to GitHub Pages, run the following from the source branch.
 
 ```bash
 quarto publish gh-pages
 ```
 
-O repositório deve estar no GitHub, com autenticação e permissão de envio configuradas. Em **Settings → Pages**, selecione **Deploy from a branch**, o branch **gh-pages** e a pasta **/ (root)**. Se o branch ainda não existir, a primeira publicação pelo Quarto pode criá-lo; depois confirme essa configuração no GitHub. Execute o comando no branch de fontes, não no próprio `gh-pages`.
+The repository must be hosted on GitHub, with authentication and push access configured. In **Settings → Pages**, select **Deploy from a branch**, the **gh-pages** branch, and **/ (root)**. The first Quarto publication can create the branch if necessary. Confirm the settings on GitHub afterward. Run publication from the branch containing the source files.
 
-O comando renderiza e envia o conteúdo publicado ao branch `gh-pages`. A publicação é uma ação explícita, separada do commit dos arquivos-fonte. Consulte as [instruções do Quarto para GitHub Pages](https://quarto.org/docs/publishing/github-pages.html).
+The command renders and pushes the published output to `gh-pages`. Publishing is separate from committing the source files. [Quarto instructions for GitHub Pages](https://quarto.org/docs/publishing/github-pages.html)
 
-## Citação
+## Citation
 
-Para citar o artigo depositado no SciELO Preprints:
+The English preprint citation, DOI, and BibTeX entry will be added after publication. To identify the computational version used, record the repository commit and, where applicable, the Docker image reference.
 
-> Rogers, P., & Georgeto, S. M. (2026). *Planejamento e avaliação de modelos de análise fatorial confirmatória: Um tutorial reprodutível com R e Quarto* [Preprint]. SciELO Preprints. [https://doi.org/10.1590/SciELOPreprints.18867](https://doi.org/10.1590/SciELOPreprints.18867).
+The project infrastructure uses ARTE. Rogers, P., & Limongi, R. (2025). Open Science in Three Acts: Foundations, Practice, and Implementation — Third Act. *BAR — Brazilian Administration Review*, 22(3), e250162. [DOI](https://doi.org/10.1590/1807-7692bar2025250162)
 
-```bibtex
-@misc{rogers2026,
-  author       = {Rogers, Pablo and Georgeto, Sérgio Murilo},
-  title        = {Planejamento e avaliação de modelos de análise fatorial confirmatória: Um tutorial reprodutível com {R} e {Quarto}},
-  year         = {2026},
-  publisher    = {SciELO Preprints},
-  note         = {Preprint},
-  doi          = {10.1590/SciELOPreprints.18867},
-  url          = {https://doi.org/10.1590/SciELOPreprints.18867}
-}
-```
+## License
 
-Para identificar a versão computacional utilizada, registre também o commit do repositório e a referência da imagem Docker, quando aplicável.
-
-A infraestrutura deriva do ARTE. Referência: Rogers, P., & Limongi, R. (2025). Open Science in Three Acts: Foundations, Practice, and Implementation — Third Act. *BAR — Brazilian Administration Review*, 22(3), e250162. [DOI](https://doi.org/10.1590/1807-7692bar2025250162).
-
-## Licença
-
-O projeto é distribuído sob [CC BY-NC 4.0](LICENSE). A origem dos dados e a literatura utilizada devem ser reconhecidas ao reutilizar os materiais.
+The project is distributed under [CC BY-NC 4.0](LICENSE). When reusing the materials, acknowledge the data source and the literature used.

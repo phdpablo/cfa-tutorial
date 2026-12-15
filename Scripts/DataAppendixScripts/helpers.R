@@ -82,10 +82,10 @@ options(max.print = 1e6)
 
 # Named character vector mapping original node names to display labels.
 LABELS <- c(
-  psycho = "PSI",
-  physical = "FIS",
+  psycho = "PSY",
+  physical = "PHY",
   social = "SOC",
-  environment = "AMB"
+  environment = "ENV"
 )
 
 # --- Reusable plotting function ---------------------------------------------
@@ -116,7 +116,7 @@ LABELS <- c(
 # Example:
 # plot_cfa(fit)
 # plot_cfa(popmodel, color = "BW", node_labels = c(
-#   psycho = "PSI", physical = "FIS", social = "SOC", environment = "AMB"
+#   psycho = "PSY", physical = "PHY", social = "SOC", environment = "ENV"
 # ))
 # plot_cfa(adjustedzemodel, color = "color", what_labels = "no")
 plot_cfa <- function(

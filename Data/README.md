@@ -1,21 +1,21 @@
-# Dados
+# Data
 
-## Visão geral
+## Overview
 
-Esta pasta registra o percurso dos dados de entrada até as bases utilizadas na AFC. Os CSVs atuais usam ponto e vírgula; em R, leia-os com `readr::read_csv2()`.
+This directory documents the workflow from raw inputs to the CFA analysis datasets. The CSVs use semicolon delimiters. In R, read them with `readr::read_csv2()`.
 
-## Conteúdo
+## Contents
 
-| Pasta | Papel | Documentação |
+| Directory | Purpose | Documentation |
 | --- | --- | --- |
-| `InputData/` | Dados de entrada e metadados preservados | [Conteúdo e origem](InputData/README.md) |
-| `IntermediateData/` | Etapas da triagem e resultados persistidos de simulações/permutação | [Inventário e recálculo](IntermediateData/README.md) |
-| `AnalysisData/` | Base recodificada e partição de calibração/validação | [Bases analíticas](AnalysisData/README.md) |
+| `InputData/` | Preserved input data and metadata | [Contents and provenance](InputData/README.md) |
+| `IntermediateData/` | Screening stages and saved simulation and permutation results | [Inventory and recalculation](IntermediateData/README.md) |
+| `AnalysisData/` | Recoded dataset and calibration and validation partition | [Analysis datasets](AnalysisData/README.md) |
 
-A [seção 5](../Article/05_preprocessing.qmd) lê `InputData/data.csv`, registra elegibilidade e triagem em `IntermediateData/` e grava `AnalysisData/whoqol_analysis.csv`. A [seção 6](../Article/06_estimation.qmd) recupera ou cria a partição em `AnalysisData/whoqol_cv.csv`. As seções seguintes usam explicitamente as parcelas de calibração e validação.
+[Section 5](../Article/05_preprocessing.qmd) reads `InputData/data.csv`, records eligibility and screening in `IntermediateData/`, and writes `AnalysisData/whoqol_analysis.csv`. [Section 6](../Article/06_estimation.qmd) retrieves or creates the partition in `AnalysisData/whoqol_cv.csv`. Later sections explicitly select the calibration and validation subsamples.
 
-Os resultados de apresentação são exportados em [Output/](../Output/README.md). Os RDS permanecem aqui porque alimentam as análises e evitam repetir cálculos demorados. Eles não são um substituto das bases de dados nem das fontes QMD.
+Presentation outputs go to [Output/](../Output/README.md). The RDS files stay here as analytical inputs that avoid repeating costly computations. Reproduction also relies on the datasets and QMD sources.
 
-## Instruções de uso
+## Usage
 
-Preserve os dados de entrada. Uma adaptação de dados, itens ou modelos exige revisar os produtos intermediários, a partição e os resultados persistidos correspondentes; o mecanismo de cache não detecta essas alterações automaticamente. Veja o [procedimento de recálculo](../README.md#resultados-salvos-renderização-e-recálculo).
+Preserve the input data. If data, items, or models change, review the corresponding intermediate products, partition, and saved results. The cache does not detect those changes automatically. See the [recalculation procedure](../README.md#saved-results-rendering-and-recalculation).

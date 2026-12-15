@@ -1,15 +1,15 @@
-# Registro de exclusões
+# Exclusion log
 
-## Visão geral
+## Overview
 
-`exclusion_log.csv` é produzido na [seção 5](../../../Article/05_preprocessing.qmd), após a decisão conjunta de triagem. O arquivo atual contém 80 respondentes elegíveis que falharam em pelo menos um dos cinco critérios C/IER.
+[Section 5](../../../Article/05_preprocessing.qmd) writes `exclusion_log.csv` after applying the combined screening decision. The current file contains 80 eligible respondents who failed at least one of the five C/IER criteria.
 
-## Conteúdo
+## Contents
 
-Além de ID, respostas e indicadores, o arquivo preserva as flags `fail_*`, `hurdles_failed`, `exclude` e `evidence`.
+The file retains IDs, responses, indicators, the `fail_*` flags, `hurdles_failed`, `exclude`, and `evidence`.
 
-## Instruções de uso
+## Usage
 
-Um participante pode falhar em vários critérios, por isso a soma das frequências por critério não equivale ao número de linhas deste arquivo.
+A participant can fail several criteria, so the counts by criterion can sum to more than the number of rows in the log.
 
-Os 223 registros retirados antes dos obstáculos não estão nesse log. A trajetória completa está em [tbl-analysis-sample-summary.csv](../../Results/Tables/tbl-analysis-sample-summary.csv). O CSV usa ponto e vírgula e é uma saída derivada: regenere pelo QMD para alterar seu conteúdo.
+The log covers eligible respondents. [tbl-analysis-sample-summary.csv](../../Results/Tables/tbl-analysis-sample-summary.csv) documents the full workflow, including the 223 records removed before C/IER screening. Regenerate this semicolon-delimited CSV from its QMD to change its contents.

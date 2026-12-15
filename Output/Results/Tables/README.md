@@ -1,44 +1,42 @@
-# Tabelas exportadas
+# Exported tables
 
-## Visão geral
+## Overview
 
-Esta pasta contém os CSVs das tabelas e dos resíduos exportados pelas seções 4–8 do artigo.
+This directory contains the table and residual CSVs exported by Sections 4–8 of the article.
 
-## Conteúdo
+## Contents
 
-| Arquivo | Conteúdo | Seção |
+| File | Contents | Section |
 | --- | --- | --- |
-| `tbl-analytical-power.csv` | Resultado analítico do planejamento amostral | 4 |
-| `tbl-power-cutoff-realistic.csv` | Poder e pontos de corte para N = 150 | 4 |
-| `tbl-power-cutoff-fixed.csv` | Poder e pontos de corte para N = 200 | 4 |
-| `tbl-power-traditional.csv` | Poder com pontos de corte tradicionais para N = 200 | 4 |
-| `tbl-hurdle-summary.csv` | Frequências de sinalização dos cinco critérios C/IER | 5 |
-| `tbl-indicator-cutoffs.csv` | Limiares dos indicadores estatísticos da triagem | 5 |
-| `tbl-analysis-sample-summary.csv` | Trajetória dos registros brutos até a amostra final | 5 |
-| `tbl-item-description.csv` | Estatísticas descritivas dos itens | 5 |
-| `tbl-estimation-parameters.csv` | Parâmetros dos modelos originais | 6 |
-| `tbl-estimation-checks.csv` | Verificações da estimação | 6 |
-| `tbl-model-fit-global.csv` | Ajuste global dos modelos originais | 7 |
-| `tbl-domain-reliability.csv` | Confiabilidade dos escores nos modelos originais | 7 |
-| `tbl-empirical-power-cutoffs.csv` | Limites e poder das simulações empíricas | 7 |
-| `tbl-modification-indices-top20.csv` | Vinte maiores MI com EPC bruto e padronizado | 7 |
-| `residual-correlations-h0.csv` | Diferenças de correlações observadas e implicadas em H0 | 7 |
-| `tbl-adjusted-parameters.csv` | Parâmetros do modelo modificado na validação | 8 |
-| `tbl-adjusted-model-fit-global.csv` | Ajuste global do modelo modificado | 8 |
-| `tbl-adjusted-domain-reliability.csv` | Confiabilidade dos escores retidos | 8 |
-| `tbl-adjusted-dfi-cutoffs.csv` | Referências Close/Fair/Mediocre do DDDFI | 8 |
-| `tbl-adjusted-modification-indices-top20.csv` | MI/EPC do modelo modificado | 8 |
-| `residual-correlations-adjusted.csv` | Diferenças de correlações no modelo modificado | 8 |
-| `tbl-invariance-tests.csv` | Testes dos níveis e diferenças robustas de invariância | 8 |
-| `tbl-invariance-fit-changes.csv` | Índices e mudanças entre níveis de invariância | 8 |
-| `tbl-invariance-permutation.csv` | Diferenças observadas e valores-p da permutação métrica | 8 |
+| `tbl-analytical-power.csv` | Analytical sample-size planning results | 4 |
+| `tbl-power-cutoff-realistic.csv` | Power and cutoffs for N = 150 | 4 |
+| `tbl-power-cutoff-fixed.csv` | Power and cutoffs for N = 200 | 4 |
+| `tbl-power-traditional.csv` | Power at conventional cutoffs for N = 200 | 4 |
+| `tbl-hurdle-summary.csv` | Flag counts for the five C/IER criteria | 5 |
+| `tbl-indicator-cutoffs.csv` | Cutoffs for statistical screening indicators | 5 |
+| `tbl-analysis-sample-summary.csv` | Sample sizes from raw records to final analysis | 5 |
+| `tbl-item-description.csv` | Item descriptive statistics | 5 |
+| `tbl-estimation-parameters.csv` | Parameter estimates for the original models | 6 |
+| `tbl-estimation-checks.csv` | Estimation checks | 6 |
+| `tbl-model-fit-global.csv` | Global fit of the original models | 7 |
+| `tbl-domain-reliability.csv` | Score reliability for the original models | 7 |
+| `tbl-empirical-power-cutoffs.csv` | Cutoffs and power from the empirical simulations | 7 |
+| `tbl-modification-indices-top20.csv` | The 20 largest MIs with unstandardized and standardized EPCs | 7 |
+| `residual-correlations-h0.csv` | Observed minus model-implied correlations under H0 | 7 |
+| `tbl-adjusted-parameters.csv` | Modified model parameters in validation | 8 |
+| `tbl-adjusted-model-fit-global.csv` | Global fit of the modified model | 8 |
+| `tbl-adjusted-domain-reliability.csv` | Reliability of the retained scores | 8 |
+| `tbl-adjusted-dfi-cutoffs.csv` | DDDFI cutoffs for Close, Fair, and Mediocre fit | 8 |
+| `tbl-adjusted-modification-indices-top20.csv` | MIs and EPCs for the modified model | 8 |
+| `residual-correlations-adjusted.csv` | Correlation residuals for the modified model | 8 |
+| `tbl-invariance-tests.csv` | Invariance model tests and robust difference tests | 8 |
+| `tbl-invariance-fit-changes.csv` | Fit indices and changes across invariance levels | 8 |
+| `tbl-invariance-permutation.csv` | Observed differences and metric invariance permutation p-values | 8 |
 
-## Instruções de uso
+## Usage
 
-Os arquivos são CSVs separados por ponto e vírgula. Os QMDs usam `write_csv2()` para tabelas numéricas e `write_excel_csv2()` para algumas tabelas de apresentação. Estas últimas podem conter números já formatados como texto com ponto decimal, mesmo quando o arquivo tem delimitador ponto e vírgula. Confira as colunas antes de importar para cálculo.
+The CSVs use semicolon delimiters. The QMDs use `write_csv2()` for numeric tables and `write_excel_csv2()` for some presentation tables. These presentation files can contain numbers formatted as text with decimal points. Check the columns before importing for calculation.
 
-As seções 6–7 usam a calibração; o modelo modificado da seção 8 usa a validação e os testes multigrupo utilizam ambas. Leia os CSVs junto da interpretação no [artigo-fonte](../../../Article/README.md).
+Sections 6–7 use calibration. Section 8 fits the modified model in validation and uses both subsamples for multigroup tests. Use the [article sources](../../../Article/README.md) to interpret the CSVs.
 
-Este inventário descreve as exportações atuais. Uma tabela mostrada no artigo pode não ter CSV próprio; não se pressupõe uma cópia exportada de cada saída.
-
-As tabelas `tbl-power-assumptions` (seção 4) e `tbl-whoqol-modification-evidence` (seção 8) são apresentadas no documento sem CSV próprio nesta pasta. A primeira reúne pressupostos definidos no código; a síntese bibliográfica utiliza o arquivo-fonte `Data/InputData/whoqol_modification_evidence.csv`. Os CSVs de poder simulado preservam os valores numéricos sem o arredondamento de apresentação e incluem a coluna `Medida` para identificar as linhas.
+The inventory lists the current exports. `tbl-power-assumptions` (Section 4) and `tbl-whoqol-modification-evidence` (Section 8) appear in the article without separate CSV exports here. Power assumptions are defined in code. The literature synthesis is read from `Data/InputData/whoqol_modification_evidence.csv`. Simulated-power CSVs retain unrounded values. The Section 4 exports use the `Measure` column to label rows.

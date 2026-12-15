@@ -1,4 +1,4 @@
-﻿"Modelo";"Relação";"Estimativa";"EP";"z";"Padronizada"
+﻿"Model";"Relation";"Estimate";"SE";"z";"Std."
 "H0";"psycho =~ Q5";"0.523";"0.033";"15.774";"0.639"
 "H0";"psycho =~ Q6";"0.591";"0.042";"13.918";"0.597"
 "H0";"psycho =~ Q7";"0.561";"0.031";"18.139";"0.653"

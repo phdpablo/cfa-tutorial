@@ -1,15 +1,15 @@
-# Documentação da triagem
+# Screening documentation
 
-## Visão geral
+## Overview
 
-Esta pasta reúne a documentação exportada das decisões de exclusão na triagem C/IER.
+This directory contains the exported record of exclusion decisions from C/IER screening.
 
-## Conteúdo
+## Contents
 
-O produto atual desta pasta é [Tables/exclusion_log.csv](Tables/exclusion_log.csv), gravado pela [seção 5](../../Article/05_preprocessing.qmd). Ele reúne os participantes excluídos por pelo menos um dos cinco obstáculos C/IER, preservando os indicadores, as flags, a quantidade de critérios falhados e a justificativa `evidence`.
+[Section 5](../../Article/05_preprocessing.qmd) writes [Tables/exclusion_log.csv](Tables/exclusion_log.csv). It lists participants excluded by at least one of the five C/IER hurdles and retains their indicators, screening flags, number of failed criteria, and `evidence` for exclusion.
 
-## Instruções de uso
+## Usage
 
-Esse registro cobre a triagem entre os respondentes elegíveis aos obstáculos. Os registros retirados na etapa preliminar por identificação/ausências são contabilizados separadamente em `tbl-analysis-sample-summary.csv`, em `Output/Results/Tables/`; não devem ser confundidos com as linhas do log C/IER.
+The log covers screening among respondents who passed the initial eligibility checks. Records removed earlier for missing identifiers or responses are counted separately in `tbl-analysis-sample-summary.csv` in `Output/Results/Tables/`.
 
-Esta pasta não contém um apêndice PDF separado. As explicações dos procedimentos estão nos callouts e na narrativa da seção 5; os metadados de entrada estão em [Data/InputData/Metadata/](../../Data/InputData/Metadata/README.md).
+Section 5 documents the procedures in its narrative and callouts. See [Data/InputData/Metadata/](../../Data/InputData/Metadata/README.md) for the input metadata.

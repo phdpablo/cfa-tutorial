@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.37">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>5&nbsp; Pré-processamento – Planejamento e avaliação de modelos de análise fatorial confirmatória</title>
+<title>5&nbsp; Preprocessing – Planning and evaluation of confirmatory factor analysis models</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -98,9 +98,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8e5b3fbbbbe0f51727707102727df2be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ad2383bcfb1a1d6c030f91ba9fbf12e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-8e5b3fbbbbe0f51727707102727df2be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-8f4cfe8dde91195664ce4096b0ee6c60.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8c29fd56b0c87e4ab01b9c836650041e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8f4cfe8dde91195664ce4096b0ee6c60.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -114,24 +114,24 @@ div.csl-indent {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "Nenhum resultado",
-    "search-matching-documents-text": "documentos correspondentes",
-    "search-copy-link-title": "Copiar link para a busca",
-    "search-hide-matches-text": "Esconder correspondências adicionais",
-    "search-more-match-text": "mais correspondência neste documento",
-    "search-more-matches-text": "mais correspondências neste documento",
-    "search-clear-button-title": "Limpar",
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancelar",
-    "search-submit-button-title": "Enviar",
-    "search-label": "Procurar"
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
   }
 }</script>
-<meta property="og:title" content="5&nbsp; Pré-processamento – Planejamento e avaliação de modelos de análise fatorial confirmatória">
+<meta property="og:title" content="5&nbsp; Preprocessing – Planning and evaluation of confirmatory factor analysis models">
 <meta property="og:description" content="">
 <meta property="og:image" content="https://phdpablo.github.io/cfa-tutorial/Article/05_preprocessing_files/figure-html/fig-likert-social-1.png">
-<meta property="og:site_name" content="Planejamento e avaliação de modelos de análise fatorial confirmatória">
-<meta property="og:image:alt" content="Barras horizontais divergentes e centralizadas mostrando as respostas aos itens Q20, Q21 e Q22.">
+<meta property="og:site_name" content="Planning and evaluation of confirmatory factor analysis models">
+<meta property="og:image:alt" content="Centered diverging horizontal bars show responses to items Q20, Q21, and Q22.">
 <meta property="og:image:height" content="864">
 <meta property="og:image:width" content="1536">
 </head>
@@ -301,13 +301,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Article/05_preprocessing.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pré-processamento</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Article/05_preprocessing.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Preprocessing</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -315,12 +315,12 @@ div.csl-indent {
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Planejamento e avaliação de modelos de análise fatorial confirmatória</a> 
+      <a href="../">Planning and evaluation of confirmatory factor analysis models</a> 
         <div class="sidebar-tools-main tools-wide">
-    <a href="https://github.com/phdpablo/cfa-tutorial" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
-    <a href="../cfa-tutorial.pdf" title="Baixar PDF" class="quarto-navigation-tool px-1" aria-label="Baixar PDF"><i class="bi bi-file-pdf"></i></a>
+    <a href="https://github.com/phdpablo/cfa-tutorial" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="../cfa-tutorial.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
     <div class="dropdown">
-      <a href="" title="Compartilhar" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Compartilhar"><i class="bi bi-share"></i></a>
+      <a href="" title="Share" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
 <li>
             <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
@@ -342,8 +342,8 @@ div.csl-indent {
           </li>
       </ul>
 </div>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo de leitor">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
   <div class="quarto-reader-toggle-btn">
   <i class="bi"></i>
   </div>
@@ -353,7 +353,7 @@ div.csl-indent {
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Procurar"></div>
+        <div id="quarto-search" class="" title="Search"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -361,67 +361,67 @@ div.csl-indent {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Resumo</span></a>
+ <span class="menu-text">Abstract</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Article/01_intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introdução</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Article/02_background.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Fundamentação das decisões analíticas</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Rationale for the analytical decisions</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Article/03_model_selection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Seleção do modelo de medida</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Measurement model selection</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Article/04_pa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Análise de poder</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Power analysis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Article/05_preprocessing.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pré-processamento</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Preprocessing</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Article/06_estimation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Processo de estimação</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Model estimation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Article/07_model_fit.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Ajuste do modelo</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Model fit</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Article/08_model_comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Comparações e modificações dos modelos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Model comparison and modification</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Article/09_conclusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Conclusões</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Conclusions</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Article/references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Referências</span></a>
+ <span class="menu-text">References</span></a>
   </div>
 </li>
     </ul>
@@ -429,47 +429,47 @@ div.csl-indent {
 </nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Índice</h2>
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-<li><a href="#sec-cier-exante" id="toc-sec-cier-exante" class="nav-link active" data-scroll-target="#sec-cier-exante"><span class="header-section-number">5.1</span> Exclusões procedurais</a></li>
+<li><a href="#sec-cier-exante" id="toc-sec-cier-exante" class="nav-link active" data-scroll-target="#sec-cier-exante"><span class="header-section-number">5.1</span> Procedural exclusions</a></li>
   <li>
-<a href="#sec-cier-expost" id="toc-sec-cier-expost" class="nav-link" data-scroll-target="#sec-cier-expost"><span class="header-section-number">5.2</span> Critérios estatísticos</a>
+<a href="#sec-cier-expost" id="toc-sec-cier-expost" class="nav-link" data-scroll-target="#sec-cier-expost"><span class="header-section-number">5.2</span> Statistical criteria</a>
   <ul class="collapse">
-<li><a href="#sec-cier-decision" id="toc-sec-cier-decision" class="nav-link" data-scroll-target="#sec-cier-decision"><span class="header-section-number">5.2.1</span> Decisão final e amostra de análise</a></li>
+<li><a href="#sec-cier-decision" id="toc-sec-cier-decision" class="nav-link" data-scroll-target="#sec-cier-decision"><span class="header-section-number">5.2.1</span> Final decision and analysis sample</a></li>
   </ul>
 </li>
-  <li><a href="#sec-cier-description" id="toc-sec-cier-description" class="nav-link" data-scroll-target="#sec-cier-description"><span class="header-section-number">5.3</span> Descrição dos itens</a></li>
+  <li><a href="#sec-cier-description" id="toc-sec-cier-description" class="nav-link" data-scroll-target="#sec-cier-description"><span class="header-section-number">5.3</span> Item description</a></li>
   </ul></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7"><span id="sec-preprocessing" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pré-processamento</span></span></h1></header><header id="title-block-header">
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7"><span id="sec-preprocessing" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Preprocessing</span></span></h1></header><header id="title-block-header">
 
-</header><p>O pré-processamento em questionários de autorrelato tem como finalidade proteger as análises subsequentes contra vieses decorrentes de C/IER, registros incompletos ou respostas inconsistentes, além de inspecionar preliminarmente as variáveis para a detecção precoce de anomalias. Diferentemente das seções anteriores, em que os dados empíricos não foram demandados, as etapas subsequentes operam diretamente sobre dados brutos, adotando-se a mesma base empregada por <span class="citation" data-cites="rogers2024c">Rogers (<a href="references.html#ref-rogers2024c" role="doc-biblioref">2024</a>)</span> e <span class="citation" data-cites="rogers2022">Rogers (<a href="references.html#ref-rogers2022" role="doc-biblioref">2022</a>)</span>.</p>
-<p>No presente tutorial, no entanto, o processamento parte dos 1.546 registros brutos e explicita tanto os critérios procedurais (<em>ex-ante</em>) quanto os indicadores estatísticos (<em>ex-post</em>) de triagem C/IER. Como os trabalhos anteriores <span class="citation" data-cites="rogers2024c rogers2022">(<a href="references.html#ref-rogers2022" role="doc-biblioref">Rogers, 2022</a>, <a href="references.html#ref-rogers2024c" role="doc-biblioref">2024</a>)</span> partiram de uma base pré-processada de 1.047 participantes, eventuais diferenças entre seus resultados e os do presente tutorial não devem ser atribuídas exclusivamente ao tratamento ordinal ou contínuo dos itens. Após a verificação da integridade do banco e a remoção de registros sem identificação ou com mais de cinco respostas ausentes na WHOQOL-Bref, a amostra elegível foi submetida a um protocolo sequencial de triagem C/IER. As respostas ausentes nos registros retidos foram preservadas para tratamento via FIML na etapa de estimação.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Como a amostra elegível foi obtida">
+</header><p>Preprocessing self-report questionnaire data helps protect subsequent analyses against bias from C/IER, incomplete records, and inconsistent responses. Preliminary inspection of the variables also helps detect anomalies early. The preceding sections did not require empirical data. The remaining steps use raw records from the same dataset as <span class="citation" data-cites="rogers2024c">Rogers (<a href="references.html#ref-rogers2024c" role="doc-biblioref">2024</a>)</span> and <span class="citation" data-cites="rogers2022">Rogers (<a href="references.html#ref-rogers2022" role="doc-biblioref">2022</a>)</span>.</p>
+<p>This tutorial starts with 1,546 raw records and specifies both the <em>ex ante</em> procedural criteria and the <em>ex post</em> statistical indicators for C/IER screening. The earlier studies <span class="citation" data-cites="rogers2024c rogers2022">(<a href="references.html#ref-rogers2022" role="doc-biblioref">Rogers, 2022</a>, <a href="references.html#ref-rogers2024c" role="doc-biblioref">2024</a>)</span> started with a preprocessed dataset of 1,047 participants, so differences between their results and those of this tutorial may also reflect differences in preprocessing, in addition to whether the items were treated as ordinal or continuous. After checking data integrity, we removed records without an identifier or with more than five missing WHOQOL-Bref responses and applied a sequential C/IER screening protocol to the eligible sample. We retained missing responses in the remaining records for treatment by full-information maximum likelihood (FIML) at estimation.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How the eligible sample was obtained">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Como a amostra elegível foi obtida
+<span class="screen-reader-only">Note</span>How the eligible sample was obtained
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Finalidade</strong></p>
-<p>Preparar os registros brutos e obter a amostra elegível para a triagem de respostas.</p>
-<p><strong>Preparação</strong></p>
-<p>Utiliza-se <code>Data/InputData/data.csv</code> e a preparação geral da <a href="03_model_selection.html" class="quarto-xref"><span>Seção 3</span></a>. O arquivo deve conter identificação, timestamps, três itens de atenção e os 26 itens da WHOQOL-Bref.</p>
-<p><strong>Procedimento</strong></p>
-<p>O chunk <code>data-preparation</code> importa o arquivo e define os vetores <code>scale_items</code> e <code>attention_items</code>. A verificação das colunas obrigatórias interrompe a execução se faltar algum campo. O processamento transforma os timestamps em datas, calcula a duração em segundos e converte as respostas em valores numéricos.</p>
-<p>A flag <code>dropout</code> identifica registros sem identificação ou com mais de cinco respostas ausentes nos 26 itens. O objeto <code>eligible_data</code> retém os demais registros. O diretório intermediário é preparado antes da gravação. Ao adaptar o processamento, recomenda-se conferir os nomes das colunas e o formato dos timestamps; os critérios de elegibilidade devem corresponder ao protocolo da nova pesquisa.</p>
-<p><strong>Execução e resultado</strong></p>
-<p>O bloco abaixo executa a preparação e salva <code>whoqol_eligible.csv</code> em <code>Data/IntermediateData</code>. Os objetos criados alimentam os critérios de triagem seguintes.</p>
+<p><strong>Purpose</strong></p>
+<p>Prepare the raw records and identify the sample eligible for response screening.</p>
+<p><strong>Preparation</strong></p>
+<p>Use the general preparation in <a href="03_model_selection.html" class="quarto-xref"><span>Section 3</span></a> and the file <code>Data/InputData/data.csv</code>. The file must contain identifiers, timestamps, three attention-check items, and the 26 WHOQOL-Bref items.</p>
+<p><strong>Procedure</strong></p>
+<p>The <code>data-preparation</code> chunk imports the file and defines the <code>scale_items</code> and <code>attention_items</code> vectors. Execution stops if any required column is missing. The chunk parses the timestamps, calculates completion time in seconds, and converts responses to numeric values.</p>
+<p>The <code>dropout</code> flag identifies records without an identifier or with more than five missing responses across the 26 items. The <code>eligible_data</code> object retains the other records. The chunk prepares the intermediate-data directory before writing the file. When adapting this procedure, check the column names and timestamp format and set the eligibility criteria to match the new study protocol.</p>
+<p><strong>Execution and output</strong></p>
+<p>The chunk below prepares the data and saves <code>whoqol_eligible.csv</code> in <code>Data/IntermediateData</code>. The subsequent screening steps use the objects created here.</p>
 <div class="cell">
-<details class="code-fold"><summary>Código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Import the raw questionnaire data.</span></span>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Import the raw questionnaire data.</span></span>
 <span><span class="va">raw_data</span> <span class="op">&lt;-</span> <span class="fu">read_csv2</span><span class="op">(</span></span>
 <span>  <span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"Data"</span>, <span class="st">"InputData"</span>, <span class="st">"data.csv"</span><span class="op">)</span>,</span>
 <span>  show_col_types <span class="op">=</span> <span class="cn">FALSE</span></span>
@@ -486,7 +486,7 @@ div.csl-indent {
 <span><span class="va">missing_columns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sets.html">setdiff</a></span><span class="op">(</span><span class="va">required_columns</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">raw_data</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">missing_columns</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu">cli</span><span class="fu">::</span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_abort.html">cli_abort</a></span><span class="op">(</span></span>
-<span>    <span class="st">"As colunas obrigatórias ausentes são: {paste(missing_columns, collapse = ', ')}"</span></span>
+<span>    <span class="st">"The missing required columns are: {paste(missing_columns, collapse = ', ')}"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
@@ -517,38 +517,38 @@ div.csl-indent {
 <span><span class="fu">write_csv2</span><span class="op">(</span></span>
 <span>  <span class="va">eligible_data</span>,</span>
 <span>  <span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"Data"</span>, <span class="st">"IntermediateData"</span>, <span class="st">"whoqol_eligible.csv"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>Para o tratamento dos indivíduos com C/IER adotou-se a abordagem de múltiplos obstáculos (<em>multiple-hurdle approach</em>) recomendada por <span class="citation" data-cites="curran2016">Curran (<a href="references.html#ref-curran2016" role="doc-biblioref">2016</a>)</span> e <span class="citation" data-cites="desimone2015">DeSimone et al. (<a href="references.html#ref-desimone2015" role="doc-biblioref">2015</a>)</span>. Como os índices de desatenção mensuram manifestações comportamentais distintas (a exemplo de respostas aleatórias, padrões invariantes e preenchimento excessivamente rápido) e podem apresentar correlações baixas ou nulas entre si <span class="citation" data-cites="meade2012 goldammer2020 biemann2025">(<a href="references.html#ref-biemann2025" role="doc-biblioref">Biemann et al., 2025</a>; <a href="references.html#ref-goldammer2020" role="doc-biblioref">Goldammer et al., 2020</a>; <a href="references.html#ref-meade2012" role="doc-biblioref">Meade &amp; Craig, 2012</a>)</span>, a literatura preconiza a aplicação combinada de múltiplos critérios de triagem <span class="citation" data-cites="curran2016 arthur2021 ulitzsch2022">(<a href="references.html#ref-arthur2021" role="doc-biblioref">Arthur et al., 2021</a>; <a href="references.html#ref-curran2016" role="doc-biblioref">Curran, 2016</a>; <a href="references.html#ref-ulitzsch2022" role="doc-biblioref">Ulitzsch et al., 2022</a>)</span>. No presente tutorial, cada critério foi tratado como uma barreira obrigatória, de modo que a falha em qualquer obstáculo determinou a exclusão do participante da amostra final <span class="citation" data-cites="curran2016 goldammer2020">(<a href="references.html#ref-curran2016" role="doc-biblioref">Curran, 2016</a>; <a href="references.html#ref-goldammer2020" role="doc-biblioref">Goldammer et al., 2020</a>)</span>.</p>
+<p>We screened for C/IER using the multiple-hurdle approach recommended by <span class="citation" data-cites="curran2016">Curran (<a href="references.html#ref-curran2016" role="doc-biblioref">2016</a>)</span> and <span class="citation" data-cites="desimone2015">DeSimone et al. (<a href="references.html#ref-desimone2015" role="doc-biblioref">2015</a>)</span>. Inattention indices measure different behaviors, such as random responding, invariant response patterns, and excessively fast completion, and may have weak or zero correlations with one another <span class="citation" data-cites="meade2012 goldammer2020 biemann2025">(<a href="references.html#ref-biemann2025" role="doc-biblioref">Biemann et al., 2025</a>; <a href="references.html#ref-goldammer2020" role="doc-biblioref">Goldammer et al., 2020</a>; <a href="references.html#ref-meade2012" role="doc-biblioref">Meade &amp; Craig, 2012</a>)</span>. The literature therefore recommends combining multiple screening criteria <span class="citation" data-cites="curran2016 arthur2021 ulitzsch2022">(<a href="references.html#ref-arthur2021" role="doc-biblioref">Arthur et al., 2021</a>; <a href="references.html#ref-curran2016" role="doc-biblioref">Curran, 2016</a>; <a href="references.html#ref-ulitzsch2022" role="doc-biblioref">Ulitzsch et al., 2022</a>)</span>. We treated each criterion as a mandatory hurdle. Participants who failed any hurdle were excluded from the final sample <span class="citation" data-cites="curran2016 goldammer2020">(<a href="references.html#ref-curran2016" role="doc-biblioref">Curran, 2016</a>; <a href="references.html#ref-goldammer2020" role="doc-biblioref">Goldammer et al., 2020</a>)</span>.</p>
 <section id="sec-cier-exante" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="sec-cier-exante">
-<span class="header-section-number">5.1</span> Exclusões procedurais</h2>
-<p>No âmbito dos controles <em>ex-ante</em>, adotaram-se itens de atenção inseridos no questionário e a duração total de preenchimento da pesquisa <span class="citation" data-cites="curran2016 ward2023">(<a href="references.html#ref-curran2016" role="doc-biblioref">Curran, 2016</a>; <a href="references.html#ref-ward2023" role="doc-biblioref">Ward &amp; Meade, 2023</a>)</span>. A falha em pelo menos dois dos três itens de atenção incluídos foi interpretada como evidência de C/IER <span class="citation" data-cites="desimone2015 chauliac2023">(<a href="references.html#ref-chauliac2023" role="doc-biblioref">Chauliac et al., 2023</a>; <a href="references.html#ref-desimone2015" role="doc-biblioref">DeSimone et al., 2015</a>)</span>. Adicionalmente, foram excluídos os questionários de respondentes com velocidade inferior a quatro segundos por item, limiar adotado para sinalizar preenchimentos excessivamente rápidos nessa aplicação, situando-se dentro do intervalo de referência de dois a quatro segundos por item discutido na <a href="02_background.html#sec-theory-preprocessing" class="quarto-xref"><span>Seção 2.3</span></a>.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Operacionalização dos itens de atenção e tempo">
+<span class="header-section-number">5.1</span> Procedural exclusions</h2>
+<p>The <em>ex ante</em> controls used attention checks embedded in the questionnaire and total survey completion time <span class="citation" data-cites="curran2016 ward2023">(<a href="references.html#ref-curran2016" role="doc-biblioref">Curran, 2016</a>; <a href="references.html#ref-ward2023" role="doc-biblioref">Ward &amp; Meade, 2023</a>)</span>. We treated failure on at least two of the three attention checks as evidence of C/IER <span class="citation" data-cites="desimone2015 chauliac2023">(<a href="references.html#ref-chauliac2023" role="doc-biblioref">Chauliac et al., 2023</a>; <a href="references.html#ref-desimone2015" role="doc-biblioref">DeSimone et al., 2015</a>)</span>. We also excluded respondents who took less than four seconds per item on average. This threshold flagged excessively fast completion in this application and falls within the reference range of two to four seconds per item discussed in <a href="02_background.html#sec-theory-preprocessing" class="quarto-xref"><span>Section 2.3</span></a>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How the attention and completion-time checks work">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Operacionalização dos itens de atenção e tempo
+<span class="screen-reader-only">Note</span>How the attention and completion-time checks work
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Finalidade</strong></p>
-<p>Identificar falhas nos controles de atenção e no tempo de preenchimento.</p>
-<p><strong>Preparação</strong></p>
-<p>Utilizam-se <code>eligible_data</code>, <code>attention_items</code> e <code>scale_items</code>, criados no bloco de obtenção da amostra elegível.</p>
-<p><strong>Procedimento</strong></p>
-<p>O processamento seleciona identificação, controles, duração e itens. Conta as respostas diferentes de 1 nos controles e cria <code>fail_attention</code> quando há pelo menos duas falhas. A flag <code>fail_time</code> identifica <code>TIME &lt; 416</code>, correspondente ao critério de quatro segundos por item para o questionário completo de 104 itens. Esses critérios pertencem ao protocolo dessa aplicação e devem ser revistos em eventuais adaptações da rotina.</p>
-<p><strong>Execução e resultado</strong></p>
-<p>Execute o bloco para criar <code>procedural_data</code> e salvar <code>whoqol_procedural.csv</code> em <code>Data/IntermediateData</code>.</p>
+<p><strong>Purpose</strong></p>
+<p>Identify failures on the attention checks and the completion-time criterion.</p>
+<p><strong>Preparation</strong></p>
+<p>Use <code>eligible_data</code>, <code>attention_items</code>, and <code>scale_items</code>, created when preparing the eligible sample.</p>
+<p><strong>Procedure</strong></p>
+<p>The chunk selects identifiers, attention checks, completion time, and scale items. It counts attention-check responses other than 1 and sets <code>fail_attention</code> when at least two checks fail. The <code>fail_time</code> flag identifies <code>TIME &lt; 416</code>, which corresponds to four seconds per item for the full 104-item questionnaire. These criteria are specific to this study protocol. Reassess them when adapting the procedure.</p>
+<p><strong>Execution and output</strong></p>
+<p>Run the chunk to create <code>procedural_data</code> and save <code>whoqol_procedural.csv</code> in <code>Data/IntermediateData</code>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Flag failures in attention checks and response time.</span></span>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Flag failures in attention checks and response time.</span></span>
 <span><span class="va">procedural_data</span> <span class="op">&lt;-</span> <span class="va">eligible_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="va">ID</span>, <span class="fu">all_of</span><span class="op">(</span><span class="va">attention_items</span><span class="op">)</span>, <span class="va">TIME</span>, <span class="fu">all_of</span><span class="op">(</span><span class="va">scale_items</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span></span>
@@ -562,38 +562,38 @@ div.csl-indent {
 <span><span class="fu">write_csv2</span><span class="op">(</span></span>
 <span>  <span class="va">procedural_data</span>,</span>
 <span>  <span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"Data"</span>, <span class="st">"IntermediateData"</span>, <span class="st">"whoqol_procedural.csv"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
 </section><section id="sec-cier-expost" class="level2" data-number="5.2"><h2 data-number="5.2" class="anchored" data-anchor-id="sec-cier-expost">
-<span class="header-section-number">5.2</span> Critérios estatísticos</h2>
-<p>Como critérios <em>ex-post</em>, empregaram-se a medida de <em>longstring</em>, o IRV e a distância de Mahalanobis <span class="citation" data-cites="dunn2018a biemann2025">(<a href="references.html#ref-biemann2025" role="doc-biblioref">Biemann et al., 2025</a>; <a href="references.html#ref-dunn2018a" role="doc-biblioref">Dunn et al., 2018</a>)</span>. O primeiro indicador permite identificar padrões mecânicos de marcação uniforme, o segundo detecta tanto variabilidade anormalmente baixa quanto dispersão atipicamente elevada, e o terceiro aponta padrões multivariados distantes do comportamento normativo da amostra, condizentes com aleatoriedade excessiva <span class="citation" data-cites="curran2016 hong2020 meade2012 desimone2015">(<a href="references.html#ref-curran2016" role="doc-biblioref">Curran, 2016</a>; <a href="references.html#ref-desimone2015" role="doc-biblioref">DeSimone et al., 2015</a>; <a href="references.html#ref-hong2020" role="doc-biblioref">Hong et al., 2020</a>; <a href="references.html#ref-meade2012" role="doc-biblioref">Meade &amp; Craig, 2012</a>)</span>. Considerou-se problemática uma sequência contínua (<em>longstring</em>) superior a 13 respostas consecutivas, o que corresponde à metade dos 26 itens da WHOQOL-Bref avaliados na triagem. Para o IRV, adotaram-se os percentis 1% e 99%, enquanto para a distância de Mahalanobis estabeleceu-se o percentil 99%. As regras de triagem foram delimitadas com base na extensão da escala e nas caudas das distribuições empíricas. Os pontos de corte foram calculados diretamente sobre a amostra submetida aos critérios estatísticos, buscando equilibrar a sensibilidade à desatenção e a preservação de respondentes sinceros <span class="citation" data-cites="goldammer2020 steedle2018 arthur2021">(<a href="references.html#ref-arthur2021" role="doc-biblioref">Arthur et al., 2021</a>; <a href="references.html#ref-goldammer2020" role="doc-biblioref">Goldammer et al., 2020</a>; <a href="references.html#ref-steedle2018" role="doc-biblioref">Steedle, 2018</a>)</span>.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Cálculo dos índices estatísticos">
+<span class="header-section-number">5.2</span> Statistical criteria</h2>
+<p>The <em>ex post</em> criteria used longstring, intraindividual response variability (IRV), and Mahalanobis distance <span class="citation" data-cites="dunn2018a biemann2025">(<a href="references.html#ref-biemann2025" role="doc-biblioref">Biemann et al., 2025</a>; <a href="references.html#ref-dunn2018a" role="doc-biblioref">Dunn et al., 2018</a>)</span>. Longstring detects mechanical selection of the same response category, IRV detects both unusually low and unusually high variability, and Mahalanobis distance identifies response patterns that depart from typical multivariate patterns in the sample and are consistent with excessive randomness <span class="citation" data-cites="curran2016 hong2020 meade2012 desimone2015">(<a href="references.html#ref-curran2016" role="doc-biblioref">Curran, 2016</a>; <a href="references.html#ref-desimone2015" role="doc-biblioref">DeSimone et al., 2015</a>; <a href="references.html#ref-hong2020" role="doc-biblioref">Hong et al., 2020</a>; <a href="references.html#ref-meade2012" role="doc-biblioref">Meade &amp; Craig, 2012</a>)</span>. We flagged runs of more than 13 identical consecutive responses. Thirteen is half of the 26 WHOQOL-Bref items screened. The IRV cutoffs were the 1st and 99th percentiles, and the Mahalanobis distance cutoff was the 99th percentile. The screening rules reflect the length of the scale and the tails of the empirical distributions. We calculated the cutoffs directly from the sample that underwent statistical screening to balance sensitivity to inattention with retention of attentive respondents <span class="citation" data-cites="goldammer2020 steedle2018 arthur2021">(<a href="references.html#ref-arthur2021" role="doc-biblioref">Arthur et al., 2021</a>; <a href="references.html#ref-goldammer2020" role="doc-biblioref">Goldammer et al., 2020</a>; <a href="references.html#ref-steedle2018" role="doc-biblioref">Steedle, 2018</a>)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Calculation of the statistical indicators">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Cálculo dos índices estatísticos
+<span class="screen-reader-only">Note</span>Calculation of the statistical indicators
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Finalidade</strong></p>
-<p>Calcular os indicadores estatísticos de triagem e sinalizar os registros que atingem os critérios de exclusão.</p>
-<p><strong>Preparação</strong></p>
-<p>Utilizam-se <code>procedural_data</code> e <code>scale_items</code>. Os indicadores são calculados antes da recodificação dos itens invertidos.</p>
-<p><strong>Procedimento</strong></p>
-<p>O bloco acrescenta Longstring, IRV e distância de Mahalanobis. Para a distância, calcula médias por item e covariâncias baseadas nos pares observados. Em seguida, extrai os percentis amostrais e cria três flags: Longstring maior que 13, IRV nas caudas de 1% ou 99% e distância de Mahalanobis a partir do percentil 99.</p>
-<p>O objeto <code>screened_data</code> reúne os indicadores e as flags procedurais e estatísticas. A exportação preserva esses indicadores para auditoria; a tabela seguinte resume os limites utilizados.</p>
-<p><strong>Execução e resultado</strong></p>
-<p>Execute o bloco para criar <code>indicator_data</code>, os limites amostrais e <code>screened_data</code>, e salvar <code>whoqol_indicators.csv</code> em <code>Data/IntermediateData</code>.</p>
+<p><strong>Purpose</strong></p>
+<p>Calculate the statistical screening indicators and flag records that meet the exclusion criteria.</p>
+<p><strong>Preparation</strong></p>
+<p>Use <code>procedural_data</code> and <code>scale_items</code>. Calculate the indicators before reverse-scoring the negatively worded items.</p>
+<p><strong>Procedure</strong></p>
+<p>The chunk adds longstring, IRV, and Mahalanobis distance. For Mahalanobis distance, it calculates item means and covariances from observed pairs. It then extracts the sample percentiles and flags longstring values above 13, IRV values at or beyond the 1st or 99th percentile, and Mahalanobis distances at or above the 99th percentile.</p>
+<p>The <code>screened_data</code> object contains the indicators and the procedural and statistical flags. The export retains the indicators for audit, and the next table reports the cutoffs.</p>
+<p><strong>Execution and output</strong></p>
+<p>Run the chunk to create <code>indicator_data</code>, the sample cutoffs, and <code>screened_data</code>, and to save <code>whoqol_indicators.csv</code> in <code>Data/IntermediateData</code>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Calculate longstring, response variability, and Mahalanobis distance.</span></span>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Calculate longstring, response variability, and Mahalanobis distance.</span></span>
 <span><span class="va">indicator_data</span> <span class="op">&lt;-</span> <span class="va">procedural_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span></span>
 <span>    longstring <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="fu">careless</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/careless/man/longstring.html">longstring</a></span><span class="op">(</span><span class="fu">pick</span><span class="op">(</span><span class="fu">all_of</span><span class="op">(</span><span class="va">scale_items</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -631,7 +631,7 @@ div.csl-indent {
 <span>    <span class="fu">select</span><span class="op">(</span><span class="va">ID</span>, <span class="va">longstring</span>, <span class="va">irv</span>, <span class="va">mahalanobis</span>, <span class="va">fail_longstring</span>,</span>
 <span>           <span class="va">fail_irv</span>, <span class="va">fail_mahalanobis</span><span class="op">)</span>,</span>
 <span>  <span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"Data"</span>, <span class="st">"IntermediateData"</span>, <span class="st">"whoqol_indicators.csv"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -640,27 +640,27 @@ div.csl-indent {
 <div class="cell">
 <div id="tbl-indicator-cutoffs" class="cell quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-indicator-cutoffs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.1: Pontos de corte dos indicadores estatísticos.
+Table&nbsp;5.1: Cutoffs for the statistical indicators.
 </figcaption><div aria-describedby="tbl-indicator-cutoffs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 24%">
+<col style="width: 19%">
 <col style="width: 6%">
-<col style="width: 13%">
-<col style="width: 7%">
-<col style="width: 12%">
-<col style="width: 13%">
-<col style="width: 21%">
+<col style="width: 17%">
+<col style="width: 6%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 20%">
 </colgroup>
 <thead><tr class="header">
-<th style="text-align: left;">Indicador</th>
-<th style="text-align: right;">Média</th>
-<th style="text-align: right;">Desvio-padrão</th>
-<th style="text-align: right;">Mediana</th>
-<th style="text-align: right;">1º percentil</th>
-<th style="text-align: right;">99º percentil</th>
-<th style="text-align: left;">Regra de exclusão</th>
+<th style="text-align: left;">Indicator</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Standard deviation</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">1st percentile</th>
+<th style="text-align: right;">99th percentile</th>
+<th style="text-align: left;">Exclusion rule</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -679,10 +679,10 @@ Tabela&nbsp;5.1: Pontos de corte dos indicadores estatísticos.
 <td style="text-align: right;">1.027</td>
 <td style="text-align: right;">0.552</td>
 <td style="text-align: right;">1.491</td>
-<td style="text-align: left;">IRV ≤ p1 ou IRV ≥ p99</td>
+<td style="text-align: left;">IRV ≤ p1 or IRV ≥ p99</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Distância de Mahalanobis</td>
+<td style="text-align: left;">Mahalanobis distance</td>
 <td style="text-align: right;">26.000</td>
 <td style="text-align: right;">15.336</td>
 <td style="text-align: right;">22.060</td>
@@ -697,51 +697,50 @@ Tabela&nbsp;5.1: Pontos de corte dos indicadores estatísticos.
 </figure>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="Racional da @tbl-indicator-cutoffs">
+<div class="callout callout-style-default callout-note callout-titled" title="Rationale for @tbl-indicator-cutoffs">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Racional da <a href="#tbl-indicator-cutoffs" class="quarto-xref">Tabela&nbsp;<span>5.1</span></a>
+<span class="screen-reader-only">Note</span>Rationale for <a href="#tbl-indicator-cutoffs" class="quarto-xref">Table&nbsp;<span>5.1</span></a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Finalidade</strong></p>
-<p>Sintetizar as distribuições dos três indicadores estatísticos e registrar as regras de exclusão utilizadas na triagem.</p>
-<p><strong>Preparação</strong></p>
-<p>Utilizam-se os indicadores de <code>indicator_data</code> e os limites <code>irv_cutoffs</code> e <code>mahalanobis_cutoff</code>, calculados no bloco anterior.</p>
-<p><strong>Procedimento</strong></p>
-<p>O bloco organiza tendência central, dispersão e percentis em <code>indicator_cutoffs</code>, ao lado da regra de exclusão de cada indicador. A tabela documenta os critérios já definidos. Os valores completos são salvos antes do arredondamento da cópia de apresentação para três casas decimais.</p>
-<p><strong>Execução e resultado</strong></p>
-<p>Execute o bloco para apresentar a síntese e salvar <code>tbl-indicator-cutoffs.csv</code> em <code>Output/Results/Tables</code>.</p>
+<p><strong>Purpose</strong></p>
+<p>Summarize the distributions of the three statistical indicators and record the exclusion rules used in screening.</p>
+<p><strong>Preparation</strong></p>
+<p>Use the indicators from <code>indicator_data</code> and the <code>irv_cutoffs</code> and <code>mahalanobis_cutoff</code> values calculated in the previous chunk.</p>
+<p><strong>Procedure</strong></p>
+<p>The chunk puts measures of central tendency, dispersion, and percentiles in <code>indicator_cutoffs</code> alongside each indicator’s exclusion rule. The table documents the criteria already defined. The export retains full precision, and the displayed table rounds values to three decimal places.</p>
+<p><strong>Execution and output</strong></p>
+<p>Run the chunk to display the summary and save <code>tbl-indicator-cutoffs.csv</code> in <code>Output/Results/Tables</code>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Summarize the statistical screening cutoffs.</span></span>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Summarize the statistical screening cutoffs.</span></span>
 <span><span class="va">indicator_cutoffs</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span></span>
-<span>  Indicador <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Longstring"</span>, <span class="st">"IRV"</span>, <span class="st">"Distância de Mahalanobis"</span><span class="op">)</span>,</span>
-<span>  Média <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">longstring</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>  Indicator <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Longstring"</span>, <span class="st">"IRV"</span>, <span class="st">"Mahalanobis distance"</span><span class="op">)</span>,</span>
+<span>  Mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">longstring</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>            <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">irv</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>            <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">mahalanobis</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  `Desvio-padrão` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">longstring</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>  `Standard deviation` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">longstring</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>                      <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">irv</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>                      <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">mahalanobis</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  Mediana <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">longstring</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>  Median <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">longstring</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>               <span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">irv</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>               <span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">mahalanobis</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  `1º percentil` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">longstring</span>, <span class="fl">.01</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>  `1st percentile` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">longstring</span>, <span class="fl">.01</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>                     <span class="va">irv_cutoffs</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>                     <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">mahalanobis</span>, <span class="fl">.01</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  `99º percentil` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">longstring</span>, <span class="fl">.99</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>  `99th percentile` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">$</span><span class="va">longstring</span>, <span class="fl">.99</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>                      <span class="va">irv_cutoffs</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>, <span class="va">mahalanobis_cutoff</span><span class="op">)</span>,</span>
-<span>  `Regra de exclusão` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  `Exclusion rule` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"longstring &gt; 13"</span>,</span>
-<span>    <span class="st">"IRV ≤ p1 ou IRV ≥ p99"</span>,</span>
+<span>    <span class="st">"IRV ≤ p1 or IRV ≥ p99"</span>,</span>
 <span>    <span class="st">"Mahalanobis ≥ p99"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span></span>
 <span></span>
 <span><span class="co"># Create the results directory if it is missing.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"Output"</span>, <span class="st">"Results"</span>, <span class="st">"Tables"</span><span class="op">)</span>,</span>
@@ -755,35 +754,35 @@ Tabela&nbsp;5.1: Pontos de corte dos indicadores estatísticos.
 <span></span>
 <span><span class="co"># Present the screening cutoffs with three decimal places.</span></span>
 <span><span class="va">indicator_cutoffs</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="fu">where</span><span class="op">(</span><span class="va">is.numeric</span><span class="op">)</span>, <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">.x</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
 <section id="sec-cier-decision" class="level3" data-number="5.2.1"><h3 data-number="5.2.1" class="anchored" data-anchor-id="sec-cier-decision">
-<span class="header-section-number">5.2.1</span> Decisão final e amostra de análise</h3>
-<p>Após o cálculo dos indicadores de atenção, velocidade, invariância e discrepância multivariada, cada participante foi avaliado simultaneamente nos cinco obstáculos definidos no protocolo. A decisão de exclusão foi aplicada de forma estrita: a falha em qualquer barreira determinou a exclusão do respondente da amostra de análise. A <a href="#tbl-hurdle-summary" class="quarto-xref">Tabela&nbsp;<span>5.2</span></a> resume a frequência de sinalização em cada critério e permite avaliar quais manifestações de resposta descuidada foram mais frequentes na amostra elegível. As sinalizações associadas aos itens de atenção e ao IRV foram as mais recorrentes, ao passo que o tempo de resposta apresentou menor incidência. Essa distribuição reforça a utilidade da estratégia de múltiplos obstáculos, pois os critérios não identificam exatamente os mesmos participantes nem representam uma única modalidade de resposta inadequada.</p>
+<span class="header-section-number">5.2.1</span> Final decision and analysis sample</h3>
+<p>After calculating the indicators for inattention, response speed, invariant responding, and multivariate discrepancy, we evaluated each participant against all five hurdles in the protocol. Failure on any hurdle led to exclusion from the analysis sample. The <a href="#tbl-hurdle-summary" class="quarto-xref">Table&nbsp;<span>5.2</span></a> reports how often each criterion flagged respondents and shows which signs of careless responding were most common in the eligible sample. The attention checks and IRV flagged the most respondents, and the completion-time criterion flagged the fewest. These frequencies support the use of multiple hurdles because the criteria identify partially different sets of respondents and capture different forms of inadequate responding.</p>
 <div class="cell">
 <div id="tbl-hurdle-summary" class="cell quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hurdle-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.2: Frequência de falhas em cada obstáculo de limpeza.
+Table&nbsp;5.2: Number and percentage of respondents flagged by each screening criterion.
 </figcaption><div aria-describedby="tbl-hurdle-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
-<th style="text-align: left;">Critério</th>
-<th style="text-align: right;">N sinalizado</th>
-<th style="text-align: right;">Percentual (%)</th>
+<th style="text-align: left;">Criterion</th>
+<th style="text-align: right;">N flagged</th>
+<th style="text-align: right;">Percentage (%)</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Itens de atenção</td>
+<td style="text-align: left;">Attention checks</td>
 <td style="text-align: right;">28</td>
 <td style="text-align: right;">2.1</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Tempo de resposta</td>
+<td style="text-align: left;">Completion time</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">0.6</td>
 </tr>
@@ -798,7 +797,7 @@ Tabela&nbsp;5.2: Frequência de falhas em cada obstáculo de limpeza.
 <td style="text-align: right;">2.1</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Distância de Mahalanobis</td>
+<td style="text-align: left;">Mahalanobis distance</td>
 <td style="text-align: right;">14</td>
 <td style="text-align: right;">1.1</td>
 </tr>
@@ -809,29 +808,29 @@ Tabela&nbsp;5.2: Frequência de falhas em cada obstáculo de limpeza.
 </figure>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="Racional da @tbl-hurdle-summary">
+<div class="callout callout-style-default callout-note callout-titled" title="Rationale for @tbl-hurdle-summary">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Racional da <a href="#tbl-hurdle-summary" class="quarto-xref">Tabela&nbsp;<span>5.2</span></a>
+<span class="screen-reader-only">Note</span>Rationale for <a href="#tbl-hurdle-summary" class="quarto-xref">Table&nbsp;<span>5.2</span></a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Finalidade</strong></p>
-<p>Aplicar a decisão conjunta de triagem e resumir as falhas em cada um dos cinco critérios.</p>
-<p><strong>Preparação</strong></p>
-<p>Utiliza-se <code>screened_data</code>, que reúne os indicadores e as flags dos controles procedurais e estatísticos.</p>
-<p><strong>Procedimento</strong></p>
-<p>O bloco conta as flags de falha por participante e define <code>exclude = hurdles_failed &gt; 0</code>: qualquer obstáculo falhado determina a exclusão. A operação por linha com <code>pmap_chr()</code> reúne os critérios sinalizados em <code>evidence</code>, preservando a justificativa individual.</p>
-<p>O objeto <code>intermediate_data</code> guarda os registros com indicadores e decisões, enquanto <code>criterion_summary</code> resume as frequências e os percentuais sobre a amostra elegível. Como um participante pode falhar em múltiplos critérios simultaneamente, essas frequências não constituem grupos mutuamente exclusivos. O arredondamento afeta unicamente a exibição da tabela.</p>
-<p><strong>Execução e resultado</strong></p>
-<p>Execute o bloco para apresentar o resumo e salvar <code>whoqol_preprocessed.csv</code> em <code>Data/IntermediateData</code>, <code>exclusion_log.csv</code> em <code>Output/DataAppendixOutput/Tables</code> e <code>tbl-hurdle-summary.csv</code> em <code>Output/Results/Tables</code>.</p>
+<p><strong>Purpose</strong></p>
+<p>Apply the combined screening decision and summarize failures on each of the five criteria.</p>
+<p><strong>Preparation</strong></p>
+<p>Use <code>screened_data</code>, which contains the indicators and flags from the procedural and statistical checks.</p>
+<p><strong>Procedure</strong></p>
+<p>The chunk counts the failed hurdles for each participant and sets <code>exclude = hurdles_failed &gt; 0</code>. Failure on any hurdle triggers exclusion. The rowwise operation with <code>pmap_chr()</code> lists the flagged criteria in <code>evidence</code> and records the reasons for each decision.</p>
+<p>The <code>intermediate_data</code> object retains the records, indicators, and decisions. The <code>criterion_summary</code> object reports counts and percentages for the eligible sample. A participant can fail several criteria, so these counts can overlap. Rounding applies only to the displayed table.</p>
+<p><strong>Execution and output</strong></p>
+<p>Run the chunk to display the summary and save <code>whoqol_preprocessed.csv</code> in <code>Data/IntermediateData</code>, <code>exclusion_log.csv</code> in <code>Output/DataAppendixOutput/Tables</code>, and <code>tbl-hurdle-summary.csv</code> in <code>Output/Results/Tables</code>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Apply the response-screening rules.</span></span>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Apply the response-screening rules.</span></span>
 <span><span class="va">screened_data</span> <span class="op">&lt;-</span> <span class="va">screened_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span></span>
 <span>    hurdles_failed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowSums</a></span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="fu">starts_with</span><span class="op">(</span><span class="st">"fail_"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -840,7 +839,7 @@ Tabela&nbsp;5.2: Frequência de falhas em cada obstáculo de limpeza.
 <span>      <span class="fu">pick</span><span class="op">(</span><span class="va">fail_attention</span>, <span class="va">fail_time</span>, <span class="va">fail_longstring</span>,</span>
 <span>           <span class="va">fail_irv</span>, <span class="va">fail_mahalanobis</span><span class="op">)</span>,</span>
 <span>      \<span class="op">(</span><span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
-<span>        <span class="va">labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"atenção"</span>, <span class="st">"tempo"</span>, <span class="st">"longstring"</span>, <span class="st">"IRV"</span>, <span class="st">"Mahalanobis"</span><span class="op">)</span></span>
+<span>        <span class="va">labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"attention"</span>, <span class="st">"time"</span>, <span class="st">"longstring"</span>, <span class="st">"IRV"</span>, <span class="st">"Mahalanobis"</span><span class="op">)</span></span>
 <span>        <span class="fu">str_c</span><span class="op">(</span><span class="va">labels</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">...</span><span class="op">)</span><span class="op">]</span>, collapse <span class="op">=</span> <span class="st">" + "</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">na_if</span><span class="op">(</span><span class="st">""</span><span class="op">)</span></span>
 <span>      <span class="op">}</span></span>
 <span>    <span class="op">)</span></span>
@@ -849,15 +848,15 @@ Tabela&nbsp;5.2: Frequência de falhas em cada obstáculo de limpeza.
 <span><span class="co"># Preserve the screening data and summarize failures by criterion.</span></span>
 <span><span class="va">intermediate_data</span> <span class="op">&lt;-</span> <span class="va">screened_data</span></span>
 <span><span class="va">criterion_summary</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span></span>
-<span>  Critério <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Itens de atenção"</span>, <span class="st">"Tempo de resposta"</span>, <span class="st">"Longstring"</span>, <span class="st">"IRV"</span>,</span>
-<span>               <span class="st">"Distância de Mahalanobis"</span><span class="op">)</span>,</span>
-<span>  `N sinalizado` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  Criterion <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Attention checks"</span>, <span class="st">"Completion time"</span>, <span class="st">"Longstring"</span>, <span class="st">"IRV"</span>,</span>
+<span>               <span class="st">"Mahalanobis distance"</span><span class="op">)</span>,</span>
+<span>  `N flagged` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">screened_data</span><span class="op">$</span><span class="va">fail_attention</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">screened_data</span><span class="op">$</span><span class="va">fail_time</span><span class="op">)</span>,</span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">screened_data</span><span class="op">$</span><span class="va">fail_longstring</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">screened_data</span><span class="op">$</span><span class="va">fail_irv</span><span class="op">)</span>,</span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">screened_data</span><span class="op">$</span><span class="va">fail_mahalanobis</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">mutate</span><span class="op">(</span>`Percentual (%)` <span class="op">=</span> <span class="va">`N sinalizado`</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">screened_data</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>`Percentage (%)` <span class="op">=</span> <span class="va">`N flagged`</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">screened_data</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Create the output directory if it is missing.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"Data"</span>, <span class="st">"IntermediateData"</span><span class="op">)</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
@@ -877,50 +876,50 @@ Tabela&nbsp;5.2: Frequência de falhas em cada obstáculo de limpeza.
 <span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Present the frequency of screening failures.</span></span>
-<span><span class="va">criterion_summary</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span>`Percentual (%)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">`Percentual (%)`</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="va">criterion_summary</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span>`Percentage (%)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">`Percentage (%)`</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Save the screening failure summary.</span></span>
 <span><span class="fu">write_csv2</span><span class="op">(</span></span>
 <span>  <span class="va">criterion_summary</span>,</span>
 <span>  <span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"Output"</span>, <span class="st">"Results"</span>, <span class="st">"Tables"</span>, <span class="st">"tbl-hurdle-summary.csv"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>A aplicação conjunta dos cinco obstáculos resultou em redução amostral de 1.546 para 1.243 participantes. Dos 1.546 registros brutos, 223 foram eliminados na etapa preliminar por não apresentarem as condições mínimas de preenchimento da escala. Entre os 1.323 respondentes elegíveis aos obstáculos, 80 falharam em pelo menos um critério e foram excluídos da base analítica. Essa trajetória evidencia que a maior perda amostral ocorreu antes da aplicação dos indicadores de C/IER, ao passo que a triagem comportamental produziu uma exclusão proporcionalmente menor, concentrada em padrões incompatíveis com o preenchimento atencioso. A <a href="#tbl-analysis-sample-summary" class="quarto-xref">Tabela&nbsp;<span>5.3</span></a> sintetiza essa evolução.</p>
+<p>Applying the five hurdles together reduced the sample from 1.546 to 1.243 participants. Of the 1.546 raw records, we removed 223 during the preliminary step because they failed to meet the minimum requirements for inclusion. Among the 1.323 respondents eligible for screening, 80 failed at least one criterion and were excluded from the analysis sample. Most of the sample loss occurred before we applied the C/IER indicators. Behavioral screening excluded a smaller share of respondents and targeted patterns inconsistent with attentive responding. The <a href="#tbl-analysis-sample-summary" class="quarto-xref">Table&nbsp;<span>5.3</span></a> reports the counts at each stage.</p>
 <div class="cell">
 <div id="tbl-analysis-sample-summary" class="cell quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-analysis-sample-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.3: Trajetória da amostra durante o pré-processamento.
+Table&nbsp;5.3: Sample size at each preprocessing stage.
 </figcaption><div aria-describedby="tbl-analysis-sample-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
-<th style="text-align: left;">Etapa</th>
+<th style="text-align: left;">Stage</th>
 <th style="text-align: right;">N</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Banco bruto</td>
+<td style="text-align: left;">Raw records</td>
 <td style="text-align: right;">1546</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Dropouts removidos</td>
+<td style="text-align: left;">Incomplete records removed</td>
 <td style="text-align: right;">223</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Elegíveis aos obstáculos</td>
+<td style="text-align: left;">Eligible for screening</td>
 <td style="text-align: right;">1323</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Excluídos por pelo menos um obstáculo</td>
+<td style="text-align: left;">Excluded after failing at least one hurdle</td>
 <td style="text-align: right;">80</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Amostra final</td>
+<td style="text-align: left;">Final analysis sample</td>
 <td style="text-align: right;">1243</td>
 </tr>
 </tbody>
@@ -930,28 +929,28 @@ Tabela&nbsp;5.3: Trajetória da amostra durante o pré-processamento.
 </figure>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="Racional da @tbl-analysis-sample-summary">
+<div class="callout callout-style-default callout-note callout-titled" title="Rationale for @tbl-analysis-sample-summary">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Racional da <a href="#tbl-analysis-sample-summary" class="quarto-xref">Tabela&nbsp;<span>5.3</span></a>
+<span class="screen-reader-only">Note</span>Rationale for <a href="#tbl-analysis-sample-summary" class="quarto-xref">Table&nbsp;<span>5.3</span></a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Finalidade</strong></p>
-<p>Obter a base de análise final e documentar a trajetória de seleção da amostra.</p>
-<p><strong>Preparação</strong></p>
-<p>Utilizam-se <code>screened_data</code> com a decisão <code>exclude</code> criada no bloco anterior, os itens identificados em <code>scale_items</code> e os objetos que registram as etapas precedentes.</p>
-<p><strong>Procedimento</strong></p>
-<p>O processamento retém os respondentes aprovados em todos os obstáculos, seleciona identificação e itens, e recodifica os itens com polaridade invertida. A tabela <code>sample_summary</code> reúne as contagens desde os registros brutos até a amostra final. As verificações asseguram a correspondência entre a regra de exclusão e o número de linhas, além da ausência de identificadores nulos. Ao adaptar a rotina, recomenda-se conferir a polaridade e a escala de resposta dos itens antes de reutilizar a recodificação.</p>
-<p><strong>Execução e resultado</strong></p>
-<p>Execute o bloco para criar <code>final_analysis_data</code>, salvar <code>Data/AnalysisData/whoqol_analysis.csv</code> e apresentar e exportar a trajetória em <code>Output/Results/Tables/tbl-analysis-sample-summary.csv</code>.</p>
+<p><strong>Purpose</strong></p>
+<p>Create the final analysis dataset and document sample selection at each stage.</p>
+<p><strong>Preparation</strong></p>
+<p>Use <code>screened_data</code> with the <code>exclude</code> decision from the previous chunk, the items in <code>scale_items</code>, and the objects that record the preceding steps.</p>
+<p><strong>Procedure</strong></p>
+<p>The chunk retains respondents who passed all hurdles, selects their identifiers and items, and reverse-scores the negatively worded items. The <code>sample_summary</code> table reports counts from the raw records through the final sample. The checks verify that the row count matches the exclusion rule and that no identifiers are missing. Check the direction and response scale of the items before reusing the reverse-scoring procedure.</p>
+<p><strong>Execution and output</strong></p>
+<p>Run the chunk to create <code>final_analysis_data</code>, save <code>Data/AnalysisData/whoqol_analysis.csv</code>, and display and export the sample-selection summary to <code>Output/Results/Tables/tbl-analysis-sample-summary.csv</code>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Retain eligible respondents and reverse-score the negative items.</span></span>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Retain eligible respondents and reverse-score the negative items.</span></span>
 <span><span class="va">final_analysis_data</span> <span class="op">&lt;-</span> <span class="va">screened_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="va">exclude</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="va">ID</span>, <span class="fu">all_of</span><span class="op">(</span><span class="va">scale_items</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -959,8 +958,8 @@ Tabela&nbsp;5.3: Trajetória da amostra durante o pré-processamento.
 <span></span>
 <span><span class="co"># Summarize the sample size at each preprocessing stage.</span></span>
 <span><span class="va">sample_summary</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span></span>
-<span>  Etapa <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Banco bruto"</span>, <span class="st">"Dropouts removidos"</span>, <span class="st">"Elegíveis aos obstáculos"</span>,</span>
-<span>            <span class="st">"Excluídos por pelo menos um obstáculo"</span>, <span class="st">"Amostra analítica final"</span><span class="op">)</span>,</span>
+<span>  Stage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Raw records"</span>, <span class="st">"Incomplete records removed"</span>, <span class="st">"Eligible for screening"</span>,</span>
+<span>            <span class="st">"Excluded after failing at least one hurdle"</span>, <span class="st">"Final analysis sample"</span><span class="op">)</span>,</span>
 <span>  N <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">raw_data</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">prepared_data</span><span class="op">$</span><span class="va">dropout</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">indicator_data</span><span class="op">)</span>,</span>
 <span>        <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">intermediate_data</span><span class="op">$</span><span class="va">exclude</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">final_analysis_data</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -986,38 +985,38 @@ Tabela&nbsp;5.3: Trajetória da amostra durante o pré-processamento.
 <span><span class="fu">write_csv2</span><span class="op">(</span></span>
 <span>  <span class="va">sample_summary</span>,</span>
 <span>  <span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"Output"</span>, <span class="st">"Results"</span>, <span class="st">"Tables"</span>, <span class="st">"tbl-analysis-sample-summary.csv"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
 </section></section><section id="sec-cier-description" class="level2" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="sec-cier-description">
-<span class="header-section-number">5.3</span> Descrição dos itens</h2>
-<p>Com a amostra de análise delimitada, a etapa seguinte consistiu em avaliar o comportamento empírico dos itens que integram o modelo de AFC. Essa inspeção preliminar verifica o volume de respostas disponíveis, a tendência central, a dispersão e o formato das distribuições, fornecendo subsídios diretos para a escolha do estimador psicométrico. Em termos gerais, os itens apresentaram médias superiores ao ponto médio da escala e variabilidade adequada para capturar as diferenças individuais. A proporção de dados ausentes variou discretamente entre os itens, mantendo-se em níveis residuais e justificando a retenção dos participantes mediante tratamento por FIML. A <a href="#tbl-item-description" class="quarto-xref">Tabela&nbsp;<span>5.4</span></a> sintetiza essas estatísticas.</p>
+<span class="header-section-number">5.3</span> Item description</h2>
+<p>After defining the analysis sample, we examined the items in the CFA model. This preliminary inspection covers the number of available responses, central tendency, dispersion, and distribution shape. These features inform the choice of estimator. Item means were generally above the scale midpoint, and the items showed enough variation to capture individual differences. The proportion of missing responses varied slightly across items but remained low, which supported retaining participants and handling missingness with FIML. The <a href="#tbl-item-description" class="quarto-xref">Table&nbsp;<span>5.4</span></a> reports these statistics.</p>
 <div class="cell">
 <div id="tbl-item-description" class="cell quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-item-description-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.4: Estatísticas descritivas dos itens utilizados na AFC.
+Table&nbsp;5.4: Descriptive statistics for the CFA items.
 </figcaption><div aria-describedby="tbl-item-description-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 7%">
-<col style="width: 26%">
+<col style="width: 22%">
 <col style="width: 8%">
-<col style="width: 20%">
-<col style="width: 16%">
-<col style="width: 11%">
+<col style="width: 27%">
+<col style="width: 12%">
+<col style="width: 12%">
 <col style="width: 8%">
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Item</th>
-<th style="text-align: right;">Respostas válidas</th>
-<th style="text-align: right;">Média</th>
-<th style="text-align: right;">Desvio-padrão</th>
-<th style="text-align: right;">Assimetria</th>
-<th style="text-align: right;">Curtose</th>
+<th style="text-align: right;">Valid responses</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Standard deviation</th>
+<th style="text-align: right;">Skewness</th>
+<th style="text-align: right;">Kurtosis</th>
 <th style="text-align: right;">VIF</th>
 </tr></thead>
 <tbody>
@@ -1244,29 +1243,29 @@ Tabela&nbsp;5.4: Estatísticas descritivas dos itens utilizados na AFC.
 </figure>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="Racional da @tbl-item-description">
+<div class="callout callout-style-default callout-note callout-titled" title="Rationale for @tbl-item-description">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Racional da <a href="#tbl-item-description" class="quarto-xref">Tabela&nbsp;<span>5.4</span></a>
+<span class="screen-reader-only">Note</span>Rationale for <a href="#tbl-item-description" class="quarto-xref">Table&nbsp;<span>5.4</span></a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Finalidade</strong></p>
-<p>Descrever os indicadores da AFC e reunir o diagnóstico de colinearidade na mesma tabela.</p>
-<p><strong>Preparação</strong></p>
-<p>Utiliza-se <code>final_analysis_data</code>, já submetida à triagem e à recodificação. Os indicadores da análise compreendem os itens Q3 a Q26.</p>
-<p><strong>Procedimento</strong></p>
-<p>O bloco cria <code>item_data</code> e calcula contagem de respostas válidas, média, desvio-padrão, assimetria e curtose. Uma regressão auxiliar usa os itens como preditores e <code>ID</code> como variável dependente apenas para extrair os respectivos VIFs: esse diagnóstico decorre exclusivamente das inter-relações lineares entre os preditores.</p>
-<p>As estatísticas descritivas e os VIFs são combinados pelo rótulo do item em <code>item_description</code>. A gravação preserva os valores originais; a exibição arredonda os dados para três casas decimais.</p>
-<p><strong>Execução e resultado</strong></p>
-<p>Execute o bloco para criar <code>item_data</code>, apresentar a tabela e salvar <code>tbl-item-description.csv</code> em <code>Output/Results/Tables</code>. O objeto <code>item_data</code> também será utilizado no gráfico subsequente.</p>
+<p><strong>Purpose</strong></p>
+<p>Describe the CFA indicators and report the collinearity diagnostics in the same table.</p>
+<p><strong>Preparation</strong></p>
+<p>Use <code>final_analysis_data</code> after screening and reverse-scoring. The indicators in the analysis are items Q3 through Q26.</p>
+<p><strong>Procedure</strong></p>
+<p>The chunk creates <code>item_data</code> and calculates the number of valid responses, mean, standard deviation, skewness, and kurtosis. An auxiliary regression uses the items as predictors and <code>ID</code> as the dependent variable solely to obtain the variance inflation factors (VIFs), which depend only on the linear relationships among the predictors.</p>
+<p>The chunk joins the descriptive statistics and VIFs by item label in <code>item_description</code>. The export retains full precision, and the displayed table rounds values to three decimal places.</p>
+<p><strong>Execution and output</strong></p>
+<p>Run the chunk to create <code>item_data</code>, display the table, and save <code>tbl-item-description.csv</code> in <code>Output/Results/Tables</code>. The next plot also uses <code>item_data</code>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Identify the indicators used in the factor analysis.</span></span>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Identify the indicators used in the factor analysis.</span></span>
 <span><span class="va">analysis_items</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"Q"</span>, <span class="fl">3</span><span class="op">:</span><span class="fl">26</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Select the analysis items.</span></span>
@@ -1285,8 +1284,8 @@ Tabela&nbsp;5.4: Estatísticas descritivas dos itens utilizados na AFC.
 <span><span class="va">item_description</span> <span class="op">&lt;-</span> <span class="fu">psych</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/describe.html">describe</a></span><span class="op">(</span><span class="va">item_data</span>, fast <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">rownames_to_column</span><span class="op">(</span><span class="st">"Item"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">as_tibble</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">transmute</span><span class="op">(</span></span>
-<span>    <span class="va">Item</span>, `Respostas válidas` <span class="op">=</span> <span class="va">n</span>, Média <span class="op">=</span> <span class="va">mean</span>, `Desvio-padrão` <span class="op">=</span> <span class="va">sd</span>,</span>
-<span>    Assimetria <span class="op">=</span> <span class="va">skew</span>, Curtose <span class="op">=</span> <span class="va">kurtosis</span></span>
+<span>    <span class="va">Item</span>, `Valid responses` <span class="op">=</span> <span class="va">n</span>, Mean <span class="op">=</span> <span class="va">mean</span>, `Standard deviation` <span class="op">=</span> <span class="va">sd</span>,</span>
+<span>    Skewness <span class="op">=</span> <span class="va">skew</span>, Kurtosis <span class="op">=</span> <span class="va">kurtosis</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Combine item descriptions and collinearity diagnostics.</span></span>
@@ -1300,50 +1299,50 @@ Tabela&nbsp;5.4: Estatísticas descritivas dos itens utilizados na AFC.
 <span></span>
 <span><span class="co"># Present the item statistics with three decimal places.</span></span>
 <span><span class="va">item_description</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="fu">where</span><span class="op">(</span><span class="va">is.numeric</span><span class="op">)</span>, <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">.x</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>A <a href="#tbl-item-description" class="quarto-xref">Tabela&nbsp;<span>5.4</span></a> permite também avaliar a distribuição dos itens. Observa-se assimetria predominantemente negativa, sobretudo nos itens com maior concentração nas categorias superiores, ao passo que determinados itens exibem coeficientes de curtose mais elevados. Esses achados são compatíveis com o padrão característico de respostas em escalas Likert, nas quais a amplitude discreta de categorias e a assimetria das respostas produzem afastamentos em relação à normalidade multivariada. Por essa razão, a estimação subsequente requer procedimentos dotados de correções robustas para os erros-padrão e para as estatísticas de teste <span class="citation" data-cites="li2016cfa li2016sem">(<a href="references.html#ref-li2016cfa" role="doc-biblioref">Li, 2016a</a>, <a href="references.html#ref-li2016sem" role="doc-biblioref">2016b</a>)</span>.</p>
-<p>A presença de dados ausentes residuais em determinados itens igualmente orienta a escolha metodológica. Como os participantes não foram descartados por omissões pontuais, a análise preserva a integralidade das informações observadas ao empregar o procedimento FIML <span class="citation" data-cites="lai2021missing lei2020">(<a href="references.html#ref-lai2021missing" role="doc-biblioref">Lai, 2021</a>; <a href="references.html#ref-lei2020" role="doc-biblioref">Lei &amp; Shiverdecker, 2020</a>)</span>. Dessa forma, as respostas disponíveis de cada participante contribuem para a função de verossimilhança sem necessidade de exclusão <em>listwise</em>.</p>
-<p>Os valores de VIF complementam a inspeção univariada ao rastrear eventuais redundâncias lineares severas entre os indicadores. Todas as estimativas situaram-se confortavelmente abaixo do ponto de corte de 5 <span class="citation" data-cites="kyriazos2023">(<a href="references.html#ref-kyriazos2023" role="doc-biblioref">Kyriazos &amp; Poga, 2023</a>)</span>, assegurando a ausência de multicolinearidade crítica entre os itens da AFC e garantindo a estabilidade numérica na inversão das matrizes de covariâncias e de informação.</p>
-<p>Como exemplo, a <a href="#fig-likert-social" class="quarto-xref">Figura&nbsp;<span>5.1</span></a> ilustra a distribuição empírica das respostas nos itens do construto Relações Sociais. O gráfico evidencia simultaneamente a concentração das marcações, a baixa frequência nas categorias inferiores e a assimetria de cada indicador. Observa-se maior adensamento nas categorias 4 e 5 da escala, padrão plenamente condizente com as médias elevadas reportadas na <a href="#tbl-item-description" class="quarto-xref">Tabela&nbsp;<span>5.4</span></a>.</p>
+<p>The <a href="#tbl-item-description" class="quarto-xref">Table&nbsp;<span>5.4</span></a> also shows how the item distributions vary. Skewness was predominantly negative, especially for items with responses concentrated in the upper categories. Some items had higher kurtosis coefficients. These findings are consistent with typical Likert-scale responses, for which a discrete set of categories and asymmetric responses can produce departures from multivariate normality. The subsequent estimation therefore requires robust corrections to standard errors and test statistics <span class="citation" data-cites="li2016cfa li2016sem">(<a href="references.html#ref-li2016cfa" role="doc-biblioref">Li, 2016a</a>, <a href="references.html#ref-li2016sem" role="doc-biblioref">2016b</a>)</span>.</p>
+<p>The small proportion of missing responses on some items also informed the choice of method. We retained participants with occasional missing responses and used FIML to preserve the observed information <span class="citation" data-cites="lai2021missing lei2020">(<a href="references.html#ref-lai2021missing" role="doc-biblioref">Lai, 2021</a>; <a href="references.html#ref-lei2020" role="doc-biblioref">Lei &amp; Shiverdecker, 2020</a>)</span>. Each participant’s available responses contribute to the likelihood without listwise deletion.</p>
+<p>The VIFs supplement the univariate inspection by checking for severe linear redundancy among indicators. All VIFs were well below the cutoff of 5 <span class="citation" data-cites="kyriazos2023">(<a href="references.html#ref-kyriazos2023" role="doc-biblioref">Kyriazos &amp; Poga, 2023</a>)</span>, indicating no severe multicollinearity among the CFA items and supporting stable inversion of the covariance and information matrices.</p>
+<p>The <a href="#fig-likert-social" class="quarto-xref">Figure&nbsp;<span>5.1</span></a> illustrates the empirical response distributions for the Social Relationships domain. It shows where responses cluster, how rarely respondents selected the lower categories, and how each distribution is skewed. Responses clustered in categories 4 and 5, consistent with the high means reported in <a href="#tbl-item-description" class="quarto-xref">Table&nbsp;<span>5.4</span></a>.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-likert-social" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Barras horizontais divergentes e centralizadas mostrando as respostas aos itens Q20, Q21 e Q22.">
+<div id="fig-likert-social" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Centered diverging horizontal bars show responses to items Q20, Q21, and Q22.">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-likert-social-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="05_preprocessing_files/figure-html/fig-likert-social-1.png" class="img-fluid figure-img" alt="Barras horizontais divergentes e centralizadas mostrando as respostas aos itens Q20, Q21 e Q22." width="768">
+<img src="05_preprocessing_files/figure-html/fig-likert-social-1.png" class="img-fluid figure-img" alt="Centered diverging horizontal bars show responses to items Q20, Q21, and Q22." width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-likert-social-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5.1: Distribuição das categorias de resposta Likert no construto Relações sociais.
+Figure&nbsp;5.1: Distribution of Likert response categories in the Social Relationships domain.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="Racional da @fig-likert-social">
+<div class="callout callout-style-default callout-note callout-titled" title="Rationale for @fig-likert-social">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Racional da <a href="#fig-likert-social" class="quarto-xref">Figura&nbsp;<span>5.1</span></a>
+<span class="screen-reader-only">Note</span>Rationale for <a href="#fig-likert-social" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Finalidade</strong></p>
-<p>Visualizar as frequências das categorias de resposta nos três itens de Relações sociais.</p>
-<p><strong>Preparação</strong></p>
-<p>Utiliza-se <code>item_data</code>, criada na descrição dos indicadores, selecionando-se os itens Q20, Q21 e Q22.</p>
-<p><strong>Procedimento</strong></p>
-<p>As respostas são convertidas em fatores ordenados com cinco níveis possíveis, preservando também categorias sem observações. O argumento <code>nlevels = 5</code> mantém essa estrutura na preparação com <code>likert()</code>. O desenho com <code>centered = TRUE</code> organiza barras divergentes em torno do ponto central. A apresentação mantém as cores padrão e acrescenta título e rótulos básicos.</p>
-<p><strong>Execução e resultado</strong></p>
-<p>Execute o bloco para criar e apresentar <code>social_plot</code> e salvar <code>fig-likert-social.png</code> em <code>Output/Results/Figures</code>.</p>
+<p><strong>Purpose</strong></p>
+<p>Plot the response category frequencies for the three Social Relationships items.</p>
+<p><strong>Preparation</strong></p>
+<p>Use <code>item_data</code> from the item description and select items Q20, Q21, and Q22.</p>
+<p><strong>Procedure</strong></p>
+<p>The chunk converts responses to ordered factors with five possible levels and retains categories with no observations. The argument <code>nlevels = 5</code> preserves these levels in <code>likert()</code>. The argument <code>centered = TRUE</code> produces diverging bars around the midpoint. The plot uses the default colors and adds a title and labels.</p>
+<p><strong>Execution and output</strong></p>
+<p>Run the chunk to create and display <code>social_plot</code> and save <code>fig-likert-social.png</code> in <code>Output/Results/Figures</code>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Prepare the social-domain items as five-category factors.</span></span>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Prepare the social-domain items as five-category factors.</span></span>
 <span><span class="va">social_items</span> <span class="op">&lt;-</span> <span class="va">item_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="va">Q20</span><span class="op">:</span><span class="va">Q22</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="fu">everything</span><span class="op">(</span><span class="op">)</span>, <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span></span>
@@ -1357,8 +1356,8 @@ Figura&nbsp;5.1: Distribuição das categorias de resposta Likert no construto R
 <span>  centered <span class="op">=</span> <span class="cn">TRUE</span>, include.center <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  legend.position <span class="op">=</span> <span class="st">"bottom"</span></span>
 <span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggtitle</span><span class="op">(</span><span class="st">"Relações sociais"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Item"</span>, y <span class="op">=</span> <span class="st">"Percentual"</span>, fill <span class="op">=</span> <span class="st">"Resposta"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggtitle</span><span class="op">(</span><span class="st">"Social Relationships"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Item"</span>, y <span class="op">=</span> <span class="st">"Percentage"</span>, fill <span class="op">=</span> <span class="st">"Response"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">theme_minimal</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">theme</span><span class="op">(</span>plot.title <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>hjust <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span>, legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"Output"</span>, <span class="st">"Results"</span>, <span class="st">"Figures"</span><span class="op">)</span>,</span>
@@ -1367,7 +1366,7 @@ Figura&nbsp;5.1: Distribuição das categorias de resposta Likert no construto R
 <span>  <span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"Output"</span>, <span class="st">"Results"</span>, <span class="st">"Figures"</span>, <span class="st">"fig-likert-social.png"</span><span class="op">)</span>,</span>
 <span>  plot <span class="op">=</span> <span class="va">social_plot</span>, width <span class="op">=</span> <span class="fl">8</span>, height <span class="op">=</span> <span class="fl">4.5</span>, dpi <span class="op">=</span> <span class="fl">300</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">social_plot</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">social_plot</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -1383,19 +1382,19 @@ Arthur, W., Hagen, E., &amp; George, F. (2021). The <span>Lazy</span> or <span>D
 Biemann, T., Koch-Bayram, I. F., Meier-Barthold, M., &amp; Aguinis, H. (2025). Using <span>Markov Chains</span> to <span>Detect Careless Responding</span> in <span>Survey Research</span>. <em>Organ. Res. Methods</em>, <em>28</em>(4), 543–568. <a href="https://doi.org/10.1177/10944281251334778">https://doi.org/10.1177/10944281251334778</a>
 </div>
 <div id="ref-chauliac2023" class="csl-entry" role="listitem">
-Chauliac, M., Willems, J., Gijbels, D., &amp; Donche, V. (2023). The Prevalence of Careless Response Behaviour and Its Consequences on Data Quality in Self-Report Questionnaires on Student Learning. <em>Front. Educ.</em>, <em>8</em>. <a href="https://doi.org/10.3389/feduc.2023.1197324">https://doi.org/10.3389/feduc.2023.1197324</a>
+Chauliac, M., Willems, J., Gijbels, D., &amp; Donche, V. (2023). The prevalence of careless response behaviour and its consequences on data quality in self-report questionnaires on student learning. <em>Front. Educ.</em>, <em>8</em>. <a href="https://doi.org/10.3389/feduc.2023.1197324">https://doi.org/10.3389/feduc.2023.1197324</a>
 </div>
 <div id="ref-curran2016" class="csl-entry" role="listitem">
-Curran, P. G. (2016). Methods for the Detection of Carelessly Invalid Responses in Survey Data. <em>J. Exp. Soc. Psychol.</em>, <em>66</em>, 4–19. <a href="https://doi.org/10.1016/j.jesp.2015.07.006">https://doi.org/10.1016/j.jesp.2015.07.006</a>
+Curran, P. G. (2016). Methods for the detection of carelessly invalid responses in survey data. <em>J. Exp. Soc. Psychol.</em>, <em>66</em>, 4–19. <a href="https://doi.org/10.1016/j.jesp.2015.07.006">https://doi.org/10.1016/j.jesp.2015.07.006</a>
 </div>
 <div id="ref-desimone2015" class="csl-entry" role="listitem">
-DeSimone, J. A., Harms, P. D., &amp; DeSimone, A. J. (2015). Best Practice Recommendations for Data Screening. <em>J. Organ. Behav.</em>, <em>36</em>(2), 171–181. <a href="https://doi.org/10.1002/job.1962">https://doi.org/10.1002/job.1962</a>
+DeSimone, J. A., Harms, P. D., &amp; DeSimone, A. J. (2015). Best practice recommendations for data screening. <em>J. Organ. Behav.</em>, <em>36</em>(2), 171–181. <a href="https://doi.org/10.1002/job.1962">https://doi.org/10.1002/job.1962</a>
 </div>
 <div id="ref-dunn2018a" class="csl-entry" role="listitem">
-Dunn, A. M., Heggestad, E. D., Shanock, L. R., &amp; Theilgard, N. (2018). Intra-Individual <span>Response Variability</span> as an <span>Indicator</span> of <span>Insufficient Effort Responding</span>: <span>Comparison</span> to <span>Other Indicators</span> and <span>Relationships</span> with <span>Individual Differences</span>. <em>J. Bus. Psychol.</em>, <em>33</em>(1), 105–121. <a href="https://doi.org/10.1007/s10869-016-9479-0">https://doi.org/10.1007/s10869-016-9479-0</a>
+Dunn, A. M., Heggestad, E. D., Shanock, L. R., &amp; Theilgard, N. (2018). Intra-individual <span>Response Variability</span> as an <span>Indicator</span> of <span>Insufficient Effort Responding</span>: <span>Comparison</span> to <span>Other Indicators</span> and <span>Relationships</span> with <span>Individual Differences</span>. <em>J. Bus. Psychol.</em>, <em>33</em>(1), 105–121. <a href="https://doi.org/10.1007/s10869-016-9479-0">https://doi.org/10.1007/s10869-016-9479-0</a>
 </div>
 <div id="ref-goldammer2020" class="csl-entry" role="listitem">
-Goldammer, P., Annen, H., Stöckli, P. L., &amp; Jonas, K. (2020). Careless Responding in Questionnaire Measures: <span>Detection</span>, Impact, and Remedies. <em>Leadersh. Q.</em>, <em>31</em>(4), 101384. <a href="https://doi.org/10.1016/j.leaqua.2020.101384">https://doi.org/10.1016/j.leaqua.2020.101384</a>
+Goldammer, P., Annen, H., Stöckli, P. L., &amp; Jonas, K. (2020). Careless responding in questionnaire measures: <span>Detection</span>, impact, and remedies. <em>Leadersh. Q.</em>, <em>31</em>(4), 101384. <a href="https://doi.org/10.1016/j.leaqua.2020.101384">https://doi.org/10.1016/j.leaqua.2020.101384</a>
 </div>
 <div id="ref-hong2020" class="csl-entry" role="listitem">
 Hong, M., Steedle, J. T., &amp; Cheng, Y. (2020). Methods of <span>Detecting Insufficient Effort Responding</span>: <span>Comparisons</span> and <span>Practical Recommendations</span>. <em>Educ. Psychol. Meas.</em>, <em>80</em>(2), 312–345. <a href="https://doi.org/10.1177/0013164419865316">https://doi.org/10.1177/0013164419865316</a>
@@ -1410,19 +1409,19 @@ Lai, K. (2021). Using <span>Information Criteria Under Missing Data</span>: <spa
 Lei, P.-W., &amp; Shiverdecker, L. K. (2020). Performance of <span>Estimators</span> for <span>Confirmatory Factor Analysis</span> of <span>Ordinal Variables</span> with <span>Missing Data</span>. <em>Structural Equation Modeling: A Multidisciplinary Journal</em>, <em>27</em>(4), 584–601. <a href="https://doi.org/10.1080/10705511.2019.1680292">https://doi.org/10.1080/10705511.2019.1680292</a>
 </div>
 <div id="ref-li2016cfa" class="csl-entry" role="listitem">
-Li, C. H. (2016a). Confirmatory Factor Analysis with Ordinal Data: <span>Comparing</span> Robust Maximum Likelihood and Diagonally Weighted Least Squares. <em>Behavior Research Methods</em>, <em>48</em>(3), 936–949. <a href="https://doi.org/10.3758/s13428-015-0619-7">https://doi.org/10.3758/s13428-015-0619-7</a>
+Li, C. H. (2016a). Confirmatory factor analysis with ordinal data: <span>Comparing</span> robust maximum likelihood and diagonally weighted least squares. <em>Behavior Research Methods</em>, <em>48</em>(3), 936–949. <a href="https://doi.org/10.3758/s13428-015-0619-7">https://doi.org/10.3758/s13428-015-0619-7</a>
 </div>
 <div id="ref-li2016sem" class="csl-entry" role="listitem">
-Li, C. H. (2016b). The Performance of <span>ML</span>, <span>DWLS</span>, and <span>ULS</span> Estimation with Robust Corrections in Structural Equation Models with Ordinal Variables. <em>Psychological Methods</em>, <em>21</em>(3), 369–387. <a href="https://doi.org/10.1037/met0000093">https://doi.org/10.1037/met0000093</a>
+Li, C. H. (2016b). The performance of <span>ML</span>, <span>DWLS</span>, and <span>ULS</span> estimation with robust corrections in structural equation models with ordinal variables. <em>Psychological Methods</em>, <em>21</em>(3), 369–387. <a href="https://doi.org/10.1037/met0000093">https://doi.org/10.1037/met0000093</a>
 </div>
 <div id="ref-meade2012" class="csl-entry" role="listitem">
-Meade, A. W., &amp; Craig, S. B. (2012). Identifying Careless Responses in Survey Data. <em>Psychol. Methods</em>, <em>17</em>(3), 437–455. <a href="https://doi.org/10.1037/a0028085">https://doi.org/10.1037/a0028085</a>
+Meade, A. W., &amp; Craig, S. B. (2012). Identifying careless responses in survey data. <em>Psychol. Methods</em>, <em>17</em>(3), 437–455. <a href="https://doi.org/10.1037/a0028085">https://doi.org/10.1037/a0028085</a>
 </div>
 <div id="ref-rogers2022" class="csl-entry" role="listitem">
-Rogers, P. (2022). Best <span>Practices</span> for <span>Your Exploratory Factor Analysis</span>: <span>A Factor Tutorial</span>. <em>Revista de Administra<span class="nocase">ç</span><span class="nocase">ã</span>o Contempor<span class="nocase">â</span>nea</em>, <em>26</em>(6). <a href="https://doi.org/10.1590/1982-7849rac2022210085.en">https://doi.org/10.1590/1982-7849rac2022210085.en</a>
+Rogers, P. (2022). Best <span>Practices</span> for <span>Your Exploratory Factor Analysis</span>: <span>A Factor Tutorial</span>. <em>Revista de Administra<span>ç</span><span>ã</span>o Contempor<span>â</span>nea</em>, <em>26</em>(6). <a href="https://doi.org/10.1590/1982-7849rac2022210085.en">https://doi.org/10.1590/1982-7849rac2022210085.en</a>
 </div>
 <div id="ref-rogers2024c" class="csl-entry" role="listitem">
-Rogers, P. (2024). Best Practices for Your Confirmatory Factor Analysis: <span>A JASP</span> and Lavaan Tutorial. <em>Behavior Research Methods</em>. <a href="https://doi.org/10.3758/s13428-024-02375-7">https://doi.org/10.3758/s13428-024-02375-7</a>
+Rogers, P. (2024). Best practices for your confirmatory factor analysis: <span>A JASP</span> and lavaan tutorial. <em>Behavior Research Methods</em>. <a href="https://doi.org/10.3758/s13428-024-02375-7">https://doi.org/10.3758/s13428-024-02375-7</a>
 </div>
 <div id="ref-steedle2018" class="csl-entry" role="listitem">
 Steedle, J. (2018). <em>Detecting <span>Inattentive Responding</span> on a <span>Psychosocial Measure</span> of <span>College Readiness</span></em>. ACT.org.
@@ -1472,12 +1471,12 @@ Ward, M. K., &amp; Meade, A. W. (2023). Dealing with <span>Careless Responding</
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copiada");
+      button.setAttribute("title", "Copied!");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copiada");
+        button.setAttribute("data-bs-title", "Copied!");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1852,26 +1851,26 @@ Ward, M. K., &amp; Meade, A. W. (2023). Dealing with <span>Careless Responding</
     }
   });
   </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
-      <a href="../Article/04_pa.html" class="pagination-link" aria-label="Análise de poder">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Análise de poder</span></span>
+      <a href="../Article/04_pa.html" class="pagination-link" aria-label="Power analysis">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Power analysis</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../Article/06_estimation.html" class="pagination-link" aria-label="Processo de estimação">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Processo de estimação</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../Article/06_estimation.html" class="pagination-link" aria-label="Model estimation">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Model estimation</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
-<p><a href="https://www.phdpablo.com">por Pablo Rogers</a></p>
+<p><a href="https://www.phdpablo.com">by Pablo Rogers</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Este artigo foi desenvolvido com <a href="https://quarto.org/">Quarto</a></p>
+<p>This article was developed with <a href="https://quarto.org/">Quarto</a></p>
 </div>
   </div>
 </footer>
