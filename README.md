@@ -220,6 +220,17 @@ The repository must be hosted on GitHub, with authentication and push access con
 
 The command renders and pushes the published output to `gh-pages`. Publishing is separate from committing the source files. [Quarto instructions for GitHub Pages](https://quarto.org/docs/publishing/github-pages.html)
 
+## Declaration of generative AI use
+
+The authors used generative artificial intelligence tools to develop the repository for the confirmatory factor analysis tutorial and its accompanying manuscript. They used these tools for the following purposes.
+
+- **Repository documentation.** Drafting, organizing, and reviewing `README.md` files and instructions for running and reproducing the analyses.
+- **Programming and computational analysis.** Writing, refactoring, and debugging R scripts and functions, including executable code chunks in Quarto documents (`.qmd`).
+- **Software engineering and publishing.** Setting up and troubleshooting the computational environment, including managing dependencies with `renv` and configuring Docker containers. The tools also assisted with configuring Quarto rendering and adjusting the HTML and CSS of the online tutorial.
+- **Editing and translation.** Reviewing the language and style of the Portuguese manuscript and translating it into academic English.
+
+The authors supervised the AI-assisted work, reviewed the resulting text, code, and configuration files, and verified the analysis results. The authors designed the tutorial, made the methodological decisions, interpreted the results, and take responsibility for the integrity and final content of the repository and manuscript.
+
 ## Citation
 
 The English preprint citation, DOI, and BibTeX entry will be added after publication. To identify the computational version used, record the repository commit and, where applicable, the Docker image reference.
