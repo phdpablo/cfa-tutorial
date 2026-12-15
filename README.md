@@ -6,7 +6,7 @@
 
 Pablo Rogers e Sérgio Murilo Georgeto
 
-**English** · [Repository](https://github.com/phdpablo/cfa-tutorial/tree/en_version) · [Article (HTML)](https://phdpablo.github.io/cfa-tutorial/) · [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) · Artigo no SciELO Preprints (pendente)
+**English** · [Repository](https://github.com/phdpablo/cfa-tutorial/tree/en_version) · [Article (HTML)](https://phdpablo.github.io/cfa-tutorial/) · SciELO Preprints article (pending)
 
 > Rogers, P., & Georgeto, S. M. (2026). *Planejamento e avaliação de modelos de análise fatorial confirmatória: Um tutorial reprodutível com R e Quarto* [Preprint]. SciELO Preprints. [https://doi.org/10.1590/SciELOPreprints.18867](https://doi.org/10.1590/SciELOPreprints.18867).
 
@@ -75,6 +75,8 @@ cfa-tutorial/
 ```
 
 O repositório mantém `index.qmd` na raiz como página inicial. Os demais documentos estão em `Article/`. A árvore acima apresenta os arquivos-fonte e as pastas disponibilizados no repositório.
+
+A pasta `pt/` em `main` e `en_version` contém a renderização em português e os arquivos estáticos usados no GitHub Pages. As fontes em português estão neste ramo.
 
 
 ## Início rápido
