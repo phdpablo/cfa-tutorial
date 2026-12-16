@@ -2,11 +2,11 @@
 
 *Um tutorial reprodutível com R e Quarto*
 
-[![Preprint no SciELO Preprints](https://img.shields.io/badge/Preprint-SciELO%20Preprints-blue)](https://doi.org/10.1590/SciELOPreprints.18867) [![Protocolo TIER 4.0](https://img.shields.io/badge/Protocolo%20TIER-4.0-green)](https://www.projecttier.org/tier-protocol/protocol-4-0/) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Artigo-blue)](https://phdpablo.github.io/cfa-tutorial/) [![Licença](https://img.shields.io/badge/Licen%C3%A7a-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/) [![R](https://img.shields.io/badge/R-4.5.2-orange)](https://www.r-project.org/) [![Quarto](https://img.shields.io/badge/Quarto-1.9.37-orange)](https://quarto.org/) [![Docker](https://img.shields.io/badge/Docker-Compose-orange)](docker/README.md) [![renv](https://img.shields.io/badge/renv-1.2.4-orange)](https://rstudio.github.io/renv/)
+[![Preprint no SciELO Preprints](https://img.shields.io/badge/Preprint-SciELO%20Preprints-blue)](https://doi.org/10.1590/SciELOPreprints.18867) [![Protocolo TIER 4.0](https://img.shields.io/badge/Protocolo%20TIER-4.0-green)](https://www.projecttier.org/tier-protocol/protocol-4-0/) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Artigo-blue)](https://phdpablo.github.io/cfa-tutorial/pt/index.html) [![Licença](https://img.shields.io/badge/Licen%C3%A7a-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/) [![R](https://img.shields.io/badge/R-4.5.2-orange)](https://www.r-project.org/) [![Quarto](https://img.shields.io/badge/Quarto-1.9.37-orange)](https://quarto.org/) [![Docker](https://img.shields.io/badge/Docker-Compose-orange)](docker/README.md) [![renv](https://img.shields.io/badge/renv-1.2.4-orange)](https://rstudio.github.io/renv/)
 
 Pablo Rogers e Sérgio Murilo Georgeto
 
-**English** · [Repository](https://github.com/phdpablo/cfa-tutorial/tree/en_version) · [Article (HTML)](https://phdpablo.github.io/cfa-tutorial/) · [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf)
+**English** · [Repository](https://github.com/phdpablo/cfa-tutorial/tree/en_version) · [Article (HTML)](https://phdpablo.github.io/cfa-tutorial/) · SciELO Preprints article (pending)
 
 > Rogers, P., & Georgeto, S. M. (2026). *Planejamento e avaliação de modelos de análise fatorial confirmatória: Um tutorial reprodutível com R e Quarto* [Preprint]. SciELO Preprints. [https://doi.org/10.1590/SciELOPreprints.18867](https://doi.org/10.1590/SciELOPreprints.18867).
 
@@ -40,13 +40,13 @@ O artigo-tutorial tem três objetivos:
 | Recurso | Descrição | Acesso |
 | --- | --- | --- |
 | 📄 Preprint | Artigo depositado no SciELO Preprints | [Página do preprint](https://preprints.scielo.org/index.php/scielo/preprint/view/18867) e [DOI](https://doi.org/10.1590/SciELOPreprints.18867) |
-| 🌐 Artigo | Versão disponibilizada no site | [HTML](https://phdpablo.github.io/cfa-tutorial/) e [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) |
-| 🐳 Docker | Imagem pronta para auditoria HTML/PDF | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) e [instruções](docker/README.md) |
+| 🌐 Artigo | Edição em português no GitHub Pages | [HTML](https://phdpablo.github.io/cfa-tutorial/pt/index.html) e [PDF](https://phdpablo.github.io/cfa-tutorial/pt/cfa-tutorial.pdf) |
+| 🐳 Docker | Ambiente de auditoria para HTML, PDF e Word | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) e [instruções](docker/README.md) |
 | 📝 Fontes | Resumo, seções, referências e estilo de citação | [Article/](Article/README.md) |
 | 📊 Dados e resultados | Entradas, bases derivadas, simulações e exportações | [Data/](Data/README.md) e [Output/](Output/README.md) |
 | 🔧 Código compartilhado | Modelos, helpers e persistência | [Scripts/](Scripts/README.md) |
 
-O site publicado corresponde à versão disponibilizada remotamente. Um checkout com alterações locais pode conter conteúdo posterior.
+O site reúne a edição em inglês na página inicial e a edição em português em /pt/.
 
 ## Estrutura do repositório
 
@@ -76,12 +76,14 @@ cfa-tutorial/
 
 O repositório mantém `index.qmd` na raiz como página inicial. Os demais documentos estão em `Article/`. A árvore acima apresenta os arquivos-fonte e as pastas disponibilizados no repositório.
 
+A pasta `pt/` em `main` e `en_version` contém a renderização em português e os arquivos estáticos usados no GitHub Pages. As fontes em português estão neste ramo.
+
 
 ## Início rápido
 
 ### Ler o artigo publicado
 
-Abra o [HTML](https://phdpablo.github.io/cfa-tutorial/) ou o [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf). O HTML inclui callouts com código e explicações dos procedimentos.
+Abra o [HTML](https://phdpablo.github.io/cfa-tutorial/pt/index.html) ou o [PDF](https://phdpablo.github.io/cfa-tutorial/pt/cfa-tutorial.pdf). O HTML inclui callouts com código e explicações dos procedimentos.
 
 ### Escolher o nível de reprodução
 
@@ -156,11 +158,11 @@ Em Linux/macOS, use `bash docker/audit.sh`. Veja as instruções em [docker/READ
 
 ## Ambiente Docker
 
-O ambiente CFA Tutorial usa a imagem `phdpablo/cfa-tutorial:4.5.2`, baseada em `rocker/r-ver:4.5.2`, com Quarto 1.9.37, dependências de `renv.lock` e TinyTeX com TeX Live 2026. O serviço `audit` executa a cópia do artigo incorporada à imagem e exporta HTML, PDF e recursos para `docs` no computador do usuário.
+O ambiente CFA Tutorial usa a imagem `phdpablo/cfa-tutorial:4.5.2`, baseada em `rocker/r-ver:4.5.2`, com Quarto 1.9.37, dependências de `renv.lock` e TinyTeX com TeX Live 2026. O serviço `audit` copia o checkout local para uma pasta isolada no contêiner, renderiza o artigo e exporta HTML, PDF, Word e os recursos para `docs/`.
 
 Os lançadores reutilizam a imagem local ou baixam `phdpablo/cfa-tutorial:4.5.2` do [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) quando ela está ausente. Ao encerrar, o container é removido e a imagem permanece no computador. A construção pelo Dockerfile é uma alternativa separada, documentada em [docker/README.md](docker/README.md). O uso do ARTE 2.0 neste projeto concentra-se na auditoria: o serviço executa a renderização, verifica os produtos e encerra.
 
-Os arquivos locais do artigo não são montados no container. A revisão incorporada à imagem determina o conteúdo auditado; alterações posteriores nos QMDs ou READMEs locais só passam a integrar a imagem após nova construção. `docs/audit-summary.txt` registra a execução e `docs/audit-inputs.sha256` identifica os insumos conferidos.
+O audit usa os arquivos do checkout onde está o lançador, incluindo alterações locais. `docs/audit-summary.txt` registra a execução e `docs/audit-inputs.sha256` identifica os insumos conferidos.
 
 ## Escopo de reprodução e versões
 
@@ -217,7 +219,7 @@ Os helpers são documentados junto ao código em [helpers.R](Scripts/DataAppendi
 
 ## Ambientes alternativos e publicação
 
-O [Docker](docker/README.md) permite executar a imagem pronta ou construí-la a partir do checkout selecionado. Os arquivos incorporados à imagem determinam a revisão auditada; alterações posteriores nas fontes locais exigem atualizar a imagem.
+Use a imagem publicada ou construa o ambiente localmente. Execute o audit no checkout que deseja renderizar. Veja as [instruções do Docker](docker/README.md).
 
 Para publicar o artigo no GitHub Pages a partir do branch de fontes, utilize:
 
