@@ -41,7 +41,7 @@ O artigo-tutorial tem três objetivos:
 | --- | --- | --- |
 | 📄 Preprint | Artigo depositado no SciELO Preprints | [Página do preprint](https://preprints.scielo.org/index.php/scielo/preprint/view/18867) e [DOI](https://doi.org/10.1590/SciELOPreprints.18867) |
 | 🌐 Artigo | Edição em português no GitHub Pages | [HTML](https://phdpablo.github.io/cfa-tutorial/pt/index.html) e [PDF](https://phdpablo.github.io/cfa-tutorial/pt/cfa-tutorial.pdf) |
-| 🐳 Docker | Imagem pronta para auditoria HTML/PDF | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) e [instruções](docker/README.md) |
+| 🐳 Docker | Ambiente de auditoria para HTML, PDF e Word | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) e [instruções](docker/README.md) |
 | 📝 Fontes | Resumo, seções, referências e estilo de citação | [Article/](Article/README.md) |
 | 📊 Dados e resultados | Entradas, bases derivadas, simulações e exportações | [Data/](Data/README.md) e [Output/](Output/README.md) |
 | 🔧 Código compartilhado | Modelos, helpers e persistência | [Scripts/](Scripts/README.md) |
@@ -158,11 +158,11 @@ Em Linux/macOS, use `bash docker/audit.sh`. Veja as instruções em [docker/READ
 
 ## Ambiente Docker
 
-O ambiente CFA Tutorial usa a imagem `phdpablo/cfa-tutorial:4.5.2`, baseada em `rocker/r-ver:4.5.2`, com Quarto 1.9.37, dependências de `renv.lock` e TinyTeX com TeX Live 2026. O serviço `audit` executa a cópia do artigo incorporada à imagem e exporta HTML, PDF e recursos para `docs` no computador do usuário.
+O ambiente CFA Tutorial usa a imagem `phdpablo/cfa-tutorial:4.5.2`, baseada em `rocker/r-ver:4.5.2`, com Quarto 1.9.37, dependências de `renv.lock` e TinyTeX com TeX Live 2026. O serviço `audit` copia o checkout local para uma pasta isolada no contêiner, renderiza o artigo e exporta HTML, PDF, Word e os recursos para `docs/`.
 
 Os lançadores reutilizam a imagem local ou baixam `phdpablo/cfa-tutorial:4.5.2` do [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) quando ela está ausente. Ao encerrar, o container é removido e a imagem permanece no computador. A construção pelo Dockerfile é uma alternativa separada, documentada em [docker/README.md](docker/README.md). O uso do ARTE 2.0 neste projeto concentra-se na auditoria: o serviço executa a renderização, verifica os produtos e encerra.
 
-Os arquivos locais do artigo não são montados no container. A revisão incorporada à imagem determina o conteúdo auditado; alterações posteriores nos QMDs ou READMEs locais só passam a integrar a imagem após nova construção. `docs/audit-summary.txt` registra a execução e `docs/audit-inputs.sha256` identifica os insumos conferidos.
+O audit usa os arquivos do checkout onde está o lançador, incluindo alterações locais. `docs/audit-summary.txt` registra a execução e `docs/audit-inputs.sha256` identifica os insumos conferidos.
 
 ## Escopo de reprodução e versões
 
@@ -219,7 +219,7 @@ Os helpers são documentados junto ao código em [helpers.R](Scripts/DataAppendi
 
 ## Ambientes alternativos e publicação
 
-O [Docker](docker/README.md) permite executar a imagem pronta ou construí-la a partir do checkout selecionado. Os arquivos incorporados à imagem determinam a revisão auditada; alterações posteriores nas fontes locais exigem atualizar a imagem.
+Use a imagem publicada ou construa o ambiente localmente. Execute o audit no checkout que deseja renderizar. Veja as [instruções do Docker](docker/README.md).
 
 Para publicar o artigo no GitHub Pages a partir do branch de fontes, utilize:
 

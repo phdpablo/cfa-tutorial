@@ -1,42 +1,12 @@
-# Git and editor metadata
-.git
-.gitignore
-.gitattributes
-.github
-ADM
-adm
-_temp
-.quarto
-_freeze
-docs
-**/*_cache
-**/*_files
-.Rproj.user
-.Rhistory
-.RData
-renv/library
-renv/staging
-renv/cache
-renv/sandbox
-renv/source
-renv/local
-renv/cellar
-renv/lock
-renv/python
-context.md
-PLAN.md
-.vscode
-.agents
-.codex
-
-# Include only the runtime audit script from the Docker tooling.
+# The build context contains only the environment inputs and audit entrypoint.
+**
+!.Rprofile
+!renv.lock
+!renv/
+renv/*
+!renv/activate.R
+!renv/settings.json
+!docker/
 docker/*
+!docker/Dockerfile
 !docker/audit-render.sh
-
-# Private environment settings and generated logs/LaTeX
-.env
-.env.*
-.Renviron
-*.log
-*.tex
-init-latex.sh
