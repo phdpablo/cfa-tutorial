@@ -22,7 +22,6 @@ resources: # https://quarto.org/docs/projects/quarto-projects.html#project-resou
   - Data/
   - Output/
   - Scripts/
-  - pt/
 execute: # https://quarto.org/docs/computations/execution-options.html
   freeze: auto # Automatically manage code execution based on changes.
   message: false # Prevent R code chunk messages from appearing in the output.
