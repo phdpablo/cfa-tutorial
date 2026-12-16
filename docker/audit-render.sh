@@ -1,8 +1,27 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /home/rstudio
 test -d /export/docs || { echo "Missing export directory: /export/docs" >&2; exit 1; }
+test -f /workspace/_quarto.yml || { echo "Missing project checkout: /workspace" >&2; exit 1; }
+
+# Stage the checkout, including local additions, without host caches or outputs.
+project_dir="$(mktemp -d /home/rstudio/audit.XXXXXXXX)"
+trap 'rm -rf -- "$project_dir"' EXIT
+tar -C /workspace \
+  --exclude='.git' --exclude='.quarto' --exclude='_freeze' \
+  --exclude='.Rproj.user' --exclude='.Rhistory' --exclude='.RData' --exclude='.Ruserdata' \
+  --exclude='.venv' --exclude='.Renviron' --exclude='.env' --exclude='.env.*' \
+  --exclude='*_cache' --exclude='./Article/*_files' \
+  --exclude='./docs' --exclude='./_book' --exclude='./_site' --exclude='./_temp' \
+  --exclude='./_springer' --exclude='./.springer' --exclude='./_quarto-springer.yml' \
+  --exclude='./ADM' --exclude='./adm' --exclude='./PLAN.md' --exclude='./context.md' \
+  --exclude='./.agents' --exclude='./.codex' --exclude='./.vscode' --exclude='./docker/cache' \
+  --exclude='./renv/library' --exclude='./renv/staging' --exclude='./renv/cache' \
+  --exclude='./renv/sandbox' --exclude='./renv/source' --exclude='./renv/python' \
+  -cf - . |
+  tar -C "$project_dir" -xf -
+chown -R rstudio:rstudio "$project_dir"
+cd "$project_dir"
 
 # Refuse to launch expensive simulations because an expected RDS is absent.
 for result in popmodel_101to400 h1model_101to400 popmodel_200 h1model_200 \
@@ -14,13 +33,14 @@ for result in popmodel_101to400 h1model_101to400 popmodel_200 h1model_200 \
 done
 
 echo "CFA Tutorial: executing the article with the eight distributed RDS files."
-echo "This run renders HTML/PDF; it does not recompute the cached simulations."
-su rstudio -c 'cd /home/rstudio && quarto render --to all --execute'
+echo "Rendering HTML, PDF and Word using the distributed simulations."
+runuser -u rstudio -- quarto render --to all --execute
 
-# Export only after both document formats have been produced successfully.
+# Export only after all three document formats have been produced successfully.
 test -s docs/index.html
 test -s docs/cfa-tutorial.pdf
-su rstudio -c 'cd /home/rstudio && Rscript -' <<'RSCRIPT'
+test -s docs/cfa-tutorial.docx
+runuser -u rstudio -- Rscript - <<'RSCRIPT'
 for (source in list.files("Article", "[.]qmd$", full.names = TRUE)) {
   lines <- readLines(source, warn = FALSE)
   labels <- grep("^(#|//)[|] label: fig-", lines, value = TRUE)
@@ -45,13 +65,14 @@ for (source in list.files("Article", "[.]qmd$", full.names = TRUE)) {
 cat("All article figures and exported images are present.\n")
 RSCRIPT
 {
-  echo "CFA Tutorial: HTML/PDF render completed successfully."
+  echo "CFA Tutorial: HTML, PDF and Word render completed successfully."
   echo "Completed (UTC): $(date -u +%FT%TZ)"
   echo "Mode: article execution with eight distributed RDS files."
   quarto --version
   Rscript --vanilla -e 'cat(R.version.string, "\n")'
 } > docs/audit-summary.txt
-sha256sum _quarto.yml renv.lock index.qmd Article/*.qmd \
+sha256sum _quarto.yml renv.lock index.qmd cover.jpg Article/*.qmd \
+  Article/word-reference.docx \
   Article/references.bib Article/apa7ed.csl \
   Scripts/DataAppendixScripts/*.R Data/IntermediateData/*.rds \
   > docs/audit-inputs.sha256

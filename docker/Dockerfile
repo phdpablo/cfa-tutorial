@@ -5,7 +5,7 @@ FROM rocker/r-ver:4.5.2
 LABEL maintainer="Pablo Rogers <pablorogers@ufu.br>" \
       org.opencontainers.image.title="CFA Tutorial" \
       version="4.5.2" \
-      description="Reproducible HTML/PDF audit of CFA Tutorial."
+      description="Runtime for reproducible HTML, PDF and Word audits of CFA Tutorial."
 
 # --- Project tools ---
 USER root
@@ -67,9 +67,6 @@ RUN quarto install chrome-headless-shell --no-prompt
 RUN browser="$(find "$HOME/.local/share/quarto" -type f -name chrome-headless-shell -print -quit)" \
     && test -n "$browser" \
     && timeout 30s "$browser" --no-sandbox --disable-gpu --dump-dom about:blank > /dev/null
-
-# --- Article inputs: no host caches, Git metadata or environment secrets ---
-COPY --chown=rstudio:rstudio . .
 
 # --- Headless audit; only compiled documents are exported to the host ---
 USER root

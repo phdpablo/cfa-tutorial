@@ -37,7 +37,7 @@ The HTML includes expandable explanations and code. The PDF presents the article
 | --- | --- | --- |
 | English preprint (SciELO Preprints) | Pending | |
 | Project website | English edition | [HTML](https://phdpablo.github.io/cfa-tutorial/) and [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) |
-| Docker | Published HTML/PDF audit image | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) and [instructions](docker/README.md) |
+| Docker | Published audit environment for HTML, PDF, and Word | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) and [instructions](docker/README.md) |
 | Article sources | Abstract, sections, references, and citation style | [Article/](Article/README.md) |
 | Data and results | Inputs, derived data, simulations, and exports | [Data/](Data/README.md) and [Output/](Output/README.md) |
 | Shared code | Models, helpers, and cached results | [Scripts/](Scripts/README.md) |
@@ -154,11 +154,11 @@ On Linux or macOS, use `bash docker/audit.sh`. See the [Docker instructions](doc
 
 ## Docker environment
 
-The CFA Tutorial uses `phdpablo/cfa-tutorial:4.5.2`, based on `rocker/r-ver:4.5.2`, with Quarto 1.9.37, the dependencies from `renv.lock`, and TinyTeX with TeX Live 2026. The `audit` service renders the article packaged in the image and exports HTML, PDF, and related resources to the host's `docs` directory.
+The CFA Tutorial uses `phdpablo/cfa-tutorial:4.5.2`, based on `rocker/r-ver:4.5.2`, with Quarto 1.9.37, the dependencies from `renv.lock`, and TinyTeX with TeX Live 2026. The `audit` service copies the current checkout into an isolated container directory and exports HTML, PDF, Word, and related resources to the host's `docs` directory.
 
 The launchers reuse a local image or pull `phdpablo/cfa-tutorial:4.5.2` from [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) if needed. The container is removed after the audit and the image remains available. Building from the Dockerfile is a separate operation described in the [Docker instructions](docker/README.md). This project uses ARTE 2.0 for a one-run audit that renders the article, checks the outputs, and exits.
 
-The Docker service renders the revision built into the image. To audit local QMD or README edits, build an image that incorporates them. `docs/audit-summary.txt` records the run and `docs/audit-inputs.sha256` identifies the checked inputs.
+The Docker service uses the sources and data in the folder containing the launcher, including local edits. `docs/audit-summary.txt` records the run and `docs/audit-inputs.sha256` identifies the checked inputs.
 
 ## Reproduction scope and versions
 
@@ -213,7 +213,7 @@ Start with the input data and metadata, model specifications in `models.R`, and 
 
 ## Alternative environments and publishing
 
-With [Docker](docker/README.md), use the published image or build one from the selected checkout. Build a new image to incorporate local source edits into the audit.
+With [Docker](docker/README.md), use the published environment or build it locally. Run the launcher from the checkout you want to audit.
 
 To publish the article to GitHub Pages, run the following from the source branch.
 

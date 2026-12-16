@@ -1,15 +1,25 @@
 # Audit image built separately from rocker/r-ver:4.5.2 with docker/Dockerfile.
-# Run the embedded article; only docs/ is shared with the host.
+# Stage the local checkout for rendering and write the results to docs/.
 name: cfa-tutorial
 services:
   audit:
     platform: linux/amd64
     image: ${CFA_IMAGE:-phdpablo/cfa-tutorial:4.5.2}
-    working_dir: /home/rstudio
+    # Use the checkout's launcher even with an older, already cached image.
+    entrypoint:
+      - /bin/bash
+      - -o
+      - pipefail
+      - -c
+      - tr -d '\r' < /workspace/docker/audit-render.sh | /bin/bash
     environment:
       AUDIT_UID: ${AUDIT_UID:-1000}
       AUDIT_GID: ${AUDIT_GID:-1000}
     volumes:
+      - type: bind
+        source: ..
+        target: /workspace
+        read_only: true
       - type: bind
         source: ../docs
         target: /export/docs
