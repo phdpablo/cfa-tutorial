@@ -1,3 +1,24 @@
 This tutorial presents methodological guidance for confirmatory factor analysis (CFA) alongside an executable research project. We organized decisions drawn from the literature, illustrated their implementation with the WHOQOL-Bref scale, and provided the materials needed to inspect, reproduce, and adapt the analysis. The application covers measurement model selection, power analysis, data preprocessing, robust estimation with items treated as continuous, assessment of model fit, and the comparison and modification of alternative models. The tutorial connects each analytical decision to the code that produces the corresponding tables, figures, and statistics. Expandable panels in the [HTML edition](https://phdpablo.github.io/cfa-tutorial/) explain what each analysis does, how it works, and how to run it. They include commented code and links to function documentation. The [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) presents the article as a continuous narrative. The project follows the [Article Reproducibility Template & Environment (ARTE)](https://phdpablo.github.io/arte/) to organize data, reusable functions, results, and source documents, and to connect the R analyses to the Quarto manuscript. The [project materials](https://github.com/phdpablo/cfa-tutorial/) provide a workflow for justifying CFA decisions, reproducing the application, and developing other research tutorials.
 
 **Keywords:** Confirmatory factor analysis, structural equation modeling, validity evidence based on internal structure, open science, reproducibility, Quarto, *lavaan*.
+
+**How to cite this article:**
+
+Rogers, P., & Georgeto, S. M. (2026). *Planning and evaluation of confirmatory factor analysis models: A reproducible tutorial with R and Quarto* [Preprint]. SciELO Preprints. [https://doi.org/10.1590/SciELOPreprints.18867](https://doi.org/10.1590/SciELOPreprints.18867).
+
+:::: {.content-visible when-format="html"}
+
+**BibTeX**
+
+```{.bibtex code-copy="true"}
+@misc{rogers2026,
+  author       = {Rogers, Pablo and Georgeto, Sérgio Murilo},
+  title        = {Planning and evaluation of confirmatory factor analysis models: A reproducible tutorial with {R} and {Quarto}},
+  year         = {2026},
+  publisher    = {SciELO Preprints},
+  note         = {Preprint},
+  doi          = {10.1590/SciELOPreprints.18867},
+  url          = {https://doi.org/10.1590/SciELOPreprints.18867}
+}
+```
+::::
