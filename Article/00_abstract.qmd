@@ -4,21 +4,17 @@ This tutorial presents methodological guidance for confirmatory factor analysis 
 
 **How to cite this article:**
 
-Rogers, P., & Georgeto, S. M. (2026). *Planning and evaluation of confirmatory factor analysis models: A reproducible tutorial with R and Quarto* [Preprint]. SciELO Preprints. [https://doi.org/10.1590/SciELOPreprints.18867](https://doi.org/10.1590/SciELOPreprints.18867).
+Rogers, P., & Georgeto, S. M. (2026). *Planning and evaluation of confirmatory factor analysis models: A reproducible tutorial with R and Quarto* [Preprint]. SciELO Preprints. [https://doi.org/10.1590/SciELOPreprints.19312](https://doi.org/10.1590/SciELOPreprints.19312).
 
-:::: {.content-visible when-format="html"}
-
-**BibTeX**
-
-```{.bibtex code-copy="true"}
+```bibtex
 @misc{rogers2026,
   author       = {Rogers, Pablo and Georgeto, Sérgio Murilo},
-  title        = {Planning and evaluation of confirmatory factor analysis models: A reproducible tutorial with {R} and {Quarto}},
+  title        = {Planning and evaluation of confirmatory factor analysis models: A reproducible tutorial with R and Quarto},
   year         = {2026},
   publisher    = {SciELO Preprints},
   note         = {Preprint},
-  doi          = {10.1590/SciELOPreprints.18867},
-  url          = {https://doi.org/10.1590/SciELOPreprints.18867}
+  doi          = {10.1590/SciELOPreprints.19312},
+  url          = {https://doi.org/10.1590/SciELOPreprints.19312}
 }
 ```
 ::::

@@ -36,7 +36,7 @@ book: # https://quarto.org/docs/books/index.html
   author: "Pablo Rogers and Sérgio Murilo Georgeto" # edit your name
   date: today # https://quarto.org/docs/reference/dates.html
   date-format: long # Format for displaying the date (e.g., "August 8, 2024").
-  #doi:  # put your DOI
+  doi:  https://doi.org/10.1590/SciELOPreprints.19312 # put your DOI here
   cover-image: cover.jpg # edit ou exclude this image
   downloads: pdf # https://quarto.org/docs/books/book-output.html#reader-tools
   # Adds a button to download the document as a PDF.
@@ -47,7 +47,7 @@ book: # https://quarto.org/docs/books/index.html
   page-footer: # https://quarto.org/docs/reference/formats/html.html#appearance
   # edit or exclude this footer
     left: <a href="https://www.phdpablo.com">by Pablo Rogers</a> # Content for the left side of the footer.
-    right: This article was developed with <a href="https://quarto.org/">Quarto</a> # Content for the right side of the footer.
+    right: <a href="https://doi.org/10.1590/SciELOPreprints.19312">https://doi.org/10.1590/SciELOPreprints.19312</a> # Content for the right side of the footer.
   site-url: "https://phdpablo.github.io/cfa-tutorial/" # edit your site URL
   # The base URL where the website will be published.
   repo-url: "https://github.com/phdpablo/cfa-tutorial" # edit your repo URL
