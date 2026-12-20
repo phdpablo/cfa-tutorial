@@ -1,3 +1,10 @@
-# Abstract {#sec-abstract .unnumbered}
+---
+format:
+  html:
+    pagetitle: "CFA Tutorial"
+    title-prefix: "CFA Tutorial"
+---
+
+# Abstract {#sec-abstract .unnumbered .unlisted}
 
 {{< include Article/00_abstract.qmd >}}
