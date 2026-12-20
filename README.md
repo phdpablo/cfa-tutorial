@@ -35,7 +35,7 @@ The HTML includes expandable explanations and code. The PDF presents the article
 
 | Resource | Description | Access |
 | --- | --- | --- |
-| English preprint (SciELO Preprints) | Accepted | [DOI](https://doi.org/10.1590/SciELOPreprints.19312) |
+| English preprint (SciELO Preprints) | Posted | [DOI](https://doi.org/10.1590/SciELOPreprints.19312) |
 | Project website | English edition | [HTML](https://phdpablo.github.io/cfa-tutorial/) and [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) |
 | Docker | Published audit environment for HTML, PDF, and Word | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) and [instructions](docker/README.md) |
 | Article sources | Abstract, sections, references, and citation style | [Article/](Article/README.md) |

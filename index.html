@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Pablo Rogers and Sérgio Murilo Georgeto">
-<meta name="dcterms.date" content="2026-12-18">
+<meta name="dcterms.date" content="2026-12-20">
 
-<title>Planning and evaluation of confirmatory factor analysis models</title>
+<title>CFA Tutorial</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -115,13 +115,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
 
-<meta property="og:title" content="Planning and evaluation of confirmatory factor analysis models">
+<meta property="og:title" content="CFA Tutorial">
 <meta property="og:description" content="A reproducible tutorial with R and Quarto">
 <meta property="og:image" content="https://phdpablo.github.io/cfa-tutorial/cover.jpg">
 <meta property="og:site_name" content="Planning and evaluation of confirmatory factor analysis models">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -307,7 +307,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Planning and evaluation of confirmatory factor analysis models</a> 
+      <a href="./">CFA Tutorial</a> 
         <div class="sidebar-tools-main tools-wide">
     <a href="https://github.com/phdpablo/cfa-tutorial" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
     <a href="./cfa-tutorial.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
@@ -421,15 +421,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#sec-abstract" id="toc-sec-abstract" class="nav-link active" data-scroll-target="#sec-abstract">Abstract</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Planning and evaluation of confirmatory factor analysis models</h1></header>
 
@@ -439,18 +431,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p class="subtitle lead">A reproducible tutorial with R and Quarto</p>
 <p class="author">Pablo Rogers and Sérgio Murilo Georgeto</p>
 
-<p class="date">December 18, 2026</p>
+<p class="date">December 20, 2026</p>
 </header>
 
 
 
-<section id="sec-abstract" class="level1 unnumbered">
-<h1 class="unnumbered">Abstract</h1><p><img src="cover.jpg" title="Planning and evaluation of confirmatory factor analysis models" class="quarto-cover-image nolightbox img-fluid"></p>
+<section id="sec-abstract" class="level1 unnumbered unlisted">
+<h1 class="unnumbered unlisted">Abstract</h1><p><img src="cover.jpg" title="Planning and evaluation of confirmatory factor analysis models" class="quarto-cover-image nolightbox img-fluid"></p>
 <p>This tutorial presents methodological guidance for confirmatory factor analysis (CFA) alongside an executable research project. We organized decisions drawn from the literature, illustrated their implementation with the WHOQOL-Bref scale, and provided the materials needed to inspect, reproduce, and adapt the analysis. The application covers measurement model selection, power analysis, data preprocessing, robust estimation with items treated as continuous, assessment of model fit, and the comparison and modification of alternative models. The tutorial connects each analytical decision to the code that produces the corresponding tables, figures, and statistics. Expandable panels in the <a href="https://phdpablo.github.io/cfa-tutorial/">HTML edition</a> explain what each analysis does, how it works, and how to run it. They include commented code and links to function documentation. The <a href="https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf">PDF</a> presents the article as a continuous narrative. The project follows the <a href="https://phdpablo.github.io/arte/">Article Reproducibility Template &amp; Environment (ARTE)</a> to organize data, reusable functions, results, and source documents, and to connect the R analyses to the Quarto manuscript. The <a href="https://github.com/phdpablo/cfa-tutorial/">project materials</a> provide a workflow for justifying CFA decisions, reproducing the application, and developing other research tutorials.</p>
 <p><strong>Keywords:</strong> Confirmatory factor analysis, structural equation modeling, validity evidence based on internal structure, open science, reproducibility, Quarto, <em>lavaan</em>.</p>
 <p><strong>How to cite this article:</strong></p>
 <p>Rogers, P., &amp; Georgeto, S. M. (2026). <em>Planning and evaluation of confirmatory factor analysis models: A reproducible tutorial with R and Quarto</em> [Preprint]. SciELO Preprints. <a href="https://doi.org/10.1590/SciELOPreprints.19312">https://doi.org/10.1590/SciELOPreprints.19312</a>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">rogers2026</span>,</span>
+<p><strong>BibTeX</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-code-copy="true"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">rogers2026</span>,</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Rogers, Pablo and Georgeto, Sérgio Murilo},</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {Planning and evaluation of confirmatory factor analysis models: A reproducible tutorial with R and Quarto},</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
@@ -459,7 +452,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">doi</span>          = {10.1590/SciELOPreprints.19312},</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span>          = {https://doi.org/10.1590/SciELOPreprints.19312}</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>::::</p>
 
 
 </section>

@@ -98,9 +98,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-054d575ca151e1d289a5f51847a7a2ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-9a6c74a3bd1a49a63ab9255bc5d85833.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-054d575ca151e1d289a5f51847a7a2ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-8e5b3fbbbbe0f51727707102727df2be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-ad2383bcfb1a1d6c030f91ba9fbf12e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8e5b3fbbbbe0f51727707102727df2be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -340,7 +340,7 @@ window.Quarto = {
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Planejamento e avaliação de modelos de análise fatorial confirmatória</a> 
+      <a href="../">Tutorial AFC</a> 
         <div class="sidebar-tools-main tools-wide">
     <a href="https://github.com/phdpablo/cfa-tutorial" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
     <a href="../cfa-tutorial.pdf" title="Baixar PDF" class="quarto-navigation-tool px-1" aria-label="Baixar PDF"><i class="bi bi-file-pdf"></i></a>
@@ -348,19 +348,19 @@ window.Quarto = {
       <a href="" title="Compartilhar" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Compartilhar"><i class="bi bi-share"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
 <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=%7Curl%7C">
+            <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
               <i class="bi bi-twitter pe-1"></i>
             Twitter
             </a>
           </li>
           <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="https://www.facebook.com/sharer/sharer.php?u=%7Curl%7C">
+            <a class="dropdown-item sidebar-tools-main-item" href="https://www.facebook.com/sharer/sharer.php?u=|url|">
               <i class="bi bi-facebook pe-1"></i>
             Facebook
             </a>
           </li>
           <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="https://www.linkedin.com/sharing/share-offsite/?url=%7Curl%7C">
+            <a class="dropdown-item sidebar-tools-main-item" href="https://www.linkedin.com/sharing/share-offsite/?url=|url|">
               <i class="bi bi-linkedin pe-1"></i>
             LinkedIn
             </a>
@@ -495,7 +495,7 @@ window.Quarto = {
 <p>Nesse sentido, a partir dos achados de <span class="citation" data-cites="lin2022">Lin &amp; Yao (<a href="references.html#ref-lin2022" role="doc-biblioref">2022</a>)</span>, especifica-se o modelo de medida primário (<span class="math inline">\(H_0\)</span>), que incorpora uma covariância residual entre o item Q3 (dor física e desconforto) e o item Q4 (dependência de tratamento médico) (<a href="#fig-popmodel" class="quarto-xref">Figura&nbsp;<span>3.1</span></a>). Ambos integram o domínio físico e possuem enunciados direcionados negativamente à qualidade de vida. A sobreposição semântica e a polaridade compartilhada tornam plausível uma associação residual não explicada unicamente pelo fator latente físico. Essa especificação encontra precedentes nos estudos compilados por <span class="citation" data-cites="mosqueirataipe2026"><span class="nocase">Mosqueira Taipe et al.</span> (<a href="references.html#ref-mosqueirataipe2026" role="doc-biblioref">2026</a>)</span>. No âmbito do viés de método comum (<em>Common Method Bias</em>, CMB), interpreta-se essa covariância residual como uma hipótese de dependência local decorrente de variância de método compartilhada ou especificidade de conteúdo.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-popmodel" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagrama com quatro fatores correlacionados e covariância residual destacada entre Q3 e Q4.">
+<div id="fig-popmodel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagrama com quatro fatores correlacionados e covariância residual destacada entre Q3 e Q4." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-popmodel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03_model_selection_files/figure-html/fig-popmodel-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Diagrama com quatro fatores correlacionados e covariância residual destacada entre Q3 e Q4." width="960">
 </div>
@@ -540,7 +540,7 @@ Figura&nbsp;3.1: Modelo de quatro fatores correlacionados com covariância resid
 <p>Mantêm-se as cargas principais de Q8 e Q9 no domínio ambiental e a de Q15 no domínio físico, acrescentando-se as relações propostas em vez de reatribuir os itens de domínio. Tampouco se incorporam todas as cargas secundárias da solução exploratória de <span class="citation" data-cites="lin2022">Lin &amp; Yao (<a href="references.html#ref-lin2022" role="doc-biblioref">2022</a>)</span>. O modelo alternativo (mal especificado) configura uma especificação delimitada para o presente estudo, apoiada na literatura empírica e na análise semântica dos itens, e não uma AFC previamente validada com essa exata parametrização.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-h1model" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagrama com quatro fatores correlacionados, covariância residual Q3-Q4 e cargas cruzadas destacadas em Q8, Q9 e Q15.">
+<div id="fig-h1model" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagrama com quatro fatores correlacionados, covariância residual Q3-Q4 e cargas cruzadas destacadas em Q8, Q9 e Q15." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-h1model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03_model_selection_files/figure-html/fig-h1model-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Diagrama com quatro fatores correlacionados, covariância residual Q3-Q4 e cargas cruzadas destacadas em Q8, Q9 e Q15." width="960">
 </div>
@@ -1029,7 +1029,7 @@ Skevington, S. M., &amp; Epton, T. (2018). How Will the Sustainable Development 
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Este artigo foi desenvolvido com <a href="https://quarto.org/">Quarto</a></p>
+<p><a href="https://doi.org/10.1590/SciELOPreprints.18867">https://doi.org/10.1590/SciELOPreprints.18867</a></p>
 </div>
   </div>
 </footer>

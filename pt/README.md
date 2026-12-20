@@ -6,7 +6,7 @@
 
 Pablo Rogers e Sérgio Murilo Georgeto
 
-**English** · [Repository](https://github.com/phdpablo/cfa-tutorial/tree/en_version) · [Article (HTML)](https://phdpablo.github.io/cfa-tutorial/) · SciELO Preprints article (pending)
+**English** · [Repository](https://github.com/phdpablo/cfa-tutorial/tree/en_version) · [Article (HTML)](https://phdpablo.github.io/cfa-tutorial/) · [SciELO Preprints article](https://doi.org/10.1590/SciELOPreprints.19312)
 
 > Rogers, P., & Georgeto, S. M. (2026). *Planejamento e avaliação de modelos de análise fatorial confirmatória: Um tutorial reprodutível com R e Quarto* [Preprint]. SciELO Preprints. [https://doi.org/10.1590/SciELOPreprints.18867](https://doi.org/10.1590/SciELOPreprints.18867).
 
