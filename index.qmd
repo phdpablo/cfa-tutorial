@@ -1,3 +1,10 @@
-# Resumo {#sec-abstract .unnumbered}
+---
+format:
+  html:
+    pagetitle: "Tutorial AFC"
+    title-prefix: "Tutorial AFC"
+---
+
+# Resumo {#sec-abstract .unnumbered .unlisted}
 
 {{< include Article/00_abstract.qmd >}}

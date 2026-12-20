@@ -41,12 +41,13 @@ book: # https://quarto.org/docs/books/index.html
   # Adds a button to download the document as a PDF.
   reader-mode: true # Enables a distraction-free reading mode.
   sidebar: # Configuration for the website navigation sidebar.
+    title: "Tutorial AFC" # Title displayed at the top of the sidebar.
     align: left # Aligns the sidebar to the left side of the page.
     collapse-level: 1 # Level of headings to initially collapse in the sidebar.
   page-footer: # https://quarto.org/docs/reference/formats/html.html#appearance
   # edit or exclude this footer
     left: <a href="https://www.phdpablo.com">por Pablo Rogers</a> # Content for the left side of the footer.
-    right: Este artigo foi desenvolvido com <a href="https://quarto.org/">Quarto</a> # Content for the right side of the footer.
+    right: <a href="https://doi.org/10.1590/SciELOPreprints.18867">https://doi.org/10.1590/SciELOPreprints.18867</a> # Content for the right side of the footer.
   site-url: "https://phdpablo.github.io/cfa-tutorial/" # edit your site URL
   # The base URL where the website will be published.
   repo-url: "https://github.com/phdpablo/cfa-tutorial" # edit your repo URL
