@@ -41,6 +41,7 @@ book: # https://quarto.org/docs/books/index.html
   # Adds a button to download the document as a PDF.
   reader-mode: true # Enables a distraction-free reading mode.
   sidebar: # Configuration for the website navigation sidebar.
+    title: "CFA Tutorial" # Title displayed at the top of the sidebar.
     align: left # Aligns the sidebar to the left side of the page.
     collapse-level: 1 # Level of headings to initially collapse in the sidebar.
   page-footer: # https://quarto.org/docs/reference/formats/html.html#appearance
