@@ -2,7 +2,7 @@
 
 *A reproducible tutorial with R and Quarto*
 
-![English preprint pending](https://img.shields.io/badge/English%20preprint-pending-lightgrey) [![TIER Protocol 4.0](https://img.shields.io/badge/TIER%20Protocol-4.0-green)](https://www.projecttier.org/tier-protocol/protocol-4-0/) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Article-blue)](https://phdpablo.github.io/cfa-tutorial/) [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/) [![R](https://img.shields.io/badge/R-4.5.2-orange)](https://www.r-project.org/) [![Quarto](https://img.shields.io/badge/Quarto-1.9.37-orange)](https://quarto.org/) [![Docker](https://img.shields.io/badge/Docker-Compose-orange)](docker/README.md) [![renv](https://img.shields.io/badge/renv-1.2.4-orange)](https://rstudio.github.io/renv/)
+[![Preprint at SciELO Preprints](https://img.shields.io/badge/Preprint-SciELO%20Preprints-blue)](https://doi.org/10.1590/SciELOPreprints.19312) [![TIER Protocol 4.0](https://img.shields.io/badge/TIER%20Protocol-4.0-green)](https://www.projecttier.org/tier-protocol/protocol-4-0/) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Article-blue)](https://phdpablo.github.io/cfa-tutorial/) [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/) [![R](https://img.shields.io/badge/R-4.5.2-orange)](https://www.r-project.org/) [![Quarto](https://img.shields.io/badge/Quarto-1.9.37-orange)](https://quarto.org/) [![Docker](https://img.shields.io/badge/Docker-Compose-orange)](docker/README.md) [![renv](https://img.shields.io/badge/renv-1.2.4-orange)](https://rstudio.github.io/renv/)
 
 Pablo Rogers and Sérgio Murilo Georgeto
 
@@ -35,7 +35,7 @@ The HTML includes expandable explanations and code. The PDF presents the article
 
 | Resource | Description | Access |
 | --- | --- | --- |
-| English preprint (SciELO Preprints) | Pending | |
+| English preprint (SciELO Preprints) | Posted | [DOI](https://doi.org/10.1590/SciELOPreprints.19312) |
 | Project website | English edition | [HTML](https://phdpablo.github.io/cfa-tutorial/) and [PDF](https://phdpablo.github.io/cfa-tutorial/cfa-tutorial.pdf) |
 | Docker | Published audit environment for HTML, PDF, and Word | [Docker Hub](https://hub.docker.com/r/phdpablo/cfa-tutorial) and [instructions](docker/README.md) |
 | Article sources | Abstract, sections, references, and citation style | [Article/](Article/README.md) |
@@ -236,7 +236,23 @@ The authors supervised the AI-assisted work, reviewed the resulting text, code, 
 
 ## Citation
 
-The English preprint citation, DOI, and BibTeX entry will be added after publication. To identify the computational version used, record the repository commit and, where applicable, the Docker image reference.
+To cite the article deposited in SciELO Preprints:
+
+> Rogers, P., & Georgeto, S. M. (2026). *Planning and evaluation of confirmatory factor analysis models: A reproducible tutorial with R and Quarto* [Preprint]. SciELO Preprints. [https://doi.org/10.1590/SciELOPreprints.19312](https://doi.org/10.1590/SciELOPreprints.19312).
+
+```bibtex
+@misc{rogers2026,
+  author       = {Rogers, Pablo and Georgeto, Sérgio Murilo},
+  title        = {Planning and evaluation of confirmatory factor analysis models: A reproducible tutorial with R and Quarto},
+  year         = {2026},
+  publisher    = {SciELO Preprints},
+  note         = {Preprint},
+  doi          = {10.1590/SciELOPreprints.19312},
+  url          = {https://doi.org/10.1590/SciELOPreprints.19312}
+}
+```
+
+To identify the computational version used, also record the commit of the repository and the reference of the Docker image, when applicable.
 
 The project infrastructure uses ARTE. Rogers, P., & Limongi, R. (2025). Open Science in Three Acts: Foundations, Practice, and Implementation — Third Act. *BAR — Brazilian Administration Review*, 22(3), e250162. [DOI](https://doi.org/10.1590/1807-7692bar2025250162)
 
